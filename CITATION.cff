@@ -1,0 +1,59 @@
+cff-version: 1.2.0
+message: "If you use this annotation protocol or a dataset produced with it, please cite it as below, alongside the primary biomechanics sources listed in the README references section."
+title: "TennisLabAI Annotation Protocol: A Multi-Modal Human-in-the-Loop Annotation Protocol for Tennis Serve Biomechanics"
+version: 1.0.0
+date-released: 2026-07-25
+type: software
+keywords:
+  - pose estimation
+  - sports biomechanics
+  - tennis serve
+  - human-in-the-loop annotation
+  - CVAT
+  - IMU
+  - YOLO-Pose
+references:
+  - type: article
+    authors:
+      - family-names: Kovacs
+        given-names: Mark
+      - family-names: Ellenbecker
+        given-names: Todd
+    title: "An 8-Stage Model for Evaluating the Tennis Serve: Implications for Performance Enhancement and Injury Prevention"
+    journal: "Sports Health"
+    volume: "3"
+    issue: "6"
+    start: "504"
+    end: "513"
+    year: 2011
+    doi: "10.1177/1941738111414175"
+  - type: article
+    authors:
+      - family-names: Jacquier-Bret
+        given-names: Julien
+      - family-names: Gorce
+        given-names: Philippe
+    title: "Kinematics characteristics of key point of interest during tennis serve among tennis players: a systematic review and meta-analysis"
+    journal: "Frontiers in Sports and Active Living"
+    volume: "6"
+    year: 2024
+    doi: "10.3389/fspor.2024.1432030"
+  - type: article
+    authors:
+      - family-names: Brito
+        given-names: André V.
+      - family-names: Afonso
+        given-names: José
+      - family-names: Silva
+        given-names: Gonçalo
+      - family-names: Fernandez-Fernandez
+        given-names: Jaime
+      - family-names: Fernandes
+        given-names: Ricardo J.
+    title: "Biophysical characterization of the tennis serve: A systematic scoping review with evidence gap map"
+    journal: "Journal of Science and Medicine in Sport"
+    volume: "27"
+    issue: "2"
+    start: "125"
+    year: 2024
+    doi: "10.1016/j.jsams.2023.10.018"
