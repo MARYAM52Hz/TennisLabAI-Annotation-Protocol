@@ -1,0 +1,132 @@
+# TennisLabAI Annotation Protocol — Label Schema (v1.0)
+# CVAT-ready conceptual configuration.
+# See ../README.md for full protocol documentation and references.
+
+project:
+  name: TennisLabAI
+  version: "1.0"
+
+labels:
+
+  - name: player_skeleton_training
+    type: skeleton
+    description: "COCO-17 standard skeleton, model-ready (YOLO-Pose / RTMPose / MMPose)."
+    sublabels: [nose, left_eye, right_eye, left_ear, right_ear,
+                left_shoulder, right_shoulder, left_elbow, right_elbow,
+                left_wrist, right_wrist, left_hip, right_hip,
+                left_knee, right_knee, left_ankle, right_ankle]
+    attributes: &joint_attrs
+      - name: visibility
+        input_type: select
+        values: [visible, occluded, outside]
+      - name: confidence
+        input_type: number
+        values: ["0", "1", "0.01"]
+      - name: human_corrected
+        input_type: checkbox
+        default_value: "false"
+      - name: imu_available
+        input_type: checkbox
+        default_value: "false"
+      - name: joint_reliability
+        input_type: select
+        values: [high, medium, low]
+
+  - name: player_skeleton_biomech
+    type: skeleton
+    description: "Extended skeleton for biomechanical analysis (COCO-17 + auxiliary joints)."
+    sublabels:
+      - nose
+      - left_eye
+      - right_eye
+      - left_ear
+      - right_ear
+      - left_shoulder
+      - right_shoulder
+      - left_elbow
+      - right_elbow
+      - left_wrist
+      - right_wrist
+      - left_hip
+      - right_hip
+      - left_knee
+      - right_knee
+      - left_ankle
+      - right_ankle
+      - neck             # mean of both shoulders — trunk orientation
+      - pelvis           # mean of both hips — approximate center of mass
+      - spine_mid        # mid-spine point — trunk rotation angle
+      - racket_grip_point  # hand/handle contact point — alignment with wrist/forearm IMU
+    attributes: *joint_attrs
+
+  - name: tennis_racket
+    type: any     # parent grouping; parts below are nested polygon labels
+    sublabels:
+      - { name: racket_head,   type: polygon, description: "Frame/head — determines overall racket orientation" }
+      - { name: string_bed,    type: polygon, description: "Stringed hitting surface — actual ball-contact point" }
+      - { name: racket_throat, type: polygon, description: "Junction of head and shaft" }
+      - { name: racket_shaft,  type: polygon, description: "Main body of the racket" }
+      - { name: racket_handle, type: polygon, description: "Handle beneath the grip" }
+      - { name: racket_grip,   type: polygon, description: "Hand-grip zone — wrist angle analysis" }
+
+  - name: tennis_ball
+    type: polygon
+    attributes:
+      - { name: motion_blur, input_type: select, values: [none, low, high] }
+      - { name: visibility,  input_type: select, values: [visible, occluded] }
+
+  - name: court
+    type: polygon
+    sublabels:
+      - { name: baseline,     type: polyline }
+      - { name: service_line, type: polyline }
+      - { name: center_line,  type: polyline }
+      - { name: sideline,     type: polyline }
+      - { name: net,          type: polygon }
+
+  - name: serve_phase
+    type: tag
+    description: "8-stage model, Kovacs & Ellenbecker (2011)."
+    attributes:
+      - name: stage
+        input_type: select
+        values: [start, release, loading, cocking,
+                 acceleration, contact, deceleration, finish]
+
+  - name: serve_type
+    type: tag
+    attributes:
+      - name: type
+        input_type: select
+        values: [flat, slice, kick, topspin, american_twist, unknown]
+      - name: side
+        input_type: select
+        values: [deuce_court, ad_court]
+      - name: outcome
+        input_type: select
+        values: [in, out, net, fault, ace, service_winner]
+
+  - name: biomechanical_event
+    type: tag
+    attributes:
+      - name: event
+        input_type: select
+        values: [max_knee_flexion, max_shoulder_external_rotation,
+                 max_trunk_rotation, racket_lowest_point,
+                 peak_racket_velocity, ball_contact,
+                 peak_follow_through_velocity]
+
+  - name: human_review
+    type: tag     # applied as an attribute-set on annotated objects
+    attributes:
+      - { name: reviewer_role, input_type: select, values: [expert, coach, student] }
+      - { name: correction_level, input_type: select, values: [none, minor, medium, major] }
+      - { name: correction_reason, input_type: select,
+          values: [occlusion, blur, wrong_prediction, missing_joint, tracking_error] }
+      - { name: occlusion, input_type: select, values: [no, partial, full] }
+
+  - name: imu_validation
+    type: tag
+    attributes:
+      - { name: sync_quality, input_type: select, values: [good, acceptable, poor] }
+      - { name: imu_status,   input_type: select, values: [available, missing, corrupted] }
