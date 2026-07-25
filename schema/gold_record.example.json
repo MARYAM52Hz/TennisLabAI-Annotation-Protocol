@@ -1,0 +1,44 @@
+{
+  "frame": 128,
+  "timestamp_s": 4.267,
+  "serve_phase": "acceleration",
+  "serve_type": { "type": "kick", "side": "ad_court", "outcome": "in" },
+
+  "automatic_pose": {
+    "right_elbow": { "x": 511, "y": 226, "confidence": 0.95 }
+  },
+
+  "human_annotation": {
+    "right_elbow": {
+      "x": 516,
+      "y": 224,
+      "reviewer_role": "expert",
+      "correction_level": "minor",
+      "occlusion": "no"
+    }
+  },
+
+  "imu": {
+    "right_forearm": {
+      "orientation": [0.14, 0.32, 0.81, 0.45],
+      "angular_velocity": [3.2, -1.4, 7.8],
+      "linear_acceleration": [0.8, 9.6, -0.3],
+      "sync_quality": "good"
+    }
+  },
+
+  "equipment": {
+    "racket": {
+      "string_bed_polygon": "[...]",
+      "head_polygon": "[...]"
+    },
+    "ball": {
+      "center": [742, 188],
+      "motion_blur": "low"
+    }
+  },
+
+  "joint_reliability": {
+    "right_elbow": "high"
+  }
+}
