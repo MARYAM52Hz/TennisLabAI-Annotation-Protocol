@@ -1,2 +1,287 @@
-# TennisLabAI-Annotation-Protocol
-Multi-modal human-in-the-loop annotation protocol for tennis serve biomechanics
+# TennisLabAI Annotation Protocol
+
+**A Multi-Modal Human-in-the-Loop Annotation Protocol for Tennis Serve Biomechanics**
+
+[![Protocol Version](https://img.shields.io/badge/protocol-v1.0-2E5395)](./CHANGELOG.md)
+[![License](https://img.shields.io/badge/license-CC--BY--4.0-blue)](./LICENSE)
+[![Schema](https://img.shields.io/badge/label--schema-YAML-orange)](./schema/label_schema.yaml)
+
+> This repository documents the annotation protocol, label taxonomy, and dataset schema used to build a **Gold Standard** tennis-serve pose dataset by combining automatic pose estimation, expert human correction (via [CVAT](https://www.cvat.ai/)), and wearable IMU sensor data. It is designed to be **model-agnostic**: usable to fine-tune YOLO-Pose, RTMPose, MMPose, OpenPose, or any COCO-compatible keypoint model.
+
+---
+
+## Table of contents
+
+1. [Motivation](#1-motivation)
+2. [Related work](#2-related-work)
+3. [System architecture](#3-system-architecture)
+4. [Annotation hierarchy](#4-annotation-hierarchy)
+5. [Temporal annotation — 8-stage serve model](#5-temporal-annotation--8-stage-serve-model)
+6. [Geometry annotation](#6-geometry-annotation)
+7. [Validation layers](#7-validation-layers)
+8. [Label schema](#8-label-schema)
+9. [Annotation rules](#9-annotation-rules)
+10. [Export formats](#10-export-formats)
+11. [Repository structure](#11-repository-structure)
+12. [References](#12-references)
+13. [Citing this protocol](#13-citing-this-protocol)
+
+---
+
+## 1. Motivation
+
+Robust computer-vision models for sports biomechanics need large, accurately annotated datasets. Purely manual annotation is slow and inconsistent between raters; purely automatic annotation carries systematic model bias. This protocol keeps **both** sources — plus a third, independent source (wearable IMU data) — as parallel, non-destructive layers on every frame, so annotation quality can be measured quantitatively rather than assumed.
+
+Design goals:
+
+- **Model-agnostic** — not tied to any single pose-estimation backbone or export format.
+- **Non-destructive** — automatic predictions are never overwritten; human corrections are stored as an additional layer.
+- **Multi-modal** — every frame can carry vision, human-review, and IMU data simultaneously.
+- **Biomechanically grounded** — the temporal taxonomy follows a peer-reviewed 8-stage serve model, and reference joint-angle ranges come from a published meta-analysis (Section 5.1).
+- **Research-grade** — designed to be published as a supplementary dataset artifact (thesis appendix / benchmark release), not just an internal labeling tool.
+
+## 2. Related work
+
+| Area | Source used |
+|---|---|
+| Temporal phase model of the serve | Kovacs & Ellenbecker (2011), *Sports Health* — 8-stage model [[1]](#12-references) |
+| Reference joint-angle ranges | Jacquier-Bret & Gorce (2024) systematic review + meta-analysis of 27 studies, *Frontiers in Sports and Active Living* [[2]](#12-references) |
+| Biomechanical event/gap analysis | Brito et al. (2024) scoping review, *Journal of Science and Medicine in Sport* [[3]](#12-references) |
+| Keypoint taxonomy | Microsoft COCO Keypoints [[4]](#12-references) |
+| Target training architectures | RTMPose / MMPose [[5]](#12-references)[[6]](#12-references) |
+| Annotation tool | CVAT [[7]](#12-references) |
+| Court geometry | ITF Rules of Tennis [[8]](#12-references) |
+| IMU hardware reference | Noraxon Ultium myoMOTION [[9]](#12-references) |
+
+## 3. System architecture
+
+The pipeline has eight stages. No stage overwrites the output of a previous one — automatic predictions, human corrections, and IMU readings are all preserved as distinct, queryable layers of the same frame record.
+
+```mermaid
+flowchart TD
+    A["Stage 0 — Raw tennis serve video<br/>(RGB, ≥50 fps recommended)"] --> B
+    A --> S["Wearable IMU sensors<br/>(synchronized capture, per body segment)"]
+
+    B["Stage 1 — Automatic pose estimation<br/>(RTMPose / MediaPipe / OpenPose)"] --> B1["Visual skeleton overlay"]
+    B --> B2["Pose JSON<br/>(keypoints + confidence)"]
+
+    B1 --> C
+    B2 --> C
+
+    C["Stage 2 — CVAT human review & correction<br/>Layer 1: automatic prediction (frozen)<br/>Layer 2: human correction"] --> D
+
+    D["Stage 3 — Annotation analyzer<br/>AI ↔ human pixel-distance & error heatmap"] --> E
+
+    S --> E
+    E["Stage 4 — IMU synchronization module<br/>frame timestamp ↔ IMU timestamp matching"] --> F
+
+    F["Stage 5 — Biomechanical validation<br/>compare vs. reference kinematic ranges<br/>compute Joint Reliability score"] --> G
+
+    G["Stage 6 — Gold Standard annotation record<br/>{automatic_pose, human_annotation, imu, reliability}"] --> H
+
+    H["Stage 7 — Dataset export<br/>YOLO-Pose · COCO · RTMPose · MMPose · OpenPose · custom JSON"] --> I
+
+    I["Model training / fine-tuning"]
+```
+
+### Design principles
+
+- **Preservation** — the raw automatic-model output is never deleted or overwritten.
+- **Model-agnostic** — independent of the source pose-estimation model and the target training architecture.
+- **Traceability** — every value in the final record can be traced back to its originating layer (automatic / human / IMU) and quality score.
+- **Multi-format export** — one Gold Standard record, several downstream training formats.
+
+## 4. Annotation hierarchy
+
+```mermaid
+graph TD
+    P["Project: TennisLabAI"] --> G[Geometry Annotation]
+    P --> T[Temporal Annotation]
+    P --> BE[Biomechanical Events]
+    P --> HR[Human Review Layer]
+    P --> IV[IMU Validation Layer]
+    P --> GS[Gold Standard Dataset]
+
+    G --> G1["Human Skeleton (Graph)"]
+    G1 --> G1a["Training Skeleton — COCO-17"]
+    G1 --> G1b["Biomechanics Skeleton — Extended 21 joints"]
+    G --> G2["Tennis Racket (segmentation, part hierarchy)"]
+    G --> G3["Tennis Ball (segmentation + center point)"]
+    G --> G4["Court (polygon + line elements)"]
+    G --> G5["Net (polygon)"]
+
+    T --> T1["Serve Phase — 8-stage tag"]
+    T --> T2["Serve Type — attribute"]
+    T --> T3["Match Context — side / outcome"]
+```
+
+## 5. Temporal annotation — 8-stage serve model
+
+The `serve_phase` tag implements the Kovacs & Ellenbecker (2011) model directly [[1]](#12-references). Every frame carries exactly one of the eight stages below.
+
+| Stage | Name | Phase | Description |
+|---|---|---|---|
+| 1 | Start | Preparation | Initial stance; reflects individual style; low shoulder/scapular muscle activation. |
+| 2 | Release | Preparation | The instant the ball leaves the non-dominant hand. |
+| 3 | Loading | Preparation | Weight transfer and knee flexion; kinetic-chain loading begins. |
+| 4 | Cocking | Preparation | From initiation of shoulder external rotation to maximum external rotation (Trophy Position). |
+| 5 | Acceleration | Acceleration | From racket low point to ball contact — rapid arm/wrist acceleration. |
+| 6 | Contact | Acceleration | Ball–string bed impact. |
+| 7 | Deceleration | Follow-Through | Rapid arm deceleration; peak shoulder/elbow joint loading. |
+| 8 | Finish | Follow-Through | End of motion; return to a balanced/ready position. |
+
+### 5.1 Reference kinematic ranges (for quality validation)
+
+Values below are pooled means (± SD) from a meta-analysis of 27 independent studies [[2]](#12-references). They are used as **quality-monitoring guidance**, not as absolute ground truth, when computing the Joint Reliability score (Section 7.3).
+
+| Key point | Parameter | Reference value | Source |
+|---|---|---|---|
+| Trophy Position | Trunk inclination | 25.0° ± 7.1° | [[2]](#12-references) |
+| Trophy Position | Front knee flexion | 64.5° ± 9.7° | [[2]](#12-references) |
+| Racket Low Point | Shoulder external (lateral) rotation | 130.1° ± 26.5° | [[2]](#12-references) |
+| Ball Impact | Shoulder elevation | 110.7° ± 16.9° | [[2]](#12-references) |
+| Ball Impact | Elbow flexion | 30.1° ± 15.9° | [[2]](#12-references) |
+
+### 5.2 Serve type & context attributes
+
+- **Serve Type**: `flat` · `slice` · `kick` · `topspin` · `american_twist` · `unknown`
+- **Serve Side**: `deuce_court` · `ad_court`
+- **Serve Outcome**: `in` · `out` · `net` · `fault` · `ace` · `service_winner`
+
+### 5.3 Biomechanical events (instantaneous tags)
+
+Informed by the evidence-gap map in [[3]](#12-references):
+
+`max_knee_flexion` · `max_shoulder_external_rotation` · `max_trunk_rotation` · `racket_lowest_point` · `peak_racket_velocity` · `ball_contact` · `peak_follow_through_velocity`
+
+## 6. Geometry annotation
+
+### 6.1 Human skeleton
+
+Two parallel skeletons are defined per subject so the project stays both model-ready and research-rich:
+
+- **Training Skeleton — COCO-17** (standard, for direct model fine-tuning) [[4]](#12-references):
+  `nose, left_eye, right_eye, left_ear, right_ear, left_shoulder, right_shoulder, left_elbow, right_elbow, left_wrist, right_wrist, left_hip, right_hip, left_knee, right_knee, left_ankle, right_ankle`
+- **Biomechanics Skeleton — extended** (adds): `neck, pelvis, spine_mid, racket_grip_point`
+
+At export time, the extended skeleton is automatically reduced to COCO-17 for model training, while the full version is kept for biomechanical research.
+
+**Per-joint attributes**
+
+| Attribute | Type | Values | Purpose |
+|---|---|---|---|
+| `visibility` | enum | `visible` / `occluded` / `outside` | Visual state of the joint in the current frame |
+| `confidence` | float `[0,1]` | model output | Filters low-confidence automatic predictions |
+| `human_corrected` | boolean | `true` / `false` | Whether a human moved the point |
+| `imu_available` | boolean | `true` / `false` | Whether a matching IMU stream exists |
+| `joint_reliability` | enum | `high` / `medium` / `low` | Computed score, see Section 7.3 |
+
+### 6.2 Tennis racket (segmentation)
+
+The racket is segmented into biomechanically meaningful parts, rather than one bounding box, because impact occurs on the string bed and racket-face orientation matters for stroke-quality analysis:
+
+`racket_head` (frame) · `string_bed` · `racket_throat` · `racket_shaft` · `racket_handle` · `racket_grip`
+
+### 6.3 Tennis ball
+
+| Attribute | Type | Notes |
+|---|---|---|
+| Ball mask | polygon / ellipse | Precise trajectory & speed estimation |
+| Ball center | point | Trajectory tracking |
+| `motion_blur` | `none` / `low` / `high` | Confidence weighting for speed estimates |
+| `visibility` | `visible` / `occluded` | e.g. behind the body, or out of frame |
+
+### 6.4 Court & net
+
+`baseline`, `service_line`, `center_line`, `sideline` (polylines), `net` (polygon) — naming and dimensions follow the ITF Rules of Tennis [[8]](#12-references).
+
+## 7. Validation layers
+
+### 7.1 Human review attributes
+
+| Attribute | Type | Values |
+|---|---|---|
+| `reviewer_role` | enum | `expert` / `coach` / `student` |
+| `correction_level` | enum | `none` / `minor` / `medium` / `major` |
+| `correction_reason` | enum | `occlusion` / `blur` / `wrong_prediction` / `missing_joint` / `tracking_error` |
+| `occlusion` | enum | `no` / `partial` / `full` |
+
+### 7.2 IMU validation attributes
+
+| Attribute | Type | Notes |
+|---|---|---|
+| `timestamp` | float (ms) | For frame synchronization |
+| `orientation` | quaternion `[x,y,z,w]` | Segment 3D orientation |
+| `angular_velocity` | vector3 (°/s) | |
+| `linear_acceleration` | vector3 (m/s²) | |
+| `sync_quality` | `good` / `acceptable` / `poor` | Temporal alignment quality |
+
+### 7.3 Joint Reliability score
+
+Computed per joint, per frame, from three signals:
+
+1. Pixel distance between automatic prediction and human correction.
+2. Agreement of the derived joint angle with the reference ranges in Section 5.1 (at key serve points).
+3. Availability and sync quality of the matching IMU stream.
+
+Output: `high` / `medium` / `low` — used as a quality filter before final dataset export.
+
+## 8. Label schema
+
+Machine-readable label schema: [`schema/label_schema.yaml`](./schema/label_schema.yaml)
+Sample Gold Standard frame record: [`schema/gold_record.example.json`](./schema/gold_record.example.json)
+
+## 9. Annotation rules
+
+1. **Preservation rule** — automatic Layer 1 output is never overwritten; corrections are always stored as Layer 2.
+2. **Occlusion rule** — fully occluded joints get an interpolated estimate and `occluded`/`outside`, never a silent deletion (unless outside the camera frame).
+3. **Auto-accept threshold** — automatic predictions with confidence > 0.9 and no occlusion flag may go through quick review; everything else needs full review.
+4. **Correction-level thresholds** — `minor` < 5 px, `medium` 5–20 px, `major` > 20 px or a visibility-state change (calibrate to project video resolution).
+5. **Inter-rater agreement** — at least 10% of frames should be double-reviewed; report agreement via COCO-style Object Keypoint Similarity (OKS) or Percentage of Correct Keypoints (PCK).
+6. **IMU sync rule** — a frame is linked to an IMU sample only if the timestamp gap is less than half the sensor's sampling interval; otherwise `imu_available = false`.
+
+## 10. Export formats
+
+| Format | File type | Use case |
+|---|---|---|
+| COCO Keypoints | JSON | Standard research benchmark, OKS evaluation |
+| YOLO-Pose | normalized TXT | Direct fine-tuning of YOLO-Pose models |
+| RTMPose / MMPose | MMPose JSON | OpenMMLab ecosystem training |
+| OpenPose | JSON | Motion-analysis tools built on OpenPose |
+| TennisLabAI custom | JSON (Section 8) | Retains all three data layers for further research |
+
+## 11. Repository structure
+
+```
+.
+├── README.md                     ← this document
+├── LICENSE
+├── CITATION.cff
+├── docs/
+│   └── architecture.md           ← extended notes on the pipeline (optional deep dive)
+├── schema/
+│   ├── label_schema.yaml         ← CVAT-ready label/attribute configuration
+│   └── gold_record.example.json  ← sample merged frame record
+└── assets/
+    └── (diagrams / figures, if exported as images)
+```
+
+## 12. References
+
+1. Kovacs, M., & Ellenbecker, T. (2011). *An 8-Stage Model for Evaluating the Tennis Serve: Implications for Performance Enhancement and Injury Prevention.* Sports Health, 3(6), 504–513. https://doi.org/10.1177/1941738111414175
+2. Jacquier-Bret, J., & Gorce, P. (2024). *Kinematics characteristics of key point of interest during tennis serve among tennis players: a systematic review and meta-analysis.* Frontiers in Sports and Active Living, 6, 1432030. https://doi.org/10.3389/fspor.2024.1432030
+3. Brito, A. V., Afonso, J., Silva, G., Fernandez-Fernandez, J., & Fernandes, R. J. (2024). *Biophysical characterization of the tennis serve: A systematic scoping review with evidence gap map.* Journal of Science and Medicine in Sport, 27(2), 125. https://doi.org/10.1016/j.jsams.2023.10.018
+4. Lin, T.-Y., et al. (2014). *Microsoft COCO: Common Objects in Context.* ECCV, 740–755.
+5. Jiang, T., et al. (2023). *RTMPose: Real-Time Multi-Person Pose Estimation based on MMPose.* arXiv:2303.07399.
+6. OpenMMLab. *MMPose: OpenMMLab Pose Estimation Toolbox and Benchmark.* https://github.com/open-mmlab/mmpose
+7. CVAT.ai. *Computer Vision Annotation Tool — Official Documentation.* https://docs.cvat.ai
+8. International Tennis Federation (ITF). *Rules of Tennis — Court Dimensions and Equipment Specifications.* https://www.itftennis.com
+9. Noraxon USA Inc. *Ultium myoMOTION — Wearable Inertial Measurement System, Technical Documentation.* https://www.noraxon.com
+
+## 13. Citing this protocol
+
+If you use this protocol or the resulting dataset, please cite it via [`CITATION.cff`](./CITATION.cff), and cite the primary biomechanics sources ([1], [2], [3]) that the temporal taxonomy and reference kinematic ranges are drawn from.
+
+---
+
+*A formal, print-ready version of this protocol (with the same content, formatted for committee presentation / thesis appendix) is available as a Word document alongside this repository.*
