@@ -844,6 +844,68 @@
             "number",
             "null"
           ]
+        },
+        "camera_intrinsics": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "number"
+            }
+          }
+        },
+        "distortion_coefficients": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "number"
+          }
+        },
+        "camera_extrinsics": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "required": [
+            "rotation_matrix",
+            "translation_m"
+          ],
+          "properties": {
+            "rotation_matrix": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": "number"
+                }
+              }
+            },
+            "translation_m": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "calibration_reference": {
+          "type": [
+            "string",
+            "null"
+          ]
         }
       }
     },
@@ -895,6 +957,17 @@
               "type": "number"
             }
           }
+        },
+        "transform_direction": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "source_to_output",
+            "output_to_source",
+            null
+          ]
         }
       }
     },
