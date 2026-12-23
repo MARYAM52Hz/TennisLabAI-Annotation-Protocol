@@ -91,7 +91,15 @@ labels:
       - name: stage
         input_type: select
         values: [start, release, loading, cocking,
-                 acceleration, contact, deceleration, finish]
+                 acceleration, deceleration, finish]
+
+  - name: serve_event
+    type: tag
+    description: "Instantaneous or point-timed events; these are not phase intervals."
+    attributes:
+      - name: event
+        input_type: select
+        values: [ball_release, racket_ball_contact, ball_ground_contact]
 
   - name: serve_type
     type: tag
