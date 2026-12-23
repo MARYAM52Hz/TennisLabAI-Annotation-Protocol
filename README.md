@@ -115,9 +115,9 @@ graph TD
     T --> T3["Match Context — side / outcome"]
 ```
 
-## 5. Temporal annotation — 8-stage serve model
+## 5. Temporal annotation — serve phases and events
 
-The `serve_phase` tag implements the Kovacs & Ellenbecker (2011) model directly [[1]](#12-references). Every frame carries exactly one of the eight stages below.
+The literature describes an eight-stage serve model [[1]](#12-references). For annotation storage, the seven time-extended phases are represented as intervals; instantaneous events such as racket-ball contact are stored separately and are not represented as phase intervals.
 
 | Stage | Name | Phase | Description |
 |---|---|---|---|
@@ -126,9 +126,10 @@ The `serve_phase` tag implements the Kovacs & Ellenbecker (2011) model directly 
 | 3 | Loading | Preparation | Weight transfer and knee flexion; kinetic-chain loading begins. |
 | 4 | Cocking | Preparation | From initiation of shoulder external rotation to maximum external rotation (Trophy Position). |
 | 5 | Acceleration | Acceleration | From racket low point to ball contact — rapid arm/wrist acceleration. |
-| 6 | Contact | Acceleration | Ball–string bed impact. |
 | 7 | Deceleration | Follow-Through | Rapid arm deceleration; peak shoulder/elbow joint loading. |
 | 8 | Finish | Follow-Through | End of motion; return to a balanced/ready position. |
+
+**Instantaneous events (separate from phases):** ball release, racket-ball contact, and ball-ground contact. The racket-ball contact timestamp anchors the serve timeline but is not a duration-bearing phase.
 
 ### 5.1 Reference kinematic ranges (for quality validation)
 
