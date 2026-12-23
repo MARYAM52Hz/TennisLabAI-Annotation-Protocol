@@ -260,16 +260,27 @@ Historical frame-level prototype: [`schema/gold_record.example.json`](./schema/g
 
 ```
 .
-├── README.md                     ← this document
+├── README.md
+├── CHANGELOG.md
 ├── LICENSE
 ├── CITATION.cff
+├── cvat/
+│   ├── README.md
+│   └── project/labels.json       ← checked-in CVAT label configuration
 ├── docs/
-│   └── architecture.md           ← extended notes on the pipeline (optional deep dive)
+│   ├── architecture.md
+│   ├── canonical_data_contract.md
+│   └── cvat_mapping.md
 ├── schema/
-│   ├── label_schema.yaml         ← CVAT-ready label/attribute configuration
-│   └── gold_record.example.json  ← sample merged frame record
-└── assets/
-    └── (diagrams / figures, if exported as images)
+│   ├── label_schema.yaml
+│   ├── canonical_research_record.schema.json
+│   ├── canonical_research_record.example.json
+│   ├── canonical_research_record.laboratory.example.json
+│   └── gold_record.example.json  ← historical frame-level prototype
+├── tests/
+│   └── test_canonical_record_schema.py
+└── .github/workflows/
+    └── schema-tests.yml
 ```
 
 ## 12. References
