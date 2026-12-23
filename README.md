@@ -237,11 +237,11 @@ Historical frame-level prototype: [`schema/gold_record.example.json`](./schema/g
 ## 9. Annotation rules
 
 1. **Preservation rule** — automatic Layer 1 output is never overwritten; corrections are always stored as Layer 2.
-2. **Occlusion rule** — fully occluded joints get an interpolated estimate and `occluded`/`outside`, never a silent deletion (unless outside the camera frame).
-3. **Auto-accept threshold** — automatic predictions with confidence > 0.9 and no occlusion flag may go through quick review; everything else needs full review.
+2. **Occlusion rule** — preserve the observed state as `occluded` or `outside`. If an interpolated estimate is added for downstream processing, store it as a separate `interpolated` source with provenance; never overwrite the original observation.
+3. **Prediction triage** — high-confidence predictions may be prioritized for a faster review only after model-specific confidence calibration; confidence alone never converts a prediction into an approved annotation.
 4. **Correction-level thresholds** — `minor` < 5 px, `medium` 5–20 px, `major` > 20 px or a visibility-state change (calibrate to project video resolution).
 5. **Inter-rater agreement** — at least 10% of frames should be double-reviewed; report agreement via COCO-style Object Keypoint Similarity (OKS) or Percentage of Correct Keypoints (PCK).
-6. **IMU sync rule** — a frame is linked to an IMU sample only if the timestamp gap is less than half the sensor's sampling interval; otherwise `imu_available = false`.
+6. **IMU sync rule** — link a frame to an IMU sample only when the timestamp gap is within the declared matching tolerance and clock/synchronization uncertainty is accounted for. If no valid match exists, preserve the video annotation and mark the sensor association unavailable; do not attach an `imu_available` flag to each keypoint.
 
 ## 10. Export formats
 
