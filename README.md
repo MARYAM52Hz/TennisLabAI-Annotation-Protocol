@@ -100,7 +100,7 @@ graph TD
     P --> BE[Biomechanical Events]
     P --> HR[Human Review Layer]
     P --> IV[IMU Validation Layer]
-    P --> GS[Gold Standard Dataset]
+    P --> GS[Canonical Research Dataset]
 
     G --> G1["Human Skeleton (Graph)"]
     G1 --> G1a["Training Skeleton — COCO-17"]
