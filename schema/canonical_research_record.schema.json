@@ -7,6 +7,7 @@
   "additionalProperties": false,
   "required": [
     "schema_version",
+    "record_id",
     "dataset",
     "acquisition_session",
     "video_streams",
@@ -80,6 +81,57 @@
     },
     "provenance": {
       "$ref": "#/$defs/provenance"
+    },
+    "serve_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "participant_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "serve_type": {
+          "enum": [
+            "flat",
+            "slice",
+            "kick",
+            "topspin",
+            "american_twist",
+            "unknown"
+          ]
+        },
+        "side": {
+          "enum": [
+            "deuce_court",
+            "ad_court",
+            "unknown"
+          ]
+        },
+        "outcome": {
+          "enum": [
+            "in",
+            "out",
+            "net",
+            "fault",
+            "ace",
+            "service_winner",
+            "unknown"
+          ]
+        },
+        "spin": {
+          "enum": [
+            "topspin",
+            "backspin",
+            "flat",
+            "unknown"
+          ]
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        }
+      }
     }
   },
   "$defs": {
