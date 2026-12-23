@@ -35,7 +35,7 @@ class CanonicalRecordSchemaTests(unittest.TestCase):
             Draft202012Validator(self.schema).iter_errors(self.lab_example),
             key=lambda error: list(error.absolute_path),
         )
-        self.assertEqual(errors, [], "\\n".join(error.message for error in errors))
+        self.assertEqual(errors, [], "\n".join(error.message for error in errors))
 
     def test_field_record_does_not_require_imu(self):
         self.assertEqual(self.example["acquisition_session"]["acquisition_mode"], "field")
