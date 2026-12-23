@@ -19,7 +19,7 @@ labels:
     attributes: &joint_attrs
       - name: visibility
         input_type: select
-        values: [visible, occluded, outside]
+        values: [visible, occluded, outside, uncertain]
       - name: confidence
         input_type: number
         values: ["0", "1", "0.01"]
@@ -84,7 +84,7 @@ labels:
 
   - name: serve_phase
     type: tag
-    description: "8-stage model, Kovacs & Ellenbecker (2011)."
+    description: "Seven interval phases from the literature model; instantaneous contact is a separate event."
     attributes:
       - name: stage
         input_type: select
@@ -119,8 +119,7 @@ labels:
         input_type: select
         values: [max_knee_flexion, max_shoulder_external_rotation,
                  max_trunk_rotation, racket_lowest_point,
-                 peak_racket_velocity, ball_contact,
-                 peak_follow_through_velocity]
+                 peak_racket_velocity, peak_follow_through_velocity]
 
   - name: human_review
     type: tag     # applied as an attribute-set on annotated objects
