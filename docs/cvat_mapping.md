@@ -1,0 +1,73 @@
+# CVAT-to-research taxonomy mapping
+
+This mapping describes the current checked-in CVAT project configuration in [`cvat/project/labels.json`](../cvat/project/labels.json). It is an implementation inventory, not a claim that every field is already consumed by the analysis pipeline.
+
+## Player keypoints
+
+The CVAT player skeleton contains 33 named points:
+
+- **Core body (18):** left/right shoulder, elbow, wrist, hip, knee, ankle, heel and foot_index; top_spine; bottom_spine.
+- **Face (11):** nose; left/right eye_inner, eye centre and eye_outer; left/right ear; mouth_left; mouth_right.
+- **Hand (4):** left/right index and thumb.
+
+### Explicit COCO-17 projection
+
+The following projection is name-based and can be used to derive a COCO-17 view without discarding the richer source annotation:
+
+| COCO-17 index | Canonical keypoint | CVAT sublabel |
+|---:|---|---|
+| 0 | nose | nose |
+| 1 | left_eye | left_eye |
+| 2 | right_eye | right_eye |
+| 3 | left_ear | left_ear |
+| 4 | right_ear | right_ear |
+| 5 | left_shoulder | left_shoulder |
+| 6 | right_shoulder | right_shoulder |
+| 7 | left_elbow | left_elbow |
+| 8 | right_elbow | right_elbow |
+| 9 | left_wrist | left_wrist |
+| 10 | right_wrist | right_wrist |
+| 11 | left_hip | left_hip |
+| 12 | right_hip | right_hip |
+| 13 | left_knee | left_knee |
+| 14 | right_knee | right_knee |
+| 15 | left_ankle | left_ankle |
+| 16 | right_ankle | right_ankle |
+
+The eye centre labels are the COCO projection. The inner/outer eye points, spine points, heel/foot-index points, mouth corners and hand points remain available in the source taxonomy but are not part of COCO-17.
+
+### Current TennisLabAI reconstruction subset
+
+The current legacy 3D lift uses 18 points: the 16 bilateral body/foot points listed above excluding face points, plus top_spine and bottom_spine. It does not consume all 33 CVAT points. A COCO-17 export and the 18-point biomechanics subset are therefore two different projections and must not be conflated.
+
+The CVAT schema's left/right labels refer to the participant's anatomical left/right, not image-left/image-right. Horizontal mirroring must swap the anatomical names and preserve the original source coordinates and transform metadata.
+
+## Racket, ball and contact geometry
+
+- `R_racket_skeleton`: 10 named points — tip, head_left, head_right, string_bed_center, throat_left, throat_right, yoke_center, shaft, handle_top, butt_cap.
+- `R_racket_face`: a separate ellipse. It is not a polygon segmentation.
+- `B_ball`: ellipse observations, with blurred and ball_state track attributes.
+- `B_ball_center`: a separate point track. It must not be silently replaced by the ellipse centre when both are available.
+- `B_contact_racket` and `B_contact_ground`: point annotations representing events, not object classes or serve phases.
+
+The current CVAT labels include racket/player IDs and grip attributes. Their defaults must be reviewed during annotation; a default value of player_id=1 is not proof that the object belongs to player 1.
+
+## Court geometry
+
+`C_structured_court` contains 20 named court keypoints: baseline and service-line landmarks, net-region landmarks, centre marks and court corners. This is a useful sparse geometric representation. The TennisLabAI legacy parser currently uses court points from frame 0 only, so it is not a temporal calibration solution for moving cameras.
+
+Court evidence should distinguish observed image points from geometrically inferred correspondences and unresolved hypotheses. A court homography applies to the court plane, not elevated body joints, racket or ball.
+
+## Temporal labels
+
+The CVAT configuration's `E_serve_stage` has seven interval-like values: start, release, loading, cocking, acceleration, deceleration and finish. The contact is represented separately by `B_contact_racket`. The conceptual YAML now follows this phase/event distinction.
+
+The literature's eight-stage terminology may still be used in explanatory material, but the data model must not encode an instantaneous contact as a duration-bearing phase.
+
+## IMU
+
+The current CVAT project labels do not contain an IMU stream or per-frame IMU validation label. This is intentional for the canonical model: IMU samples belong in a separate, time-stamped sensor stream with sensor identity, body segment, calibration, clock relationship and synchronization uncertainty. Field records may omit IMU entirely.
+
+## Known integration boundary
+
+The current TennisLabAI parser preserves CVAT point visibility states, track IDs, all player keypoints, all ball tracks and the separate ball-centre point. Its legacy analysis arrays remain single-player and 18-joint oriented; the preparation stage rejects multiple player tracks rather than silently selecting one. A direct, validated CVAT-to-Canonical-Research-Record exporter is still required.
