@@ -140,5 +140,18 @@
         "target_id": "serve-session-001"
       }
     ]
+  },
+  "serve_context": {
+    "participant_id": "player-001",
+    "serve_type": "kick",
+    "side": "ad_court",
+    "outcome": "in",
+    "spin": "topspin",
+    "source": {
+      "kind": "human_annotation",
+      "tool": "CVAT",
+      "model_id": null,
+      "annotator_id": null
+    }
   }
 }
