@@ -1,0 +1,1057 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/MARYAM52Hz/TennisLabAI-Annotation-Protocol/blob/work/canonical-research-record/schema/canonical_research_record.schema.json",
+  "title": "TennisLabAI Canonical Research Record",
+  "description": "Versioned, modality-aware record for tennis-serve research. This contract preserves source observations, derived estimates, review lineage, timing, calibration and acquisition provenance.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "dataset",
+    "acquisition_session",
+    "video_streams",
+    "annotations",
+    "events",
+    "phases",
+    "provenance"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "record_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dataset": {
+      "$ref": "#/$defs/dataset"
+    },
+    "acquisition_session": {
+      "$ref": "#/$defs/session"
+    },
+    "video_streams": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/video_stream"
+      }
+    },
+    "imu_streams": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/imu_stream"
+      }
+    },
+    "annotations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/observation"
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/event"
+      }
+    },
+    "phases": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/phase"
+      }
+    },
+    "calibrations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/calibration"
+      }
+    },
+    "preprocessing_runs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/preprocessing"
+      }
+    },
+    "quality_assessments": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/quality"
+      }
+    },
+    "provenance": {
+      "$ref": "#/$defs/provenance"
+    }
+  },
+  "$defs": {
+    "dataset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dataset_id",
+        "project",
+        "task"
+      ],
+      "properties": {
+        "dataset_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "project": {
+          "const": "TennisLabAI"
+        },
+        "task": {
+          "const": "tennis_serve"
+        },
+        "protocol_version": {
+          "type": "string"
+        },
+        "split": {
+          "enum": [
+            "train",
+            "validation",
+            "test",
+            "unassigned"
+          ]
+        }
+      }
+    },
+    "session": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "session_id",
+        "acquisition_mode",
+        "participants"
+      ],
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "acquisition_mode": {
+          "enum": [
+            "field",
+            "laboratory"
+          ]
+        },
+        "captured_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "participants": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "participant_id"
+            ],
+            "properties": {
+              "participant_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "role": {
+                "enum": [
+                  "server",
+                  "receiver",
+                  "other"
+                ]
+              },
+              "handedness": {
+                "enum": [
+                  "left",
+                  "right",
+                  "unknown"
+                ]
+              }
+            }
+          }
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "video_stream": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "stream_id",
+        "view",
+        "camera",
+        "media",
+        "timing"
+      ],
+      "properties": {
+        "stream_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "view": {
+          "enum": [
+            "side",
+            "back",
+            "other",
+            "unknown"
+          ]
+        },
+        "camera": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "camera_id"
+          ],
+          "properties": {
+            "camera_id": {
+              "type": "string"
+            },
+            "device_make_model": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "lens": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "moving_camera": {
+              "type": "boolean"
+            }
+          }
+        },
+        "media": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "width_px",
+            "height_px"
+          ],
+          "properties": {
+            "uri": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "sha256": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^[a-fA-F0-9]{64}$"
+            },
+            "width_px": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "height_px": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "codec": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "nominal_fps": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "exclusiveMinimum": 0
+            }
+          }
+        },
+        "timing": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "timebase",
+            "timestamp_source"
+          ],
+          "properties": {
+            "timebase": {
+              "type": "string",
+              "minLength": 1
+            },
+            "timestamp_source": {
+              "enum": [
+                "container_pts",
+                "camera_clock",
+                "derived_cfr",
+                "unknown"
+              ]
+            },
+            "variable_frame_rate": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "timestamps_uri": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "synchronization_group_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "observation_id",
+        "stream_id",
+        "frame_index",
+        "timestamp_s",
+        "object",
+        "geometry",
+        "visibility",
+        "source",
+        "review_status"
+      ],
+      "properties": {
+        "observation_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "stream_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "frame_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "timestamp_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "object": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "object_id",
+            "category"
+          ],
+          "properties": {
+            "object_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "category": {
+              "enum": [
+                "player",
+                "body_keypoint",
+                "hand_keypoint",
+                "racket",
+                "racket_part",
+                "ball",
+                "court",
+                "court_line",
+                "net",
+                "other"
+              ]
+            },
+            "track_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "participant_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "keypoint_name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "geometry": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "coordinate_space",
+            "data"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "point",
+                "keypoints",
+                "bbox",
+                "polygon",
+                "polyline",
+                "ellipse",
+                "mask"
+              ]
+            },
+            "coordinate_space": {
+              "enum": [
+                "original_image_px",
+                "processed_image_px",
+                "normalized_image",
+                "court_plane_m",
+                "camera_3d_m",
+                "unknown"
+              ]
+            },
+            "image_width_px": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1
+            },
+            "image_height_px": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1
+            },
+            "data": {
+              "type": [
+                "object",
+                "array",
+                "null"
+              ]
+            }
+          }
+        },
+        "visibility": {
+          "enum": [
+            "visible",
+            "occluded",
+            "outside",
+            "uncertain",
+            "not_annotated"
+          ]
+        },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "human_annotation",
+                "model_prediction",
+                "human_correction",
+                "rule_based_estimate",
+                "interpolated",
+                "imported",
+                "sensor_measurement"
+              ]
+            },
+            "tool": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "model_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "annotator_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "created_at": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            },
+            "confidence": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1
+            },
+            "confidence_semantics": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "review_status": {
+          "enum": [
+            "unreviewed",
+            "needs_review",
+            "corrected",
+            "approved",
+            "rejected"
+          ]
+        },
+        "supersedes_observation_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "uncertainty": {
+          "type": [
+            "object",
+            "null"
+          ]
+        }
+      }
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "event_id",
+        "event_type",
+        "stream_id",
+        "timestamp_s",
+        "source"
+      ],
+      "properties": {
+        "event_id": {
+          "type": "string"
+        },
+        "event_type": {
+          "enum": [
+            "racket_ball_contact",
+            "ball_ground_contact",
+            "ball_release",
+            "other"
+          ]
+        },
+        "stream_id": {
+          "type": "string"
+        },
+        "timestamp_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "participant_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "object_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence_observation_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        }
+      }
+    },
+    "phase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "phase_id",
+        "phase_type",
+        "stream_id",
+        "start_timestamp_s",
+        "end_timestamp_s",
+        "source"
+      ],
+      "properties": {
+        "phase_id": {
+          "type": "string"
+        },
+        "phase_type": {
+          "enum": [
+            "start",
+            "release",
+            "loading",
+            "cocking",
+            "acceleration",
+            "deceleration",
+            "finish"
+          ]
+        },
+        "stream_id": {
+          "type": "string"
+        },
+        "start_timestamp_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "end_timestamp_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "participant_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "human_annotation",
+            "model_prediction",
+            "human_correction",
+            "rule_based_estimate",
+            "interpolated",
+            "imported",
+            "sensor_measurement"
+          ]
+        },
+        "tool": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "model_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "annotator_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "imu_stream": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "stream_id",
+        "sensor_id",
+        "body_segment",
+        "timing"
+      ],
+      "properties": {
+        "stream_id": {
+          "type": "string"
+        },
+        "sensor_id": {
+          "type": "string"
+        },
+        "body_segment": {
+          "type": "string"
+        },
+        "sampling_rate_hz": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        },
+        "timing": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "timebase"
+          ],
+          "properties": {
+            "timebase": {
+              "type": "string"
+            },
+            "clock_offset_s": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "synchronization_uncertainty_s": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "sync_method": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "calibration": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "samples_uri": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "calibration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "calibration_id",
+        "stream_id",
+        "method",
+        "status"
+      ],
+      "properties": {
+        "calibration_id": {
+          "type": "string"
+        },
+        "stream_id": {
+          "type": "string"
+        },
+        "method": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "valid",
+            "provisional",
+            "failed",
+            "not_assessed"
+          ]
+        },
+        "homography_image_to_court": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "observed_correspondences": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "image_xy",
+              "court_xy_m",
+              "evidence_status"
+            ],
+            "properties": {
+              "image_xy": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "court_xy_m": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "evidence_status": {
+                "enum": [
+                  "observed",
+                  "inferred",
+                  "unresolved"
+                ]
+              }
+            }
+          }
+        },
+        "reprojection_error_px": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "uncertainty": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "valid_from_timestamp_s": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "valid_to_timestamp_s": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      }
+    },
+    "preprocessing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "run_id",
+        "stream_id",
+        "operation",
+        "input_sha256",
+        "output_sha256"
+      ],
+      "properties": {
+        "run_id": {
+          "type": "string"
+        },
+        "stream_id": {
+          "type": "string"
+        },
+        "operation": {
+          "type": "string"
+        },
+        "parameters": {
+          "type": "object"
+        },
+        "input_sha256": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$"
+        },
+        "output_sha256": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$"
+        },
+        "software_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "coordinate_transform": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "quality": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "assessment_id",
+        "stream_id",
+        "scope",
+        "status",
+        "checks"
+      ],
+      "properties": {
+        "assessment_id": {
+          "type": "string"
+        },
+        "stream_id": {
+          "type": "string"
+        },
+        "scope": {
+          "enum": [
+            "video",
+            "frame",
+            "object_crop",
+            "calibration",
+            "annotation"
+          ]
+        },
+        "status": {
+          "enum": [
+            "usable",
+            "usable_with_preprocessing",
+            "limited",
+            "not_recommended",
+            "not_assessed"
+          ]
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "status"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "pass",
+                  "warning",
+                  "fail",
+                  "not_assessed"
+                ]
+              },
+              "value": {
+                "type": [
+                  "number",
+                  "string",
+                  "boolean",
+                  "null"
+                ]
+              },
+              "unit": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "notes": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_created_by",
+        "record_created_at",
+        "history"
+      ],
+      "properties": {
+        "record_created_by": {
+          "type": "string"
+        },
+        "record_created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "history": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "action",
+              "timestamp"
+            ],
+            "properties": {
+              "action": {
+                "type": "string"
+              },
+              "timestamp": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "actor": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "reason": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "target_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "previous_value": {
+                "type": [
+                  "object",
+                  "array",
+                  "string",
+                  "number",
+                  "boolean",
+                  "null"
+                ]
+              },
+              "new_value": {
+                "type": [
+                  "object",
+                  "array",
+                  "string",
+                  "number",
+                  "boolean",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
