@@ -31,8 +31,8 @@ This document supplements Section 3 of the main [README](../README.md) with impl
 
 ## Stage 6 — Gold Standard record
 
-- One JSON object per frame, merging automatic pose, human annotation, IMU readings, equipment segmentation, and the computed `joint_reliability` score. See [`schema/gold_record.example.json`](../schema/gold_record.example.json).
+- The target data contract is a session-level Canonical Research Record with separate video streams, optional IMU streams, time-stamped observations, interval phases, instantaneous events, calibration, preprocessing and provenance. See [the draft schema](../schema/canonical_research_record.schema.json). The older [frame-level Gold Record example](../schema/gold_record.example.json) is retained as a historical prototype, not a complete implementation.
 
 ## Stage 7 — Export
 
-- A single exporter converts the Gold Standard records into COCO Keypoints, YOLO-Pose, RTMPose/MMPose, OpenPose, or the native TennisLabAI JSON — see README Section 10.
+- Exporters must be derived from the canonical record and must declare which fields they discard. The complete set of target formats is a design goal; each exporter must be implemented and tested before it is described as available.
