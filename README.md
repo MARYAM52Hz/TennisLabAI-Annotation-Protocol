@@ -234,6 +234,7 @@ Current CVAT labels: [`cvat/project/labels.json`](./cvat/project/labels.json)
 CVAT-to-research mapping: [`docs/cvat_mapping.md`](./docs/cvat_mapping.md)
 Canonical record contract (draft 0.1.0): [`schema/canonical_research_record.schema.json`](./schema/canonical_research_record.schema.json)
 Canonical Field example: [`schema/canonical_research_record.example.json`](./schema/canonical_research_record.example.json)
+Canonical Laboratory example: [`schema/canonical_research_record.laboratory.example.json`](./schema/canonical_research_record.laboratory.example.json)
 Historical frame-level prototype: [`schema/gold_record.example.json`](./schema/gold_record.example.json)
 
 ## 9. Annotation rules
