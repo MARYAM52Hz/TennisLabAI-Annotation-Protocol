@@ -1,14 +1,15 @@
 # CVAT Configuration
 
-This directory contains the configuration files required to reproduce the TennisLabAI annotation environment.
+This directory contains the checked-in CVAT project label configuration used by the TennisLabAI annotation workflow.
 
-Contents:
+## Available
 
-- Project templates
-- Label definitions
-- Skeleton configuration
-- Annotation attributes
-- Example annotation files
-- Export utilities
+- `project/labels.json`: exported CVAT label definitions, skeleton sublabels and label attributes.
 
-These files define the official annotation specification used throughout the TennisLabAI Annotation Protocol.
+## Not included in this repository yet
+
+- Reproducible CVAT project/task templates.
+- Example video annotation exports (CVAT XML).
+- Automated export or conversion utilities.
+
+The conceptual taxonomy is documented in [`schema/label_schema.yaml`](../schema/label_schema.yaml). The current CVAT-to-research mapping and known differences are documented in [`docs/cvat_mapping.md`](../docs/cvat_mapping.md).
