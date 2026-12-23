@@ -43,3 +43,7 @@ The protocol's current CVAT configuration and the TennisLabAI serve-reel parser 
 - Major: incompatible changes to required fields, semantics or coordinate conventions.
 
 A record must declare `schema_version`. Consumers must reject unsupported major versions rather than silently reinterpret them.
+
+## Validation
+
+The example record is checked against the JSON Schema in the repository's automated test suite. A schema-valid record is structurally valid; it is not, by itself, evidence that the underlying annotation or measurement is scientifically correct.
