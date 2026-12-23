@@ -66,6 +66,14 @@ The CVAT configuration's `E_serve_stage` has seven interval-like values: start, 
 
 The literature's eight-stage terminology may still be used in explanatory material, but the data model must not encode an instantaneous contact as a duration-bearing phase.
 
+## Review and confidence metadata
+
+The current CVAT `P_player_skeleton` parent label has a `player_id` track attribute, but its point sublabels do not define explicit `visibility`, `confidence`, `human_corrected` or `review_status` attributes. CVAT's native per-shape `occluded` and `outside` flags are available and are preserved by the TennisLabAI parser; an explicit `uncertain` state and reviewer/correction history are not represented in the current label file.
+
+The conceptual `label_schema.yaml` describes a richer target vocabulary than the current CVAT configuration. It must not be described as a byte-for-byte CVAT template until these fields are added or a documented import/review workflow supplies them.
+
+The current CVAT configuration also has no top-level `serve_type` tag. Some serve classification information is instead carried by `B_contact_racket.stroke_type` and `spin`; the canonical adapter must map these attributes explicitly and preserve their original names/values.
+
 ## IMU
 
 The current CVAT project labels do not contain an IMU stream or per-frame IMU validation label. This is intentional for the canonical model: IMU samples belong in a separate, time-stamped sensor stream with sensor identity, body segment, calibration, clock relationship and synchronization uncertainty. Field records may omit IMU entirely.
