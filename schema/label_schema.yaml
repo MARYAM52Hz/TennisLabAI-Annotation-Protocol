@@ -1,6 +1,7 @@
 # TennisLabAI Annotation Protocol — Label Schema (v1.0)
-# CVAT-ready conceptual configuration.
-# See ../README.md for full protocol documentation and references.
+# Conceptual taxonomy for TennisLabAI.
+# The current CVAT project export configuration lives in ../cvat/project/labels.json.
+# See ../docs/cvat_mapping.md for the explicit mapping and known implementation gaps.
 
 project:
   name: TennisLabAI
@@ -25,12 +26,9 @@ labels:
       - name: human_corrected
         input_type: checkbox
         default_value: "false"
-      - name: imu_available
-        input_type: checkbox
-        default_value: "false"
-      - name: joint_reliability
+      - name: review_status
         input_type: select
-        values: [high, medium, low]
+        values: [unreviewed, needs_review, corrected, approved, rejected]
 
   - name: player_skeleton_biomech
     type: skeleton
