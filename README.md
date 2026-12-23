@@ -75,9 +75,9 @@ flowchart TD
     S --> E
     E["Stage 4 — IMU synchronization module<br/>frame timestamp ↔ IMU timestamp matching"] --> F
 
-    F["Stage 5 — Biomechanical validation<br/>compare vs. reference kinematic ranges<br/>compute Joint Reliability score"] --> G
+    F["Stage 5 — Quality review<br/>independent diagnostics; reference ranges are review cues"] --> G
 
-    G["Stage 6 — Gold Standard annotation record<br/>{automatic_pose, human_annotation, imu, reliability}"] --> H
+    G["Stage 6 — Canonical research record<br/>separate observations, sensor streams, provenance and uncertainty"] --> H
 
     H["Stage 7 — Dataset export<br/>YOLO-Pose · COCO · RTMPose · MMPose · OpenPose · custom JSON"] --> I
 
@@ -88,8 +88,8 @@ flowchart TD
 
 - **Preservation** — the raw automatic-model output is never deleted or overwritten.
 - **Model-agnostic** — independent of the source pose-estimation model and the target training architecture.
-- **Traceability** — every value in the final record can be traced back to its originating layer (automatic / human / IMU) and quality score.
-- **Multi-format export** — one Gold Standard record, several downstream training formats.
+- **Traceability** — each observation and sensor stream carries its own source, timing and review state; derived values retain links to their inputs.
+- **Multi-format export** — one source-preserving canonical record can support multiple explicitly derived training exports.
 
 ## 4. Annotation hierarchy
 
@@ -133,7 +133,7 @@ The literature describes an eight-stage serve model [[1]](#12-references). For a
 
 ### 5.1 Reference kinematic ranges (for quality validation)
 
-Values below are pooled means (± SD) from a meta-analysis of 27 independent studies [[2]](#12-references). They are used as **quality-monitoring guidance**, not as absolute ground truth, when computing the Joint Reliability score (Section 7.3).
+Values below are pooled means (± SD) from a meta-analysis of 27 independent studies [[2]](#12-references). They are **contextual quality-review references**, not ground truth and not automatic rejection thresholds.
 
 | Key point | Parameter | Reference value | Source |
 |---|---|---|---|
@@ -217,20 +217,22 @@ The racket is segmented into biomechanically meaningful parts, rather than one b
 | `linear_acceleration` | vector3 (m/s²) | |
 | `sync_quality` | `good` / `acceptable` / `poor` | Temporal alignment quality |
 
-### 7.3 Joint Reliability score
+### 7.3 Quality diagnostics (composite score not yet validated)
 
-Computed per joint, per frame, from three signals:
+The current protocol does **not** define a validated composite Joint Reliability score. The following signals must remain separate:
 
-1. Pixel distance between automatic prediction and human correction.
-2. Agreement of the derived joint angle with the reference ranges in Section 5.1 (at key serve points).
-3. Availability and sync quality of the matching IMU stream.
+1. Pixel distance between a model prediction and a reviewed human annotation (agreement, not necessarily true error).
+2. Anatomical or literature-range checks (review prompts; unusual values may be genuine individual movement).
+3. IMU availability, synchronization quality and sensor-specific uncertainty (independent evidence, not a prerequisite for Field footage).
 
-Output: `high` / `medium` / `low` — used as a quality filter before final dataset export.
+Do not combine these into `high` / `medium` / `low` until the formula, normalization, missing-modality behavior and thresholds have been specified and validated against an independent reference. Missing IMU must be represented as unavailable, not as evidence of a poor visual annotation.
 
 ## 8. Label schema
 
-Machine-readable label schema: [`schema/label_schema.yaml`](./schema/label_schema.yaml)
-Sample Gold Standard frame record: [`schema/gold_record.example.json`](./schema/gold_record.example.json)
+Conceptual label schema: [`schema/label_schema.yaml`](./schema/label_schema.yaml)
+Canonical record contract (draft 0.1.0): [`schema/canonical_research_record.schema.json`](./schema/canonical_research_record.schema.json)
+Canonical Field example: [`schema/canonical_research_record.example.json`](./schema/canonical_research_record.example.json)
+Historical frame-level prototype: [`schema/gold_record.example.json`](./schema/gold_record.example.json)
 
 ## 9. Annotation rules
 
@@ -249,7 +251,7 @@ Sample Gold Standard frame record: [`schema/gold_record.example.json`](./schema/
 | YOLO-Pose | normalized TXT | Direct fine-tuning of YOLO-Pose models |
 | RTMPose / MMPose | MMPose JSON | OpenMMLab ecosystem training |
 | OpenPose | JSON | Motion-analysis tools built on OpenPose |
-| TennisLabAI custom | JSON (Section 8) | Retains all three data layers for further research |
+| Canonical research record | JSON (draft schema) | Source-preserving research record; adapters and exporters are being integrated |
 
 ## 11. Repository structure
 
