@@ -4,6 +4,8 @@ This mapping describes the current checked-in CVAT project configuration in [`cv
 
 ## Player keypoints
 
+The CVAT project configuration in this repository contains 33 named player points. The checked-in TennisLabAI sample export `IMG_7122_side_annotations.xml` is an older 22-point version: it contains the 18 core body/foot points plus four index/thumb points, but no nose, eye, ear or mouth landmarks. The parser must preserve the labels actually present; it must not fabricate the 11 absent facial points.
+
 The CVAT player skeleton contains 33 named points:
 
 - **Core body (18):** left/right shoulder, elbow, wrist, hip, knee, ankle, heel and foot_index; top_spine; bottom_spine.
@@ -38,7 +40,7 @@ The eye centre labels are the COCO projection. The inner/outer eye points, spine
 
 ### Current TennisLabAI reconstruction subset
 
-The current legacy 3D lift uses 18 points: the 16 bilateral body/foot points listed above excluding face points, plus top_spine and bottom_spine. It does not consume all 33 CVAT points. A COCO-17 export and the 18-point biomechanics subset are therefore two different projections and must not be conflated.
+The current legacy 3D lift uses 18 points: the 16 bilateral body/foot points listed above, plus top_spine and bottom_spine. It does not consume all points in either the 22-point legacy sample or the 33-point current CVAT template. A complete COCO-17 projection requires the face points absent from the 22-point sample; incomplete samples must be marked incomplete rather than padded with guessed coordinates. A COCO-17 export and the 18-point biomechanics subset are therefore two different projections and must not be conflated.
 
 The CVAT schema's left/right labels refer to the participant's anatomical left/right, not image-left/image-right. Horizontal mirroring must swap the anatomical names and preserve the original source coordinates and transform metadata.
 
