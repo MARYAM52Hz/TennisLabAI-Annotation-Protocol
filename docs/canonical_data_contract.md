@@ -28,7 +28,7 @@ Both modes use the same annotation/event vocabulary. Acquisition mode and stream
 
 ## Calibration and uncertainty
 
-Store calibration per video stream and per validity interval. For moving cameras, a single session-wide homography is not assumed. Preserve the estimated image-to-court transform, correspondences, reprojection errors and uncertainty. If a valid transform cannot be supported by evidence, set status to `failed` or `provisional`; do not emit deceptively precise world coordinates.
+Store calibration per video stream and per validity interval. Where available, retain camera intrinsics, distortion coefficients and extrinsics alongside the image-to-court homography. For moving cameras, a single session-wide homography is not assumed. Preserve the estimated image-to-court transform, correspondences, reprojection errors and uncertainty. If a valid transform cannot be supported by evidence, set status to `failed` or `provisional`; do not emit deceptively precise world coordinates.
 
 ## Compatibility and migration
 
