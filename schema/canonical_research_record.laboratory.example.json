@@ -206,5 +206,17 @@
         "target_id": "lab-serve-session-002"
       }
     ]
-  }
+  },
+  "serve_windows": [
+    {
+      "stream_id": "lab-side",
+      "start_timestamp_s": 3.5,
+      "end_timestamp_s": 5.2
+    },
+    {
+      "stream_id": "lab-back",
+      "start_timestamp_s": 3.5,
+      "end_timestamp_s": 5.2
+    }
+  ]
 }
