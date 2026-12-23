@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/MARYAM52Hz/TennisLabAI-Annotation-Protocol/blob/work/canonical-research-record/schema/canonical_research_record.schema.json",
+  "$id": "https://github.com/MARYAM52Hz/TennisLabAI-Annotation-Protocol/blob/main/schema/canonical_research_record.schema.json",
   "title": "TennisLabAI Canonical Research Record",
   "description": "Versioned, modality-aware record for tennis-serve research. This contract preserves source observations, derived estimates, review lineage, timing, calibration and acquisition provenance.",
   "type": "object",
