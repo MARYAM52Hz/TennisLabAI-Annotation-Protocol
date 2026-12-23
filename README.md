@@ -6,7 +6,7 @@
 [![License](https://img.shields.io/badge/license-CC--BY--4.0-blue)](./LICENSE)
 [![Schema](https://img.shields.io/badge/label--schema-YAML-orange)](./schema/label_schema.yaml)
 
-> This repository documents the annotation protocol, label taxonomy, and dataset schema used to build a **Gold Standard** tennis-serve pose dataset by combining automatic pose estimation, expert human correction (via [CVAT](https://www.cvat.ai/)), and wearable IMU sensor data. It is designed to be **model-agnostic**: usable to fine-tune YOLO-Pose, RTMPose, MMPose, OpenPose, or any COCO-compatible keypoint model.
+> This repository documents the annotation protocol, label taxonomy, and evolving data contract for a research-grade tennis-serve dataset. Automatic predictions, human annotations/corrections and optional wearable IMU streams are distinct sources; a Gold Standard designation requires independent review and validation evidence. The protocol is designed to be **model-agnostic**: adaptable to YOLO-Pose, RTMPose, MMPose, OpenPose, or COCO-compatible keypoint models.
 
 ---
 
@@ -30,13 +30,13 @@
 
 ## 1. Motivation
 
-Robust computer-vision models for sports biomechanics need large, accurately annotated datasets. Purely manual annotation is slow and inconsistent between raters; purely automatic annotation carries systematic model bias. This protocol keeps **both** sources — plus a third, independent source (wearable IMU data) — as parallel, non-destructive layers on every frame, so annotation quality can be measured quantitatively rather than assumed.
+Robust computer-vision models for sports biomechanics need large, accurately annotated datasets. Purely manual annotation is slow and inconsistent between raters; purely automatic annotation carries systematic model bias. The protocol is designed to preserve automatic predictions, human annotations/corrections and optional wearable-sensor measurements as distinct, non-destructive sources. IMU is an independent time series when available, not a required field on every video frame.
 
 Design goals:
 
 - **Model-agnostic** — not tied to any single pose-estimation backbone or export format.
 - **Non-destructive** — automatic predictions are never overwritten; human corrections are stored as an additional layer.
-- **Multi-modal** — every frame can carry vision, human-review, and IMU data simultaneously.
+- **Multi-modal when available** — video observations, human review and optional sensor streams retain separate identities, clocks and provenance.
 - **Biomechanically grounded** — the temporal taxonomy follows a peer-reviewed 8-stage serve model, and reference joint-angle ranges come from a published meta-analysis (Section 5.1).
 - **Research-grade** — designed to be published as a supplementary dataset artifact (thesis appendix / benchmark release), not just an internal labeling tool.
 
