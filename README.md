@@ -248,6 +248,8 @@ Historical frame-level prototype: [`schema/gold_record.example.json`](./schema/g
 
 ## 10. Export formats
 
+The formats below are target interoperability formats. Their listing is not a claim that exporters for all of them are currently implemented; each adapter must be added and tested against the canonical record before being treated as available.
+
 | Format | File type | Use case |
 |---|---|---|
 | COCO Keypoints | JSON | Standard research benchmark, OKS evaluation |
