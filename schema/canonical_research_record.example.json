@@ -153,5 +153,12 @@
       "model_id": null,
       "annotator_id": null
     }
-  }
+  },
+  "serve_windows": [
+    {
+      "stream_id": "video-side-001",
+      "start_timestamp_s": 3.5,
+      "end_timestamp_s": 5.2
+    }
+  ]
 }
