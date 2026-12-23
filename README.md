@@ -119,13 +119,14 @@ graph TD
 
 The literature describes an eight-stage serve model [[1]](#12-references). For annotation storage, the seven time-extended phases are represented as intervals; instantaneous events such as racket-ball contact are stored separately and are not represented as phase intervals.
 
-| Stage | Name | Phase | Description |
+| Literature stage | Name | Category | Description |
 |---|---|---|---|
 | 1 | Start | Preparation | Initial stance; reflects individual style; low shoulder/scapular muscle activation. |
 | 2 | Release | Preparation | The instant the ball leaves the non-dominant hand. |
 | 3 | Loading | Preparation | Weight transfer and knee flexion; kinetic-chain loading begins. |
 | 4 | Cocking | Preparation | From initiation of shoulder external rotation to maximum external rotation (Trophy Position). |
 | 5 | Acceleration | Acceleration | From racket low point to ball contact — rapid arm/wrist acceleration. |
+| 6 | Contact | Event | Ball–string bed impact; stored as an instantaneous event, not a phase interval. |
 | 7 | Deceleration | Follow-Through | Rapid arm deceleration; peak shoulder/elbow joint loading. |
 | 8 | Finish | Follow-Through | End of motion; return to a balanced/ready position. |
 
