@@ -6,6 +6,10 @@ This document defines the shared research record consumed by TennisLabAI and pro
 
 The machine-readable contract is in [`canonical_research_record.schema.json`](../schema/canonical_research_record.schema.json); a minimal field-acquisition example is in [`canonical_research_record.example.json`](../schema/canonical_research_record.example.json).
 
+## Record granularity
+
+One canonical record represents one serve attempt. The acquisition session groups multiple serves from the same capture session; each record has a stable `record_id`, and timestamps remain relative to the source stream's declared timebase. If an input clip contains several serves, create one record per serve while retaining the shared session and media references.
+
 ## Acquisition modes
 
 - **Field:** ordinary user-submitted footage. One camera, unknown camera parameters, no IMU and incomplete court visibility are valid conditions. Missing modalities must be represented as absent, not fabricated or treated as automatic failure.
