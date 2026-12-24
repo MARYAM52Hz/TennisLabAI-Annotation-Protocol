@@ -74,7 +74,17 @@ The current CVAT `P_player_skeleton` parent label has a `player_id` track attrib
 
 The conceptual `label_schema.yaml` describes a richer target vocabulary than the current CVAT configuration. It must not be described as a byte-for-byte CVAT template until these fields are added or a documented import/review workflow supplies them.
 
-The current CVAT configuration also has no top-level `serve_type` tag. Some serve classification information is instead carried by `B_contact_racket.stroke_type` and `spin`; the canonical adapter must map these attributes explicitly and preserve their original names/values.
+The current CVAT configuration also has no top-level `serve_type` tag. Some serve classification information is carried by `B_contact_racket.stroke_type` and `spin`. The companion TennisLabAI adapter now applies this explicit mapping:
+
+| CVAT track attribute | Canonical field | Mapping |
+|---|---|---|
+| `stroke_type=serve_flat` | `serve_context.serve_type` | `flat` |
+| `stroke_type=serve_kick` | `serve_context.serve_type` | `kick` |
+| `stroke_type=serve_slice` | `serve_context.serve_type` | `slice` |
+| `stroke_type=unknown` | `serve_context.serve_type` | `unknown` |
+| `spin` | `serve_context.spin` | Exact vocabulary match (`topspin`, `backspin`, `flat`, `unknown`) |
+
+Raw CVAT attributes remain preserved in observation `source_metadata`. Unrecognized values map to canonical `unknown`, not to a guessed class. Conflicting values across racket-contact tracks, or conflicts with caller-supplied canonical serve context, cause the adapter to fail rather than selecting one silently. Other attributes such as `grip_type`, `impact_zone`, `frame_exact`, and ground-contact `bounce_type` remain preserved as source metadata pending explicit canonical mappings.
 
 ## Canonical source metadata mapping
 
