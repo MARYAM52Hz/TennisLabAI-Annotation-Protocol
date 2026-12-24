@@ -27,7 +27,12 @@
       "dataset",
       "trial"
     ],
-    "weighting": "equal_observation"
+    "weighting": "equal_observation",
+    "supported_methods": [
+      "mean",
+      "median",
+      "root_mean_square"
+    ]
   },
   "input_requirements": {
     "observation_types": [
