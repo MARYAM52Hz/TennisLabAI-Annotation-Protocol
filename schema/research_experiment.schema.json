@@ -285,7 +285,7 @@
         },
         "current_protocol_version": {
           "type": "string",
-          "pattern": "^[0-9]+\\[.][0-9]+\\[.][0-9]+$"
+          "pattern": "^[0-9]+[.][0-9]+[.][0-9]+$"
         },
         "lifecycle_status": {
           "enum": [
@@ -330,7 +330,7 @@
         },
         "protocol_version": {
           "type": "string",
-          "pattern": "^[0-9]+\\[.][0-9]+\\[.][0-9]+$"
+          "pattern": "^[0-9]+[.][0-9]+[.][0-9]+$"
         },
         "protocol_status": {
           "enum": [
@@ -898,7 +898,7 @@
         },
         "protocol_version": {
           "type": "string",
-          "pattern": "^[0-9]+\\[.][0-9]+\\[.][0-9]+$"
+          "pattern": "^[0-9]+[.][0-9]+[.][0-9]+$"
         },
         "dataset_snapshot_id": {
           "$ref": "#/$defs/id"
