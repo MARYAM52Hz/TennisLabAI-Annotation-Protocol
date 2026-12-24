@@ -18,7 +18,9 @@ This changelog records protocol artifacts and schema milestones. It does not imp
 - Restrict serve `stroke_type` options to serve categories.
 - Remove the ambiguous numeric-zero impact-speed field from the v1.1 template; measured speed belongs in a separately specified measurement field with units and provenance.
 - Add regression tests for v1-to-v1.1 structural compatibility and neutral-default semantics.
-- The active `labels.json` remains unchanged; v1.1 is not yet validated through a live CVAT import/export cycle.
+- Add `cvat/project/labels.v1.2.json` as a separate proposal replacing the ambiguous frame-level `E_serve_stage` tag with paired `E_serve_phase_start` and `E_serve_phase_end` tags.
+- Define half-open phase intervals from actual presentation timestamps and reject incomplete, duplicate, overlapping or out-of-order boundary pairs.
+- The active `labels.json` and v1.1 proposal remain unchanged; v1.2 is not yet validated through a live CVAT import/export cycle.
 
 ## 1.0 — initial protocol prototype
 
