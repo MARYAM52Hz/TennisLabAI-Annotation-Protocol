@@ -24,6 +24,29 @@ class CvatTemplateTests(unittest.TestCase):
         cls.old = by_name(cls.v1)
         cls.new = by_name(cls.v11)
 
+    def test_v12_replaces_ambiguous_stage_tag_with_explicit_boundary_tags(self):
+        v12 = by_name(load(ROOT / "cvat" / "project" / "labels.v1.2.json"))
+        self.assertNotIn("E_serve_stage", v12)
+        self.assertIn("E_serve_phase_start", v12)
+        self.assertIn("E_serve_phase_end", v12)
+        for label_name in ("E_serve_phase_start", "E_serve_phase_end"):
+            self.assertEqual(v12[label_name]["type"], "tag")
+            attrs = {a["name"]: a for a in v12[label_name]["attributes"]}
+            self.assertEqual(attrs["phase_type"]["default_value"], "unknown")
+            self.assertIn("finish", attrs["phase_type"]["values"])
+            self.assertEqual(attrs["player_id"]["default_value"], "unknown")
+        self.assertEqual(
+            [p["name"] for p in v12["P_player_skeleton"]["sublabels"]],
+            [p["name"] for p in self.new["P_player_skeleton"]["sublabels"]],
+        )
+
+    def test_v12_preserves_non_temporal_v11_labels(self):
+        v12 = by_name(load(ROOT / "cvat" / "project" / "labels.v1.2.json"))
+        for name in self.new:
+            if name != "E_serve_stage":
+                self.assertIn(name, v12)
+        self.assertEqual(len(v12), len(self.new) + 1)
+
     def test_v11_preserves_all_label_names(self):
         self.assertEqual(list(self.old), list(self.new))
 
