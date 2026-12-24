@@ -42,3 +42,11 @@ This changelog records protocol artifacts and schema milestones. It does not imp
 - Add a framework-agnostic schema covering Experiment, Experiment Protocol, Dataset Snapshot, Split Manifest, Run and Trial.
 - Add six illustrative examples, strict schema tests and documentation.
 - Separate immutable dataset identity from split allocation and separate computational Run status from scientific approval.
+
+
+## Unreleased — baseline, metric and metric-result contracts (EM-02)
+
+- Add independent, versioned schemas for Baseline definitions, Metric definitions and provenance-linked Metric Results.
+- Add illustrative pose-estimation Baseline, 2D keypoint localization Metric and explicitly not-assessed Metric Result examples.
+- Require exact registry versions and explicit Trial, Dataset Snapshot, Split Manifest and reference provenance in Metric Results.
+- Document scientific interpretation safeguards and distinguish schema validity from scientific validity.
