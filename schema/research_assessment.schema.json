@@ -1,0 +1,216 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/MARYAM52Hz/TennisLabAI-Annotation-Protocol/blob/main/schema/research_assessment.schema.json",
+  "title": "TennisLabAI Research Assessment Contracts",
+  "description": "Versioned sidecar contracts for dataset quality, scientific validation and reproducible research report manifests. These artifacts supplement rather than overload the Canonical Research Record.",
+  "oneOf": [
+    { "$ref": "#/$defs/dataset_quality_report" },
+    { "$ref": "#/$defs/scientific_validation_report" },
+    { "$ref": "#/$defs/research_report_manifest" }
+  ],
+  "$defs": {
+    "artifact_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["artifact_id", "artifact_type"],
+      "properties": {
+        "artifact_id": { "type": "string", "minLength": 1 },
+        "artifact_type": { "type": "string", "minLength": 1 },
+        "uri": { "type": ["string", "null"] },
+        "sha256": { "type": ["string", "null"], "pattern": "^[a-fA-F0-9]{64}$" },
+        "version": { "type": ["string", "null"] }
+      }
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["target_type", "target_id"],
+      "properties": {
+        "target_type": { "enum": ["asset", "stream", "record", "participant", "session", "dataset", "analysis", "metric"] },
+        "target_id": { "type": "string", "minLength": 1 }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/artifact_ref" }
+    },
+    "dimension": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dimension", "scope", "status", "checks"],
+      "properties": {
+        "dimension": { "enum": ["acquisition", "image", "temporal", "annotation", "geometry", "reconstruction", "biomechanical", "provenance", "integrity"] },
+        "scope": { "enum": ["asset", "stream", "record", "participant", "session", "dataset", "analysis"] },
+        "status": { "enum": ["passed", "passed_with_limitations", "pending", "failed", "not_assessed", "not_applicable"] },
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["check_id", "status"],
+            "properties": {
+              "check_id": { "type": "string", "minLength": 1 },
+              "status": { "enum": ["pass", "warning", "fail", "not_assessed", "not_applicable"] },
+              "value": { "type": ["number", "string", "boolean", "null"] },
+              "unit": { "type": ["string", "null"] },
+              "reason_codes": { "type": "array", "items": { "type": "string" } },
+              "evidence_refs": { "$ref": "#/$defs/evidence" },
+              "notes": { "type": ["string", "null"] }
+            }
+          }
+        },
+        "limitations": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "task_eligibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["analysis_type", "status", "reason_codes"],
+      "properties": {
+        "analysis_type": { "type": "string", "minLength": 1 },
+        "status": { "enum": ["eligible", "eligible_with_limitations", "ineligible", "not_assessed", "not_applicable"] },
+        "reason_codes": { "type": "array", "items": { "type": "string" } },
+        "evidence_refs": { "$ref": "#/$defs/evidence" },
+        "limitations": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "dataset_quality_report": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["report_type", "schema_version", "report_id", "target", "assessed_at", "assessor", "dimensions", "task_eligibility", "input_refs"],
+      "properties": {
+        "report_type": { "const": "dataset_quality" },
+        "schema_version": { "const": "1.0.0" },
+        "report_id": { "type": "string", "minLength": 1 },
+        "target": { "$ref": "#/$defs/target" },
+        "assessed_at": { "type": "string", "format": "date-time" },
+        "assessor": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["mode"],
+          "properties": {
+            "mode": { "enum": ["automated", "human", "mixed"] },
+            "assessor_id": { "type": ["string", "null"] }
+          }
+        },
+        "input_refs": { "type": "array", "items": { "$ref": "#/$defs/artifact_ref" } },
+        "dimensions": { "type": "array", "items": { "$ref": "#/$defs/dimension" }, "minItems": 1 },
+        "task_eligibility": { "type": "array", "items": { "$ref": "#/$defs/task_eligibility" } },
+        "limitations": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "scientific_validation_report": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["report_type", "schema_version", "validation_id", "target", "validation_scope", "method", "reference_standard", "sample", "metrics", "decision", "created_at"],
+      "properties": {
+        "report_type": { "const": "scientific_validation" },
+        "schema_version": { "const": "1.0.0" },
+        "validation_id": { "type": "string", "minLength": 1 },
+        "target": { "$ref": "#/$defs/target" },
+        "validation_scope": { "enum": ["2d_pose", "3d_pose", "event_timing", "biomechanical_metric", "calibration", "model_benchmark", "annotation_reliability"] },
+        "method": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["method_id", "method_version"],
+          "properties": {
+            "method_id": { "type": "string" },
+            "method_version": { "type": "string" },
+            "configuration_ref": { "$ref": "#/$defs/artifact_ref" },
+            "model_version": { "type": ["string", "null"] }
+          }
+        },
+        "reference_standard": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "description", "limitations"],
+          "properties": {
+            "kind": { "enum": ["human_adjudication", "motion_capture", "high_speed_video", "calibrated_sensor", "instrumented_measurement", "other", "none"] },
+            "description": { "type": "string" },
+            "uncertainty": { "type": ["object", "null"] },
+            "limitations": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "sample": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["unit", "n"],
+          "properties": {
+            "unit": { "enum": ["participant", "session", "record", "frame", "event", "joint_observation", "metric_observation"] },
+            "n": { "type": "integer", "minimum": 0 },
+            "split_policy": { "type": ["string", "null"] },
+            "participant_disjoint": { "type": ["boolean", "null"] }
+          }
+        },
+        "metrics": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "value", "unit"],
+            "properties": {
+              "name": { "type": "string" },
+              "value": { "type": "number" },
+              "unit": { "type": "string" },
+              "sample_size": { "type": ["integer", "null"], "minimum": 0 },
+              "confidence_interval": { "type": ["array", "null"], "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+              "stratification": { "type": "object" }
+            }
+          }
+        },
+        "decision": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "criteria"],
+          "properties": {
+            "status": { "enum": ["passed", "passed_with_limitations", "failed", "pending", "not_assessed"] },
+            "criteria": { "type": "array", "items": { "type": "string" } },
+            "reviewer_id": { "type": ["string", "null"] },
+            "decision_ref": { "$ref": "#/$defs/artifact_ref" }
+          }
+        },
+        "input_refs": { "type": "array", "items": { "$ref": "#/$defs/artifact_ref" } },
+        "limitations": { "type": "array", "items": { "type": "string" } },
+        "created_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "research_report_manifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["report_type", "schema_version", "report_id", "study_id", "created_at", "research_question", "dataset_refs", "software", "analysis_refs", "quality_report_refs", "validation_report_refs", "inclusion", "exclusion", "limitations", "release_status"],
+      "properties": {
+        "report_type": { "const": "research_report_manifest" },
+        "schema_version": { "const": "1.0.0" },
+        "report_id": { "type": "string" },
+        "study_id": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" },
+        "research_question": { "type": "string" },
+        "dataset_refs": { "type": "array", "items": { "$ref": "#/$defs/artifact_ref" } },
+        "software": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["repository", "commit"],
+          "properties": {
+            "repository": { "type": "string" },
+            "commit": { "type": "string" },
+            "protocol_repository": { "type": ["string", "null"] },
+            "protocol_commit": { "type": ["string", "null"] },
+            "schema_version": { "type": ["string", "null"] }
+          }
+        },
+        "analysis_refs": { "type": "array", "items": { "$ref": "#/$defs/artifact_ref" } },
+        "model_run_refs": { "type": "array", "items": { "$ref": "#/$defs/artifact_ref" } },
+        "preprocessing_refs": { "type": "array", "items": { "$ref": "#/$defs/artifact_ref" } },
+        "calibration_refs": { "type": "array", "items": { "$ref": "#/$defs/artifact_ref" } },
+        "quality_report_refs": { "type": "array", "items": { "$ref": "#/$defs/artifact_ref" } },
+        "validation_report_refs": { "type": "array", "items": { "$ref": "#/$defs/artifact_ref" } },
+        "inclusion": { "type": "array", "items": { "type": "string" } },
+        "exclusion": { "type": "array", "items": { "type": "string" } },
+        "participant_split_policy": { "type": ["string", "null"] },
+        "limitations": { "type": "array", "items": { "type": "string" } },
+        "release_status": { "enum": ["internal_draft", "internal_review", "validated_subset", "research_release", "restricted", "withdrawn"] },
+        "privacy_review_ref": { "$ref": "#/$defs/artifact_ref" }
+      }
+    }
+  }
+}

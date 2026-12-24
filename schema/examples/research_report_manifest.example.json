@@ -1,0 +1,29 @@
+{
+  "report_type": "research_report_manifest",
+  "schema_version": "1.0.0",
+  "report_id": "report-serve-pose-001",
+  "study_id": "study-serve-pose",
+  "created_at": "2026-12-24T10:00:00Z",
+  "research_question": "Does joint-level multi-model fusion improve 2D pose accuracy over individual models?",
+  "dataset_refs": [
+    { "artifact_id": "dataset-subset-v1", "artifact_type": "dataset_snapshot", "version": "1.0.0" }
+  ],
+  "software": {
+    "repository": "MARYAM52Hz/TennisLabAI",
+    "commit": "example-commit-sha",
+    "protocol_repository": "MARYAM52Hz/TennisLabAI-Annotation-Protocol",
+    "protocol_commit": "example-protocol-sha",
+    "schema_version": "0.1.0"
+  },
+  "analysis_refs": [],
+  "model_run_refs": [],
+  "preprocessing_refs": [],
+  "calibration_refs": [],
+  "quality_report_refs": [],
+  "validation_report_refs": [],
+  "inclusion": ["Participant-disjoint held-out test records."],
+  "exclusion": ["Records without adjudicated reference annotations."],
+  "participant_split_policy": "participant-disjoint",
+  "limitations": ["Illustrative manifest; no experiment has been run."],
+  "release_status": "internal_draft"
+}
