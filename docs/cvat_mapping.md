@@ -66,7 +66,7 @@ The CVAT configuration's `E_serve_stage` is a **frame-level tag** with seven sta
 
 Consequently, a tag records a stage label at one frame. It does not encode both boundaries of a duration-bearing phase interval. The canonical `phases` contract requires explicit start and end timestamps. A single `E_serve_stage` tag must not be converted directly into a canonical phase, and first/last occurrences must not be treated as interval boundaries without a separately reviewed policy.
 
-The conceptual YAML's `serve_phase` remains an interval-level target vocabulary, not a byte-for-byte representation of the current CVAT tag. The companion TennisLabAI parser now preserves root-level frame tags and the canonical exporter fails closed when such tags are present until an explicit mapping is implemented. The point-timed `B_contact_racket` annotation remains a separate event; contact must not be encoded as a duration-bearing phase.
+The conceptual YAML's `serve_phase` remains an interval-level target vocabulary, not a byte-for-byte representation of the current CVAT tag. In the proposed v1.1 template, the frame-level `stage` selector now defaults to `unknown` rather than `start` so an unreviewed/default selection cannot imply a start-stage observation. The companion TennisLabAI parser now preserves root-level frame tags and the canonical exporter fails closed when such tags are present until an explicit mapping is implemented. The point-timed `B_contact_racket` annotation remains a separate event; contact must not be encoded as a duration-bearing phase.
 
 ## Review and confidence metadata
 
