@@ -7,7 +7,7 @@ Run this as a separate test project; do not overwrite v1.1 or an active project.
 1. Import `cvat/project/labels.v1.2.json`.
 2. Confirm `E_serve_phase_start` and `E_serve_phase_end` appear as frame tags.
 3. For one test serve, add matching start/end tags for at least two phases, using the same `phase_type` and `player_id` on each pair.
-4. Export the video task as CVAT XML and verify that each tag retains its label, frame index, `phase_type`, and `player_id`.
+4. Export the video task as CVAT XML and verify that each tag retains its label, frame index, `phase_type`, and `player_id`. The CVAT `player_id` pairs markers only; it is not a canonical participant ID.
 5. Confirm the start tag is placed on the first frame belonging to the phase and the end tag on the first frame after it.
 6. Confirm the end marker is later than the start marker and that adjacent phases do not overlap.
 7. Run the TennisLabAI canonical exporter with presentation timestamps and verify that the generated `phases` array uses the paired frame PTS values and validates against the pinned Protocol JSON Schema.
