@@ -388,7 +388,7 @@
       {
         "id": 2575808,
         "name": "blurred",
-        "input_type": "checkbox",
+        "input_type": "select",
         "mutable": true,
         "values": [
           "yes",
