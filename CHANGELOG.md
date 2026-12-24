@@ -9,11 +9,12 @@ This changelog records protocol artifacts and schema milestones. It does not imp
 - Add optional, typed per-observation CVAT source metadata to preserve original labels, shape types, track attributes, and shape attributes without conflating them with canonical semantics.
 - Add regression tests for imported/unreviewed defaults and strict source-metadata validation.
 - Separate interval serve phases from instantaneous events.
+- Clarify that CVAT video tags are frame-level and do not encode phase intervals; preserve raw frame tags and require an explicit interval-mapping policy.
 - Document CVAT taxonomy differences and legacy export mappings.
 - Clarify that IMU is optional for Field acquisition and represented as an independent sensor stream.
 - Add `cvat/project/labels.v1.1.json` as a proposed versioned template.
 - Preserve all v1 label names and skeleton landmark names/order in v1.1.
-- Replace misleading attribute defaults with neutral `unknown` values where appropriate.
+- Replace misleading attribute defaults with neutral `unknown` values where appropriate, including the `E_serve_stage.stage` frame-tag selector.
 - Restrict serve `stroke_type` options to serve categories.
 - Remove the ambiguous numeric-zero impact-speed field from the v1.1 template; measured speed belongs in a separately specified measurement field with units and provenance.
 - Add regression tests for v1-to-v1.1 structural compatibility and neutral-default semantics.
