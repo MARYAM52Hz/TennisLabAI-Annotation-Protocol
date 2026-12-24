@@ -82,14 +82,29 @@ labels:
       - { name: sideline,     type: polyline }
       - { name: net,          type: polygon }
 
-  - name: serve_phase
-    type: tag
-    description: "Seven interval phases from the literature model; instantaneous contact is a separate event."
+  - name: serve_phase_start
+    type: frame_tag
+    description: "Explicit first frame belonging to a phase interval. Pair with one matching serve_phase_end tag."
     attributes:
-      - name: stage
+      - name: phase_type
         input_type: select
         values: [start, release, loading, cocking,
-                 acceleration, deceleration, finish]
+                 acceleration, deceleration, finish, unknown]
+      - name: player_id
+        input_type: select
+        values: ["1", "2", unknown]
+
+  - name: serve_phase_end
+    type: frame_tag
+    description: "Explicit first frame after a phase interval. Canonical interval is [start_timestamp, end_timestamp)."
+    attributes:
+      - name: phase_type
+        input_type: select
+        values: [start, release, loading, cocking,
+                 acceleration, deceleration, finish, unknown]
+      - name: player_id
+        input_type: select
+        values: ["1", "2", unknown]
 
   - name: serve_event
     type: tag
