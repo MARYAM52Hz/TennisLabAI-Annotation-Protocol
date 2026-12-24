@@ -639,7 +639,8 @@
               "record_id",
               "record_version",
               "annotation_version_ids",
-              "content_sha256"
+              "content_sha256",
+              "group_keys"
             ],
             "properties": {
               "record_id": {
@@ -662,6 +663,28 @@
               },
               "content_sha256": {
                 "$ref": "#/$defs/digest"
+              },
+              "group_keys": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "participant_id",
+                  "serve_id"
+                ],
+                "properties": {
+                  "participant_id": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "serve_id": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
               }
             }
           }
