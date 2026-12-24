@@ -859,8 +859,39 @@
         },
         "manifest_sha256": {
           "$ref": "#/$defs/digest"
+        },
+        "fold_id": {
+          "type": [
+            "string",
+            "null"
+          ]
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "split_strategy": {
+                "const": "cross_validation"
+              }
+            },
+            "required": [
+              "split_strategy"
+            ]
+          },
+          "then": {
+            "required": [
+              "fold_id"
+            ],
+            "properties": {
+              "fold_id": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      ]
     },
     "run": {
       "type": "object",
@@ -872,7 +903,6 @@
         "experiment_id",
         "protocol_version",
         "dataset_snapshot_id",
-        "split_manifest_id",
         "method",
         "configuration",
         "environment",
@@ -881,7 +911,8 @@
         "status",
         "created_at",
         "outputs",
-        "retry_of_run_id"
+        "retry_of_run_id",
+        "split_manifest_ids"
       ],
       "properties": {
         "artifact_type": {
@@ -901,9 +932,6 @@
           "pattern": "^[0-9]+[.][0-9]+[.][0-9]+$"
         },
         "dataset_snapshot_id": {
-          "$ref": "#/$defs/id"
-        },
-        "split_manifest_id": {
           "$ref": "#/$defs/id"
         },
         "method": {
@@ -1130,6 +1158,14 @@
             "string",
             "null"
           ]
+        },
+        "split_manifest_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 1,
+          "uniqueItems": true
         }
       }
     },
@@ -1144,7 +1180,8 @@
         "trial_type",
         "trial_index",
         "status",
-        "outputs"
+        "outputs",
+        "split_manifest_id"
       ],
       "properties": {
         "artifact_type": {
@@ -1235,6 +1272,9 @@
           "items": {
             "$ref": "#/$defs/artifact_ref"
           }
+        },
+        "split_manifest_id": {
+          "$ref": "#/$defs/id"
         }
       }
     }
