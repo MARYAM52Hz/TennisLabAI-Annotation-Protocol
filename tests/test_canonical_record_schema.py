@@ -1,4 +1,5 @@
 """Validate the canonical example against the published JSON Schema."""
+import copy
 import json
 import pathlib
 import unittest
@@ -50,6 +51,34 @@ class CanonicalRecordSchemaTests(unittest.TestCase):
     def test_contact_is_an_event_not_a_phase(self):
         self.assertEqual(self.example["events"][0]["event_type"], "racket_ball_contact")
         self.assertNotEqual(self.example["phases"][0]["phase_type"], "contact")
+
+    def test_cvat_source_metadata_is_optional_and_preserved(self):
+        record = copy.deepcopy(self.example)
+        observation = record["annotations"][0]
+        observation["source"]["kind"] = "imported"
+        observation["source"]["tool"] = "CVAT"
+        observation["review_status"] = "unreviewed"
+        observation["source_metadata"] = {
+            "format": "CVAT for video 1.1",
+            "label": "P_player_skeleton",
+            "shape_type": "skeleton",
+            "track_attributes": {"player_id": "unknown"},
+            "shape_attributes": {"occluded": "1", "outside": "0", "keyframe": "1"}
+        }
+        errors = list(Draft202012Validator(self.schema).iter_errors(record))
+        self.assertEqual(errors, [], "\\n".join(error.message for error in errors))
+        self.assertEqual(observation["source_metadata"]["track_attributes"]["player_id"], "unknown")
+        self.assertEqual(observation["source_metadata"]["shape_attributes"]["occluded"], "1")
+        self.assertEqual(observation["review_status"], "unreviewed")
+
+    def test_cvat_source_metadata_rejects_unmodeled_top_level_fields(self):
+        record = copy.deepcopy(self.example)
+        record["annotations"][0]["source_metadata"] = {
+            "format": "CVAT for video 1.1",
+            "untracked_field": "must not silently pass"
+        }
+        errors = list(Draft202012Validator(self.schema).iter_errors(record))
+        self.assertTrue(errors)
 
 
 if __name__ == "__main__":
