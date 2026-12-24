@@ -50,6 +50,13 @@ class CvatTemplateTests(unittest.TestCase):
         self.assertEqual(attr["default_value"], "unknown")
         self.assertEqual(set(attr["values"]), {"serve_flat", "serve_kick", "serve_slice", "unknown"})
 
+    def test_stage_tag_has_unknown_default_and_remains_frame_level(self):
+        stage_label = self.new["E_serve_stage"]
+        self.assertEqual(stage_label["type"], "tag")
+        attr = next(a for a in stage_label["attributes"] if a["name"] == "stage")
+        self.assertEqual(attr["default_value"], "unknown")
+        self.assertIn("unknown", attr["values"])
+
     def test_unmeasured_speed_is_not_encoded_as_zero(self):
         attrs = self.new["B_contact_racket"]["attributes"]
         self.assertNotIn("impact_speed_kmh", {a["name"] for a in attrs})
