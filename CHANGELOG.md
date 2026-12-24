@@ -27,3 +27,11 @@ This changelog records protocol artifacts and schema milestones. It does not imp
 - Add the conceptual annotation taxonomy.
 - Add the CVAT project label configuration.
 - Add the frame-level Gold Record prototype and initial architecture documentation.
+
+## Unreleased — research assessment contracts
+
+- Add a versioned sidecar JSON Schema for dataset quality reports, scientific validation reports and reproducible research-report manifests.
+- Add illustrative examples and schema tests for all three artifact types.
+- Define task-specific eligibility separately from quality dimensions; missing or not-assessed evidence cannot be treated as a pass.
+- Explicitly avoid a composite dataset-quality score and keep schema conformance distinct from scientific validity.
+- Preserve the Canonical Research Record v0.1.0 and active CVAT labels unchanged; the new reports are linked sidecar artifacts.

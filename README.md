@@ -305,3 +305,8 @@ If you use this protocol or the resulting dataset, please cite it via [`CITATION
 ---
 
 *A formal, print-ready version of this protocol (with the same content, formatted for committee presentation / thesis appendix) is available as a Word document alongside this repository.*
+
+
+## Dataset quality and scientific validation
+
+Versioned sidecar contracts for dataset-quality assessments, task-specific eligibility, scientific validation and reproducible research-report manifests are defined in [docs/quality_validation_reporting.md](docs/quality_validation_reporting.md) and [schema/research_assessment.schema.json](schema/research_assessment.schema.json). These contracts do not claim that any model or measurement is scientifically validated.
