@@ -1,0 +1,70 @@
+"""Regression checks for the versioned CVAT label templates."""
+import json
+import pathlib
+import unittest
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+V1_PATH = ROOT / "cvat" / "project" / "labels.json"
+V11_PATH = ROOT / "cvat" / "project" / "labels.v1.1.json"
+
+
+def load(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def by_name(labels):
+    return {item["name"]: item for item in labels}
+
+
+class CvatTemplateTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.v1 = load(V1_PATH)
+        cls.v11 = load(V11_PATH)
+        cls.old = by_name(cls.v1)
+        cls.new = by_name(cls.v11)
+
+    def test_v11_preserves_all_label_names(self):
+        self.assertEqual(list(self.old), list(self.new))
+
+    def test_v11_preserves_skeleton_point_names_and_order(self):
+        for label_name in ("P_player_skeleton", "R_racket_skeleton", "C_structured_court"):
+            old_points = [p["name"] for p in self.old[label_name]["sublabels"]]
+            new_points = [p["name"] for p in self.new[label_name]["sublabels"]]
+            self.assertEqual(old_points, new_points, label_name)
+
+    def test_expected_landmark_counts(self):
+        self.assertEqual(len(self.new["P_player_skeleton"]["sublabels"]), 33)
+        self.assertEqual(len(self.new["R_racket_skeleton"]["sublabels"]), 10)
+        self.assertEqual(len(self.new["C_structured_court"]["sublabels"]), 20)
+
+    def test_identity_defaults_are_unknown(self):
+        for label_name in ("P_player_skeleton", "R_racket_skeleton", "R_racket_face",
+                           "B_contact_racket", "M_player_info", "E_serve_stage"):
+            attr = next(a for a in self.new[label_name]["attributes"] if a["name"] == "player_id")
+            self.assertEqual(attr["default_value"], "unknown")
+            self.assertIn("unknown", attr["values"])
+
+    def test_serve_specific_stroke_has_no_forehand_default(self):
+        attr = next(a for a in self.new["B_contact_racket"]["attributes"] if a["name"] == "stroke_type")
+        self.assertEqual(attr["default_value"], "unknown")
+        self.assertEqual(set(attr["values"]), {"serve_flat", "serve_kick", "serve_slice", "unknown"})
+
+    def test_unmeasured_speed_is_not_encoded_as_zero(self):
+        attrs = self.new["B_contact_racket"]["attributes"]
+        self.assertNotIn("impact_speed_kmh", {a["name"] for a in attrs})
+
+    def test_blur_is_three_valued(self):
+        attr = next(a for a in self.new["B_ball"]["attributes"] if a["name"] == "blurred")
+        self.assertEqual(attr["input_type"], "select")
+        self.assertEqual(set(attr["values"]), {"yes", "no", "unknown"})
+        self.assertEqual(attr["default_value"], "unknown")
+
+    def test_exact_frame_is_not_the_default(self):
+        for label_name in ("B_contact_racket", "B_contact_ground"):
+            attr = next(a for a in self.new[label_name]["attributes"] if a["name"] == "frame_exact")
+            self.assertEqual(attr["default_value"], "false")
+
+
+if __name__ == "__main__":
+    unittest.main()
