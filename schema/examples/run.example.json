@@ -21,7 +21,14 @@
         "name": "RTMPose",
         "version": "recorded-version"
       }
-    ]
+    ],
+    "baseline_ref": {
+      "artifact_id": "POSE-JOINT-FUSION-001",
+      "artifact_type": "baseline",
+      "uri": null,
+      "sha256": null,
+      "version": "1.0.0"
+    }
   },
   "configuration": {
     "preprocessing_version": "1.0.0",
