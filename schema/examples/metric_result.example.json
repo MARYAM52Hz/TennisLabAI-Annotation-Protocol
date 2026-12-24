@@ -32,7 +32,8 @@
     "aggregation": "mean",
     "valid_count": 0,
     "excluded_count": 0,
-    "exclusion_reasons": {}
+    "exclusion_reasons": {},
+    "not_evaluated_count": 1200
   },
   "uncertainty": {
     "method": "none",
