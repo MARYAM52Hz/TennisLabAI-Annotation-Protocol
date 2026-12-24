@@ -773,9 +773,10 @@
           "cocking",
           "acceleration",
           "deceleration",
-          "finish"
+          "finish",
+          "unknown"
         ],
-        "default_value": "start"
+        "default_value": "unknown"
       }
     ]
   }
