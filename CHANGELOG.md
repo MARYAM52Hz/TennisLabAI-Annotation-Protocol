@@ -2,14 +2,20 @@
 
 This changelog records protocol artifacts and schema milestones. It does not imply that every planned processing or validation component is implemented.
 
-## Unreleased — canonical record draft 0.1.0
+## Unreleased — canonical record draft 0.1.0 / CVAT template v1.1 proposal
 
 - Add a versioned Canonical Research Record JSON Schema.
 - Add illustrative Field and Laboratory records.
 - Separate interval serve phases from instantaneous events.
 - Document CVAT taxonomy differences and legacy export mappings.
 - Clarify that IMU is optional for Field acquisition and represented as an independent sensor stream.
-- Remove the unsupported composite Joint Reliability claim pending formal specification and validation.
+- Add `cvat/project/labels.v1.1.json` as a proposed versioned template.
+- Preserve all v1 label names and skeleton landmark names/order in v1.1.
+- Replace misleading attribute defaults with neutral `unknown` values where appropriate.
+- Restrict serve `stroke_type` options to serve categories.
+- Remove the ambiguous numeric-zero impact-speed field from the v1.1 template; measured speed belongs in a separately specified measurement field with units and provenance.
+- Add regression tests for v1-to-v1.1 structural compatibility and neutral-default semantics.
+- The active `labels.json` remains unchanged; v1.1 is not yet validated through a live CVAT import/export cycle.
 
 ## 1.0 — initial protocol prototype
 
