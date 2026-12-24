@@ -173,7 +173,8 @@
         "unit",
         "aggregation",
         "valid_count",
-        "excluded_count"
+        "excluded_count",
+        "not_evaluated_count"
       ],
       "properties": {
         "value": {
@@ -209,6 +210,10 @@
         },
         "exclusion_reasons": {
           "type": "object"
+        },
+        "not_evaluated_count": {
+          "type": "integer",
+          "minimum": 0
         }
       }
     },
