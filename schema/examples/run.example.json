@@ -1,0 +1,59 @@
+{
+  "artifact_type": "run",
+  "schema_version": "1.0.0",
+  "run_id": "RUN-POSE-001-001",
+  "experiment_id": "EX-POSE-001",
+  "protocol_version": "1.0.0",
+  "dataset_snapshot_id": "DS-SNAPSHOT-001",
+  "split_manifest_id": "SPLIT-001",
+  "method": {
+    "method_id": "METHOD-FUSION-001",
+    "method_type": "multi_model_fusion",
+    "name": "Joint-level adaptive pose fusion",
+    "components": [
+      {
+        "component_type": "pose_estimator",
+        "name": "ViTPose",
+        "version": "recorded-version",
+        "weights_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      },
+      {
+        "component_type": "pose_estimator",
+        "name": "RTMPose",
+        "version": "recorded-version"
+      }
+    ]
+  },
+  "configuration": {
+    "preprocessing_version": "1.0.0",
+    "fusion_strategy": "joint_level_selection_and_weighted_fusion",
+    "parameters": {}
+  },
+  "environment": {
+    "code_repository": "MARYAM52Hz/TennisLabAI",
+    "code_commit": "0123456789abcdef",
+    "python_version": "3.11",
+    "framework_versions": {
+      "torch": "recorded-version"
+    },
+    "hardware": {
+      "accelerator": "recorded-device"
+    },
+    "container_digest": null
+  },
+  "reproducibility": {
+    "seed": 42,
+    "deterministic_execution": false
+  },
+  "trial_ids": [
+    "TRIAL-001"
+  ],
+  "status": "queued",
+  "created_at": "2026-12-24T10:15:00Z",
+  "started_at": null,
+  "completed_at": null,
+  "outputs": [],
+  "resource_usage": {},
+  "failure": null,
+  "retry_of_run_id": null
+}
