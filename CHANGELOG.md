@@ -6,6 +6,8 @@ This changelog records protocol artifacts and schema milestones. It does not imp
 
 - Add a versioned Canonical Research Record JSON Schema.
 - Add illustrative Field and Laboratory records.
+- Add optional, typed per-observation CVAT source metadata to preserve original labels, shape types, track attributes, and shape attributes without conflating them with canonical semantics.
+- Add regression tests for imported/unreviewed defaults and strict source-metadata validation.
 - Separate interval serve phases from instantaneous events.
 - Document CVAT taxonomy differences and legacy export mappings.
 - Clarify that IMU is optional for Field acquisition and represented as an independent sensor stream.
