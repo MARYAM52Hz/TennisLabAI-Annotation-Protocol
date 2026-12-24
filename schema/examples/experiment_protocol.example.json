@@ -1,0 +1,100 @@
+{
+  "artifact_type": "experiment_protocol",
+  "schema_version": "1.0.0",
+  "experiment_id": "EX-POSE-001",
+  "protocol_version": "1.0.0",
+  "protocol_status": "frozen",
+  "research_question": "Does joint-level model selection or fusion improve pose estimation quality?",
+  "hypotheses": [
+    {
+      "hypothesis_id": "H1",
+      "statement": "Joint-level selection or fusion reduces localization error versus the best single model.",
+      "hypothesis_type": "performance",
+      "role": "confirmatory",
+      "direction": "lower_is_better",
+      "target_outcome_id": "OUT-001"
+    }
+  ],
+  "variables": {
+    "independent": [
+      {
+        "variable_id": "VAR-METHOD",
+        "name": "pose_estimation_method",
+        "levels": [
+          "mediapipe",
+          "vitpose",
+          "rtmpose",
+          "joint_selection",
+          "weighted_fusion"
+        ]
+      }
+    ],
+    "dependent": [
+      {
+        "variable_id": "VAR-ERR",
+        "name": "keypoint_localization_error",
+        "unit": "pixel"
+      }
+    ],
+    "controlled": [
+      {
+        "variable_id": "VAR-SKEL",
+        "name": "canonical_keypoint_definition"
+      }
+    ]
+  },
+  "outcomes": {
+    "primary": [
+      {
+        "outcome_id": "OUT-001",
+        "metric_id": "KEYPOINT_ERROR_2D",
+        "role": "primary",
+        "unit": "pixel",
+        "direction": "lower_is_better",
+        "aggregation_unit": "serve",
+        "evaluation_population": "reference_verified_visible_keypoints"
+      }
+    ],
+    "secondary": [],
+    "exploratory": []
+  },
+  "dataset_policy": {
+    "required_snapshot": true,
+    "split_policy_id": "PARTICIPANT_DISJOINT_V1",
+    "grouping_keys": [
+      "participant_id",
+      "serve_id"
+    ]
+  },
+  "analysis_plan": {
+    "comparison_type": "paired",
+    "confidence_level": 0.95,
+    "effect_size_required": true,
+    "participant_level_analysis": true,
+    "multiple_comparison_policy": "holm"
+  },
+  "acceptance_criteria": [
+    {
+      "criterion_id": "ACC-001",
+      "description": "Primary outcome and uncertainty must be reported for every compared method.",
+      "outcome_id": "OUT-001"
+    }
+  ],
+  "inclusion_criteria": [
+    "Serve records with adjudicated visible 2D keypoints."
+  ],
+  "exclusion_criteria": [
+    "Records with invalid source timestamps."
+  ],
+  "preregistration": {
+    "status": "frozen",
+    "frozen_at": "2026-12-24T10:00:00Z",
+    "primary_outcomes_locked": true,
+    "split_locked": true,
+    "analysis_plan_locked": true,
+    "test_results_accessed_before_freeze": false
+  },
+  "created_at": "2026-12-24T09:00:00Z",
+  "frozen_at": "2026-12-24T10:00:00Z",
+  "supersedes_protocol_version": null
+}
