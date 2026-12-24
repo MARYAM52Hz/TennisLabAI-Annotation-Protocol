@@ -1,0 +1,31 @@
+{
+  "artifact_type": "dataset_snapshot",
+  "schema_version": "1.0.0",
+  "dataset_snapshot_id": "DS-SNAPSHOT-001",
+  "dataset_id": "TENNIS-SERVE-DATASET",
+  "dataset_version": "0.1.0",
+  "created_at": "2026-12-24T10:05:00Z",
+  "records": [
+    {
+      "record_id": "RECORD-001",
+      "record_version": "1.0.0",
+      "annotation_version_ids": [
+        "ANN-001-V3"
+      ],
+      "quality_report_ids": [
+        "QUALITY-001"
+      ],
+      "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  ],
+  "selection": {
+    "inclusion_manifest_id": "INCLUDE-001",
+    "exclusion_manifest_id": "EXCLUDE-001",
+    "selection_policy_version": "1.0.0"
+  },
+  "provenance": {
+    "canonical_schema_version": "0.1.0",
+    "annotation_protocol_version": "1.2.0"
+  },
+  "content_manifest_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+}
