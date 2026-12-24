@@ -1,0 +1,50 @@
+{
+  "artifact_type": "metric_result",
+  "schema_version": "1.0.0",
+  "result_id": "RESULT-POSE-0001",
+  "metric_ref": {
+    "metric_id": "KEYPOINT_ERROR_2D",
+    "version": "1.0.0"
+  },
+  "baseline_ref": {
+    "baseline_id": "POSE-VITPOSE-001",
+    "version": "1.0.0"
+  },
+  "experiment_id": "EX-POSE-001",
+  "run_id": "RUN-POSE-001-001",
+  "trial_id": "TRIAL-001",
+  "dataset_snapshot_id": "DS-SNAPSHOT-001",
+  "split_manifest_id": "SPLIT-001",
+  "evaluated_sample_set": {
+    "sample_unit": "keypoint_observation",
+    "sample_count": 1200,
+    "sample_set_digest": null
+  },
+  "reference": {
+    "type": "human_verified_2d",
+    "version": "ANNOTATION-REV-001",
+    "artifact_id": null
+  },
+  "status": "not_assessed",
+  "result": {
+    "value": null,
+    "unit": "pixel",
+    "aggregation": "mean",
+    "valid_count": 0,
+    "excluded_count": 0,
+    "exclusion_reasons": {}
+  },
+  "uncertainty": {
+    "method": "none",
+    "confidence_level": null,
+    "lower": null,
+    "upper": null
+  },
+  "computation": {
+    "code_repository": "MARYAM52Hz/TennisLabAI",
+    "code_commit": "to_be_specified",
+    "computed_at": "2026-12-24T00:00:00Z",
+    "implementation_version": null,
+    "environment_digest": null
+  }
+}
