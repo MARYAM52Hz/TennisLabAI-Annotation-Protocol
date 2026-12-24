@@ -35,3 +35,10 @@ This changelog records protocol artifacts and schema milestones. It does not imp
 - Define task-specific eligibility separately from quality dimensions; missing or not-assessed evidence cannot be treated as a pass.
 - Explicitly avoid a composite dataset-quality score and keep schema conformance distinct from scientific validity.
 - Preserve the Canonical Research Record v0.1.0 and active CVAT labels unchanged; the new reports are linked sidecar artifacts.
+
+
+## Unreleased — research experiment management contracts
+
+- Add a framework-agnostic schema covering Experiment, Experiment Protocol, Dataset Snapshot, Split Manifest, Run and Trial.
+- Add six illustrative examples, strict schema tests and documentation.
+- Separate immutable dataset identity from split allocation and separate computational Run status from scientific approval.
