@@ -999,6 +999,9 @@
                   }
                 }
               }
+            },
+            "baseline_ref": {
+              "$ref": "#/$defs/artifact_ref"
             }
           }
         },
