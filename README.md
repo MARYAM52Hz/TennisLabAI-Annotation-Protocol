@@ -315,3 +315,13 @@ Versioned sidecar contracts for dataset-quality assessments, task-specific eligi
 ## Research experiment management
 
 Framework-agnostic contracts for experiment definitions, versioned protocols, immutable dataset snapshots, split manifests, execution runs and trials are documented in [docs/research_experiment_management.md](docs/research_experiment_management.md) and defined in [schema/research_experiment.schema.json](schema/research_experiment.schema.json). These contracts record research design and execution provenance; they do not imply scientific approval.
+
+
+## Research experiment and evaluation contracts
+
+The repository also defines versioned, framework-agnostic research records:
+
+- [Research Experiment Management](./docs/research_experiment_management.md) — Experiment, Protocol, Dataset Snapshot, Split Manifest, Run and Trial.
+- [Baseline, Metric and Metric Result Registry](./docs/baseline_metric_registry.md) — reproducible method definitions, scientific metric definitions and immutable evaluation results.
+
+These contracts describe data and validation boundaries; they do not imply that model execution, metric computation or scientific approval has been automated.
