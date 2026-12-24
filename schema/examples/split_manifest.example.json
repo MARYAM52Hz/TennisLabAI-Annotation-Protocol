@@ -36,5 +36,6 @@
     ]
   },
   "created_at": "2026-12-24T10:10:00Z",
-  "manifest_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  "manifest_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "fold_id": null
 }
