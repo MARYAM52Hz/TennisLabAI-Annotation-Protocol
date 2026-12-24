@@ -1,14 +1,14 @@
 {
   "artifact_type": "baseline",
   "schema_version": "1.0.0",
-  "baseline_id": "POSE-VITPOSE-001",
-  "name": "ViTPose WholeBody",
+  "baseline_id": "POSE-JOINT-FUSION-001",
+  "name": "Joint-level Adaptive Pose Selection and Fusion",
   "version": "1.0.0",
-  "method_family": "pose_estimation",
-  "description": "Whole-body 2D pose estimation baseline; exact model variant and weights must be pinned before execution.",
+  "method_family": "pose_fusion",
+  "description": "Illustrative joint-level pose selection/fusion method definition; constituent models, calibration and weights must be pinned in a concrete Run.",
   "method_definition": {
-    "algorithm": "ViTPose",
-    "architecture": "ViTPose",
+    "algorithm": "joint_level_adaptive_selection_and_weighted_fusion",
+    "architecture": null,
     "model_variant": null,
     "framework": null,
     "implementation_version": null,
@@ -20,7 +20,7 @@
   },
   "input_contract": {
     "input_types": [
-      "image"
+      "keypoints_2d"
     ],
     "color_space": "RGB",
     "coordinate_space": "original_image_pixels",
@@ -68,7 +68,8 @@
     "conditions": []
   },
   "known_limitations": [
-    "Illustrative registry entry only; not evidence of an executed or validated model."
+    "Illustrative registry entry only; not evidence of an executed or validated method.",
+    "Fusion requires calibrated or otherwise justified cross-model confidence handling."
   ],
   "validation_status": "not_validated",
   "source_repository": null,
