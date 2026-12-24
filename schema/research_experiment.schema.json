@@ -1,0 +1,1219 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/MARYAM52Hz/TennisLabAI-Annotation-Protocol/blob/main/schema/research_experiment.schema.json",
+  "title": "TennisLabAI Research Experiment Management Contracts",
+  "description": "Versioned, framework-agnostic contracts for research experiments, protocols, immutable dataset snapshots, split manifests, execution runs and trials.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/experiment"
+    },
+    {
+      "$ref": "#/$defs/experiment_protocol"
+    },
+    {
+      "$ref": "#/$defs/dataset_snapshot"
+    },
+    {
+      "$ref": "#/$defs/split_manifest"
+    },
+    {
+      "$ref": "#/$defs/run"
+    },
+    {
+      "$ref": "#/$defs/trial"
+    }
+  ],
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "artifact_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifact_id",
+        "artifact_type"
+      ],
+      "properties": {
+        "artifact_id": {
+          "$ref": "#/$defs/id"
+        },
+        "artifact_type": {
+          "$ref": "#/$defs/id"
+        },
+        "uri": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/digest"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "hypothesis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hypothesis_id",
+        "statement",
+        "hypothesis_type",
+        "role"
+      ],
+      "properties": {
+        "hypothesis_id": {
+          "$ref": "#/$defs/id"
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1
+        },
+        "hypothesis_type": {
+          "enum": [
+            "performance",
+            "robustness",
+            "generalization",
+            "ablation",
+            "measurement",
+            "reliability",
+            "other"
+          ]
+        },
+        "role": {
+          "enum": [
+            "confirmatory",
+            "exploratory"
+          ]
+        },
+        "direction": {
+          "enum": [
+            "higher_is_better",
+            "lower_is_better",
+            "two_sided",
+            "non_directional"
+          ]
+        },
+        "target_outcome_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "variable": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "variable_id",
+        "name"
+      ],
+      "properties": {
+        "variable_id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/id"
+        },
+        "description": {
+          "type": "string"
+        },
+        "levels": {
+          "type": "array",
+          "items": {
+            "type": [
+              "string",
+              "number",
+              "boolean"
+            ]
+          }
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "outcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "outcome_id",
+        "metric_id",
+        "role",
+        "unit",
+        "direction",
+        "aggregation_unit",
+        "evaluation_population"
+      ],
+      "properties": {
+        "outcome_id": {
+          "$ref": "#/$defs/id"
+        },
+        "metric_id": {
+          "$ref": "#/$defs/id"
+        },
+        "role": {
+          "enum": [
+            "primary",
+            "secondary",
+            "exploratory"
+          ]
+        },
+        "unit": {
+          "$ref": "#/$defs/id"
+        },
+        "direction": {
+          "enum": [
+            "higher_is_better",
+            "lower_is_better",
+            "two_sided",
+            "descriptive"
+          ]
+        },
+        "aggregation_unit": {
+          "enum": [
+            "keypoint",
+            "frame",
+            "event",
+            "serve",
+            "participant",
+            "session",
+            "record",
+            "stream",
+            "dataset"
+          ]
+        },
+        "evaluation_population": {
+          "$ref": "#/$defs/id"
+        },
+        "metric_definition_ref": {
+          "$ref": "#/$defs/artifact_ref"
+        }
+      }
+    },
+    "experiment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifact_type",
+        "schema_version",
+        "experiment_id",
+        "research_project_id",
+        "title",
+        "study_type",
+        "research_question",
+        "hypotheses",
+        "owner_id",
+        "created_at",
+        "current_protocol_version",
+        "lifecycle_status"
+      ],
+      "properties": {
+        "artifact_type": {
+          "const": "experiment"
+        },
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "experiment_id": {
+          "$ref": "#/$defs/id"
+        },
+        "research_project_id": {
+          "$ref": "#/$defs/id"
+        },
+        "title": {
+          "$ref": "#/$defs/id"
+        },
+        "description": {
+          "type": "string"
+        },
+        "study_type": {
+          "enum": [
+            "method_comparison",
+            "calibration",
+            "ablation",
+            "reliability",
+            "measurement_validation",
+            "observational",
+            "robustness",
+            "generalization",
+            "other"
+          ]
+        },
+        "research_question": {
+          "type": "string",
+          "minLength": 1
+        },
+        "hypotheses": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/hypothesis"
+          },
+          "minItems": 1
+        },
+        "owner_id": {
+          "$ref": "#/$defs/id"
+        },
+        "created_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "current_protocol_version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\\\.[0-9]+\\\\.[0-9]+$"
+        },
+        "lifecycle_status": {
+          "enum": [
+            "active",
+            "completed",
+            "suspended",
+            "archived"
+          ]
+        }
+      }
+    },
+    "experiment_protocol": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifact_type",
+        "schema_version",
+        "experiment_id",
+        "protocol_version",
+        "protocol_status",
+        "research_question",
+        "hypotheses",
+        "variables",
+        "outcomes",
+        "dataset_policy",
+        "analysis_plan",
+        "acceptance_criteria",
+        "inclusion_criteria",
+        "exclusion_criteria",
+        "preregistration",
+        "created_at"
+      ],
+      "properties": {
+        "artifact_type": {
+          "const": "experiment_protocol"
+        },
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "experiment_id": {
+          "$ref": "#/$defs/id"
+        },
+        "protocol_version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\\\.[0-9]+\\\\.[0-9]+$"
+        },
+        "protocol_status": {
+          "enum": [
+            "draft",
+            "under_review",
+            "approved",
+            "frozen",
+            "superseded",
+            "archived"
+          ]
+        },
+        "research_question": {
+          "type": "string",
+          "minLength": 1
+        },
+        "hypotheses": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/hypothesis"
+          },
+          "minItems": 1
+        },
+        "variables": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "independent",
+            "dependent",
+            "controlled"
+          ],
+          "properties": {
+            "independent": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/variable"
+              }
+            },
+            "dependent": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/variable"
+              }
+            },
+            "controlled": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/variable"
+              }
+            }
+          }
+        },
+        "outcomes": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "primary",
+            "secondary",
+            "exploratory"
+          ],
+          "properties": {
+            "primary": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/outcome"
+              },
+              "minItems": 1
+            },
+            "secondary": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/outcome"
+              }
+            },
+            "exploratory": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/outcome"
+              }
+            }
+          }
+        },
+        "dataset_policy": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "required_snapshot",
+            "split_policy_id",
+            "grouping_keys"
+          ],
+          "properties": {
+            "required_snapshot": {
+              "type": "boolean"
+            },
+            "split_policy_id": {
+              "$ref": "#/$defs/id"
+            },
+            "grouping_keys": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/id"
+              }
+            }
+          }
+        },
+        "analysis_plan": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "comparison_type",
+            "confidence_level",
+            "effect_size_required",
+            "participant_level_analysis",
+            "multiple_comparison_policy"
+          ],
+          "properties": {
+            "comparison_type": {
+              "enum": [
+                "paired",
+                "independent",
+                "descriptive",
+                "agreement",
+                "not_applicable"
+              ]
+            },
+            "confidence_level": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "exclusiveMaximum": 1
+            },
+            "effect_size_required": {
+              "type": "boolean"
+            },
+            "participant_level_analysis": {
+              "type": "boolean"
+            },
+            "multiple_comparison_policy": {
+              "enum": [
+                "none",
+                "holm",
+                "bonferroni",
+                "fdr_bh",
+                "predeclared_other"
+              ]
+            }
+          }
+        },
+        "acceptance_criteria": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "criterion_id",
+              "description"
+            ],
+            "properties": {
+              "criterion_id": {
+                "$ref": "#/$defs/id"
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1
+              },
+              "outcome_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "threshold": {
+                "type": [
+                  "number",
+                  "string",
+                  "null"
+                ]
+              },
+              "unit": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "inclusion_criteria": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "exclusion_criteria": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "preregistration": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "primary_outcomes_locked",
+            "split_locked",
+            "analysis_plan_locked",
+            "test_results_accessed_before_freeze"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "not_registered",
+                "draft",
+                "frozen",
+                "amended"
+              ]
+            },
+            "frozen_at": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/timestamp"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "primary_outcomes_locked": {
+              "type": "boolean"
+            },
+            "split_locked": {
+              "type": "boolean"
+            },
+            "analysis_plan_locked": {
+              "type": "boolean"
+            },
+            "test_results_accessed_before_freeze": {
+              "type": "boolean"
+            },
+            "registration_ref": {
+              "$ref": "#/$defs/artifact_ref"
+            }
+          }
+        },
+        "created_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "frozen_at": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "supersedes_protocol_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "dataset_snapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifact_type",
+        "schema_version",
+        "dataset_snapshot_id",
+        "dataset_id",
+        "dataset_version",
+        "created_at",
+        "records",
+        "selection",
+        "provenance",
+        "content_manifest_sha256"
+      ],
+      "properties": {
+        "artifact_type": {
+          "const": "dataset_snapshot"
+        },
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "dataset_snapshot_id": {
+          "$ref": "#/$defs/id"
+        },
+        "dataset_id": {
+          "$ref": "#/$defs/id"
+        },
+        "dataset_version": {
+          "$ref": "#/$defs/id"
+        },
+        "created_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "records": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "record_id",
+              "record_version",
+              "annotation_version_ids",
+              "content_sha256"
+            ],
+            "properties": {
+              "record_id": {
+                "$ref": "#/$defs/id"
+              },
+              "record_version": {
+                "$ref": "#/$defs/id"
+              },
+              "annotation_version_ids": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/id"
+                }
+              },
+              "quality_report_ids": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/id"
+                }
+              },
+              "content_sha256": {
+                "$ref": "#/$defs/digest"
+              }
+            }
+          }
+        },
+        "selection": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "inclusion_manifest_id",
+            "exclusion_manifest_id",
+            "selection_policy_version"
+          ],
+          "properties": {
+            "inclusion_manifest_id": {
+              "$ref": "#/$defs/id"
+            },
+            "exclusion_manifest_id": {
+              "$ref": "#/$defs/id"
+            },
+            "selection_policy_version": {
+              "$ref": "#/$defs/id"
+            }
+          }
+        },
+        "provenance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "canonical_schema_version",
+            "annotation_protocol_version"
+          ],
+          "properties": {
+            "canonical_schema_version": {
+              "$ref": "#/$defs/id"
+            },
+            "annotation_protocol_version": {
+              "$ref": "#/$defs/id"
+            }
+          }
+        },
+        "content_manifest_sha256": {
+          "$ref": "#/$defs/digest"
+        }
+      }
+    },
+    "split_manifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifact_type",
+        "schema_version",
+        "split_manifest_id",
+        "dataset_snapshot_id",
+        "split_policy_id",
+        "split_strategy",
+        "grouping_keys",
+        "partitions",
+        "leakage_checks",
+        "created_at",
+        "manifest_sha256"
+      ],
+      "properties": {
+        "artifact_type": {
+          "const": "split_manifest"
+        },
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "split_manifest_id": {
+          "$ref": "#/$defs/id"
+        },
+        "dataset_snapshot_id": {
+          "$ref": "#/$defs/id"
+        },
+        "split_policy_id": {
+          "$ref": "#/$defs/id"
+        },
+        "split_strategy": {
+          "enum": [
+            "grouped",
+            "stratified_grouped",
+            "temporal",
+            "cross_validation",
+            "leave_one_group_out",
+            "predefined",
+            "other"
+          ]
+        },
+        "grouping_keys": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "partitions": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "partition_id",
+              "record_ids"
+            ],
+            "properties": {
+              "partition_id": {
+                "enum": [
+                  "train",
+                  "validation",
+                  "test",
+                  "calibration",
+                  "holdout",
+                  "all"
+                ]
+              },
+              "record_ids": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/id"
+                },
+                "minItems": 1
+              }
+            }
+          }
+        },
+        "leakage_checks": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "validation_status",
+            "checks"
+          ],
+          "properties": {
+            "validation_status": {
+              "enum": [
+                "passed",
+                "failed",
+                "not_assessed"
+              ]
+            },
+            "checks": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "check_id",
+                  "status"
+                ],
+                "properties": {
+                  "check_id": {
+                    "$ref": "#/$defs/id"
+                  },
+                  "status": {
+                    "enum": [
+                      "passed",
+                      "failed",
+                      "not_assessed",
+                      "not_applicable"
+                    ]
+                  },
+                  "details": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "created_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "manifest_sha256": {
+          "$ref": "#/$defs/digest"
+        }
+      }
+    },
+    "run": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifact_type",
+        "schema_version",
+        "run_id",
+        "experiment_id",
+        "protocol_version",
+        "dataset_snapshot_id",
+        "split_manifest_id",
+        "method",
+        "configuration",
+        "environment",
+        "reproducibility",
+        "trial_ids",
+        "status",
+        "created_at",
+        "outputs",
+        "retry_of_run_id"
+      ],
+      "properties": {
+        "artifact_type": {
+          "const": "run"
+        },
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "run_id": {
+          "$ref": "#/$defs/id"
+        },
+        "experiment_id": {
+          "$ref": "#/$defs/id"
+        },
+        "protocol_version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\\\.[0-9]+\\\\.[0-9]+$"
+        },
+        "dataset_snapshot_id": {
+          "$ref": "#/$defs/id"
+        },
+        "split_manifest_id": {
+          "$ref": "#/$defs/id"
+        },
+        "method": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "method_id",
+            "method_type",
+            "name",
+            "components"
+          ],
+          "properties": {
+            "method_id": {
+              "$ref": "#/$defs/id"
+            },
+            "method_type": {
+              "enum": [
+                "multi_model_fusion",
+                "single_model",
+                "calibration_method",
+                "measurement_method",
+                "statistical_method",
+                "manual_assessment",
+                "other"
+              ]
+            },
+            "name": {
+              "$ref": "#/$defs/id"
+            },
+            "components": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "component_type",
+                  "name",
+                  "version"
+                ],
+                "properties": {
+                  "component_type": {
+                    "$ref": "#/$defs/id"
+                  },
+                  "name": {
+                    "$ref": "#/$defs/id"
+                  },
+                  "version": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "weights_sha256": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/digest"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "configuration_ref": {
+                    "$ref": "#/$defs/artifact_ref"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "configuration": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "environment": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "code_repository",
+            "code_commit",
+            "python_version",
+            "framework_versions",
+            "hardware"
+          ],
+          "properties": {
+            "code_repository": {
+              "$ref": "#/$defs/id"
+            },
+            "code_commit": {
+              "$ref": "#/$defs/id"
+            },
+            "python_version": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "framework_versions": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "hardware": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "container_digest": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "reproducibility": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "deterministic_execution"
+          ],
+          "properties": {
+            "seed": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "deterministic_execution": {
+              "type": "boolean"
+            },
+            "weights_manifest_ref": {
+              "$ref": "#/$defs/artifact_ref"
+            },
+            "execution_manifest_ref": {
+              "$ref": "#/$defs/artifact_ref"
+            }
+          }
+        },
+        "trial_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "status": {
+          "enum": [
+            "queued",
+            "running",
+            "retry_wait",
+            "blocked",
+            "completed",
+            "failed",
+            "cancelled"
+          ]
+        },
+        "created_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "started_at": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "completed_at": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "outputs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/artifact_ref"
+          }
+        },
+        "resource_usage": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "failure": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "message"
+          ],
+          "properties": {
+            "category": {
+              "enum": [
+                "input_error",
+                "resource_error",
+                "model_error",
+                "schema_error",
+                "storage_error",
+                "dependency_error",
+                "validation_error",
+                "unknown"
+              ]
+            },
+            "message": {
+              "type": "string",
+              "minLength": 1
+            },
+            "retryable": {
+              "type": "boolean"
+            }
+          }
+        },
+        "retry_of_run_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "trial": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifact_type",
+        "schema_version",
+        "trial_id",
+        "run_id",
+        "trial_type",
+        "trial_index",
+        "status",
+        "outputs"
+      ],
+      "properties": {
+        "artifact_type": {
+          "const": "trial"
+        },
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "trial_id": {
+          "$ref": "#/$defs/id"
+        },
+        "run_id": {
+          "$ref": "#/$defs/id"
+        },
+        "trial_type": {
+          "enum": [
+            "independent_repeat",
+            "cross_validation_fold",
+            "observer_repeat",
+            "inter_observer_trial",
+            "calibration_repeat",
+            "condition_trial",
+            "other"
+          ]
+        },
+        "trial_index": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "fold_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "partition_id": {
+          "enum": [
+            "train",
+            "validation",
+            "test",
+            "calibration",
+            "holdout",
+            "all",
+            null
+          ]
+        },
+        "seed": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "condition": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "status": {
+          "enum": [
+            "queued",
+            "running",
+            "completed",
+            "failed",
+            "cancelled"
+          ]
+        },
+        "started_at": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "completed_at": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "outputs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/artifact_ref"
+          }
+        }
+      }
+    }
+  }
+}
