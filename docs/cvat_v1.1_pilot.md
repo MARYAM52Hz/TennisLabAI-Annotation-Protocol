@@ -21,7 +21,7 @@ The test task should include at least:
 3. At least one ball ellipse and one ball-centre point.
 4. One racket-contact point and one ground-contact point.
 5. One court skeleton with 20 keypoints.
-6. Player metadata and at least two serve-stage tags.
+6. Player metadata and at least two frame-level serve-stage tags; verify the stage selector defaults to `unknown`. These tags label individual frames and do not define interval boundaries.
 7. Attribute values explicitly set to both a known value and `unknown`.
 8. A visible, occluded, outside, and intentionally unannotated keypoint example where the CVAT UI/export supports the distinction.
 
@@ -30,7 +30,8 @@ The test task should include at least:
 - CVAT accepts the JSON without manual edits.
 - All 10 label names appear exactly once.
 - Skeletons expose the expected point names and order: player 33, racket 10, court 20.
-- Attribute controls expose the intended choices.
+- Attribute controls expose the intended choices, including `unknown` as the default for the `E_serve_stage.stage` selector.
+- `E_serve_stage` is treated as a frame-level tag; the pilot must not interpret a single tag as a canonical phase interval.
 - Neutral defaults are displayed as `unknown` for player identity, skill/handedness, grip, spin, serve type, ball state, blur and contact-zone fields.
 - Numeric impact speed is not offered as an annotation attribute in v1.1.
 - The contact frame exactness default is false.
