@@ -56,4 +56,5 @@ class ResearchAssessmentSchemaTests(unittest.TestCase):
         self.assertTrue(list(self.validator.iter_errors(report)))
 
 
-if __(content_placeholder__) {}
+if __name__ == "__main__":
+    unittest.main()
