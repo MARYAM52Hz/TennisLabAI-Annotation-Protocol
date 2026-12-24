@@ -16,5 +16,6 @@
   "status": "queued",
   "started_at": null,
   "completed_at": null,
-  "outputs": []
+  "outputs": [],
+  "split_manifest_id": "SPLIT-001"
 }
