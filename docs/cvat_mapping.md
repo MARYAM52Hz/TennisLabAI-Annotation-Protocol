@@ -62,11 +62,18 @@ Court evidence should distinguish observed image points from geometrically infer
 
 ## Temporal labels
 
-The CVAT configuration's `E_serve_stage` is a **frame-level tag** with seven stage values: start, release, loading, cocking, acceleration, deceleration and finish. CVAT video tags annotate individual frames and are not trackable over time like shape tracks; see the [CVAT vocabulary documentation](https://docs.cvat.ai/docs/manual/basics/vocabulary/) and [video annotation format](https://docs.cvat.ai/docs/manual/advanced/formats/format-cvat/).
+The legacy `E_serve_stage` label is a frame-level tag with seven stage values. It records a stage at one frame, not both boundaries of a duration-bearing phase. It remains supported for historical annotation review but is not accepted as a direct canonical phase source.
 
-Consequently, a tag records a stage label at one frame. It does not encode both boundaries of a duration-bearing phase interval. The canonical `phases` contract requires explicit start and end timestamps. A single `E_serve_stage` tag must not be converted directly into a canonical phase, and first/last occurrences must not be treated as interval boundaries without a separately reviewed policy.
+The proposed CVAT v1.2 template replaces that ambiguous tag with two explicit frame tags:
 
-The conceptual YAML's `serve_phase` remains an interval-level target vocabulary, not a byte-for-byte representation of the current CVAT tag. In the proposed v1.1 template, the frame-level `stage` selector now defaults to `unknown` rather than `start` so an unreviewed/default selection cannot imply a start-stage observation. The companion TennisLabAI parser now preserves root-level frame tags and the canonical exporter fails closed when such tags are present until an explicit mapping is implemented. The point-timed `B_contact_racket` annotation remains a separate event; contact must not be encoded as a duration-bearing phase.
+- `E_serve_phase_start`: annotate the first frame belonging to a phase.
+- `E_serve_phase_end`: annotate the first frame after that phase.
+
+Both carry `phase_type` (start, release, loading, cocking, acceleration, deceleration or finish) and `player_id`. The two tags must match on both attributes. The canonical interval is half-open, `[start_timestamp_s, end_timestamp_s)`, using the actual presentation timestamps of the marked frames. This avoids treating the last annotated frame's timestamp as an inclusive duration endpoint and avoids deriving duration from nominal FPS.
+
+The exporter rejects missing, duplicate, unmatched, out-of-order, zero-duration, or conflicting boundary pairs. It does not infer missing boundaries from adjacent stages or from first/last occurrences of legacy `E_serve_stage`. The canonical `phases` contract requires explicit start and end timestamps. The point-timed `B_contact_racket` annotation remains a separate event; contact must not be encoded as a duration-bearing phase.
+
+The active `labels.json` and proposed v1.1 template remain unchanged. v1.2 is a separate proposal pending CVAT UI import/export pilot validation.
 
 ## Review and confidence metadata
 
