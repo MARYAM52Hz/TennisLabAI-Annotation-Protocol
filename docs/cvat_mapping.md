@@ -62,9 +62,11 @@ Court evidence should distinguish observed image points from geometrically infer
 
 ## Temporal labels
 
-The CVAT configuration's `E_serve_stage` has seven interval-like values: start, release, loading, cocking, acceleration, deceleration and finish. The contact is represented separately by `B_contact_racket`. The conceptual YAML now follows this phase/event distinction.
+The CVAT configuration's `E_serve_stage` is a **frame-level tag** with seven stage values: start, release, loading, cocking, acceleration, deceleration and finish. CVAT video tags annotate individual frames and are not trackable over time like shape tracks; see the [CVAT vocabulary documentation](https://docs.cvat.ai/docs/manual/basics/vocabulary/) and [video annotation format](https://docs.cvat.ai/docs/manual/advanced/formats/format-cvat/).
 
-The literature's eight-stage terminology may still be used in explanatory material, but the data model must not encode an instantaneous contact as a duration-bearing phase.
+Consequently, a tag records a stage label at one frame. It does not encode both boundaries of a duration-bearing phase interval. The canonical `phases` contract requires explicit start and end timestamps. A single `E_serve_stage` tag must not be converted directly into a canonical phase, and first/last occurrences must not be treated as interval boundaries without a separately reviewed policy.
+
+The conceptual YAML's `serve_phase` remains an interval-level target vocabulary, not a byte-for-byte representation of the current CVAT tag. The companion TennisLabAI parser now preserves root-level frame tags and the canonical exporter fails closed when such tags are present until an explicit mapping is implemented. The point-timed `B_contact_racket` annotation remains a separate event; contact must not be encoded as a duration-bearing phase.
 
 ## Review and confidence metadata
 
