@@ -69,7 +69,7 @@ The proposed CVAT v1.2 template replaces that ambiguous tag with two explicit fr
 - `E_serve_phase_start`: annotate the first frame belonging to a phase.
 - `E_serve_phase_end`: annotate the first frame after that phase.
 
-Both carry `phase_type` (start, release, loading, cocking, acceleration, deceleration or finish) and `player_id`. The two tags must match on both attributes. `player_id` is used only to pair the two boundary markers; it is not automatically converted to a canonical `participant_id` because CVAT's local ID is not a participant identity mapping. The canonical interval is half-open, `[start_timestamp_s, end_timestamp_s)`, using the actual presentation timestamps of the marked frames. This avoids treating the last annotated frame's timestamp as an inclusive duration endpoint and avoids deriving duration from nominal FPS.
+Both carry `phase_type` (start, release, loading, cocking, acceleration, deceleration or finish) and `player_id`. The two tags must match on both attributes. `player_id=unknown` is not accepted for canonical export. The exporter resolves a known CVAT player ID against the `player_id` attribute on `P_player_skeleton` tracks, then requires an explicit caller-supplied `participant_id_by_track` mapping. The resolved canonical `participant_id` is stored on the phase; CVAT's local ID is never treated as a canonical identity by itself. The canonical interval is half-open, `[start_timestamp_s, end_timestamp_s)`, using the actual presentation timestamps of the marked frames. This avoids treating the last annotated frame's timestamp as an inclusive duration endpoint and avoids deriving duration from nominal FPS.
 
 The exporter rejects missing, duplicate, unmatched, out-of-order, zero-duration, or conflicting boundary pairs. It does not infer missing boundaries from adjacent stages or from first/last occurrences of legacy `E_serve_stage`. The canonical `phases` contract requires explicit start and end timestamps. The point-timed `B_contact_racket` annotation remains a separate event; contact must not be encoded as a duration-bearing phase.
 
@@ -80,6 +80,8 @@ The active `labels.json` and proposed v1.1 template remain unchanged. v1.2 is a 
 The current CVAT `P_player_skeleton` parent label has a `player_id` track attribute, but its point sublabels do not define explicit `visibility`, `confidence`, `human_corrected` or `review_status` attributes. CVAT's native per-shape `occluded` and `outside` flags are available and are preserved by the TennisLabAI parser; an explicit `uncertain` state and reviewer/correction history are not represented in the current label file.
 
 The conceptual `label_schema.yaml` describes a richer target vocabulary than the current CVAT configuration. It must not be described as a byte-for-byte CVAT template until these fields are added or a documented import/review workflow supplies them.
+
+The current TennisLabAI branch contains a CVAT-to-Canonical-Research-Record exporter. It maps explicit phase-boundary pairs and serve-context attributes, and validates generated records against the pinned Protocol JSON Schema in CI. This is synthetic-fixture validation; a live CVAT UI round-trip remains outstanding.
 
 The current CVAT configuration also has no top-level `serve_type` tag. Some serve classification information is carried by `B_contact_racket.stroke_type` and `spin`. The companion TennisLabAI adapter now applies this explicit mapping:
 
@@ -115,4 +117,4 @@ The current CVAT project labels do not contain an IMU stream or per-frame IMU va
 
 ## Known integration boundary
 
-The current TennisLabAI parser preserves CVAT point visibility states, track IDs, all player keypoints, all ball tracks and the separate ball-centre point. Its legacy analysis arrays remain single-player and 18-joint oriented; the preparation stage rejects multiple player tracks rather than silently selecting one. A direct, validated CVAT-to-Canonical-Research-Record exporter is still required.
+The current TennisLabAI parser preserves CVAT point visibility states, track IDs, all player keypoints, all ball tracks and the separate ball-centre point. Its legacy analysis arrays remain single-player and 18-joint oriented; the preparation stage rejects multiple player tracks rather than silently selecting one. The new canonical exporter is separate from the legacy `labels.pkl` path and does not imply that court calibration, IMU synchronization, or live CVAT validation are implemented.
