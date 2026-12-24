@@ -47,6 +47,17 @@ class CvatTemplateTests(unittest.TestCase):
                 self.assertIn(name, v12)
         self.assertEqual(len(v12), len(self.new) + 1)
 
+    def test_all_v12_label_and_attribute_ids_are_unique(self):
+        labels = load(ROOT / "cvat" / "project" / "labels.v1.2.json")
+        ids = []
+        for label in labels:
+            ids.append(label["id"])
+            ids.extend(attribute["id"] for attribute in label.get("attributes", []))
+            for sublabel in label.get("sublabels", []):
+                ids.append(sublabel["id"])
+                ids.extend(attribute["id"] for attribute in sublabel.get("attributes", []))
+        self.assertEqual(len(ids), len(set(ids)))
+
     def test_v11_preserves_all_label_names(self):
         self.assertEqual(list(self.old), list(self.new))
 
