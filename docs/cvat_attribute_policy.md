@@ -63,4 +63,4 @@ A future versioned CVAT template should:
 - clarify whether `player_id` is a track identity or participant identity;
 - keep the current template unchanged for existing tasks until their migration/export compatibility is verified.
 
-This is a proposal for a versioned revision, not a claim that the active CVAT project has already been migrated.
+A proposed v1.1 template is now checked in at `cvat/project/labels.v1.1.json`. It preserves the v1 label names and skeleton point names/order while introducing neutral defaults and serve-specific stroke values. It remains a proposal until a separate CVAT test project has successfully imported it and produced a validated export. The active `labels.json` has not been replaced.
