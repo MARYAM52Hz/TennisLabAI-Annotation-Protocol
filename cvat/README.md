@@ -1,15 +1,14 @@
 # CVAT Configuration
 
-This directory contains the checked-in CVAT project label configuration used by the TennisLabAI annotation workflow.
+This directory contains versioned CVAT label definitions for the TennisLabAI annotation workflow.
 
-## Available
+## Available templates
 
-- `project/labels.json`: exported CVAT label definitions, skeleton sublabels and label attributes.
+- `project/labels.json`: legacy/current v1 template. Preserve this for existing CVAT projects and historical exports.
+- `project/labels.v1.1.json`: proposed v1.1 template with neutral defaults. It preserves all label names and skeleton landmark names/order from v1 while changing selected attribute semantics.
 
-## Not included in this repository yet
+## Migration warning
 
-- Reproducible CVAT project/task templates.
-- Example video annotation exports (CVAT XML).
-- Automated export or conversion utilities.
+Do not replace the active template in an existing CVAT project without exporting a backup and testing the import/export cycle. A repository JSON file does not automatically update an already-created CVAT project. Create a separate test project/task for v1.1 first.
 
-The conceptual taxonomy is documented in [`schema/label_schema.yaml`](../schema/label_schema.yaml). The current CVAT-to-research mapping and known differences are documented in [`docs/cvat_mapping.md`](../docs/cvat_mapping.md).
+The conceptual taxonomy is documented in [`schema/label_schema.yaml`](../schema/label_schema.yaml). The CVAT-to-research mapping and known differences are documented in [`docs/cvat_mapping.md`](../docs/cvat_mapping.md). Attribute semantics and historical-default caveats are documented in [`docs/cvat_attribute_policy.md`](../docs/cvat_attribute_policy.md).
