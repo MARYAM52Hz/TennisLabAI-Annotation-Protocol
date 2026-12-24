@@ -21,7 +21,7 @@ The contracts are in [research_experiment.schema.json](../schema/research_experi
 2. Frozen protocols are immutable. Changes to hypotheses, primary outcomes, split policy or analysis plan require a new protocol version or an explicit amendment record.
 3. Dataset Snapshots are immutable. Annotation changes create new snapshots.
 4. A Split Manifest must refer to one exact Snapshot. Cross-artifact validation must confirm that every assigned record belongs to that snapshot and appears in exactly one partition.
-5. For participant-generalization studies, all views and serves from one participant remain grouped in one partition. For multi-view studies, streams from the same serve must not cross partitions.
+5. A Run may reference multiple Split Manifests, which supports one manifest per cross-validation fold. Each Trial references the exact Split Manifest it uses; fold IDs must match. For participant-generalization studies, all views and serves from one participant remain grouped in one partition. For multi-view studies, streams from the same serve must not cross partitions.
 6. Frames from the same video are not independent samples. Statistical inference should respect the participant/serve grouping and report the inferential unit.
 7. Test data must not be used to select the best model, tune thresholds or change the confirmatory analysis plan.
 8. A completed Run indicates computational completion only; it is not scientific approval.
