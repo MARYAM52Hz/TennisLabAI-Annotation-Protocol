@@ -52,7 +52,14 @@
         "unit": "pixel",
         "direction": "lower_is_better",
         "aggregation_unit": "serve",
-        "evaluation_population": "reference_verified_visible_keypoints"
+        "evaluation_population": "reference_verified_visible_keypoints",
+        "metric_definition_ref": {
+          "artifact_id": "KEYPOINT_ERROR_2D",
+          "artifact_type": "metric",
+          "uri": null,
+          "sha256": null,
+          "version": "1.0.0"
+        }
       }
     ],
     "secondary": [],
