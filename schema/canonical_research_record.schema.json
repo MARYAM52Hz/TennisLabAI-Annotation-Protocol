@@ -610,6 +610,44 @@
             "object",
             "null"
           ]
+        },
+        "source_metadata": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Loss-preserving metadata copied from the source annotation format. It supplements, but never overrides, canonical geometry, visibility, source kind or review status.",
+          "properties": {
+            "format": {
+              "const": "CVAT for video 1.1"
+            },
+            "label": {
+              "type": "string",
+              "minLength": 1
+            },
+            "shape_type": {
+              "enum": [
+                "skeleton",
+                "points",
+                "ellipse",
+                "box",
+                "polygon",
+                "polyline",
+                "mask",
+                "unknown"
+              ]
+            },
+            "track_attributes": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "shape_attributes": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          }
         }
       }
     },
