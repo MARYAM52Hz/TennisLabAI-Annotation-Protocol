@@ -69,7 +69,7 @@ The proposed CVAT v1.2 template replaces that ambiguous tag with two explicit fr
 - `E_serve_phase_start`: annotate the first frame belonging to a phase.
 - `E_serve_phase_end`: annotate the first frame after that phase.
 
-Both carry `phase_type` (start, release, loading, cocking, acceleration, deceleration or finish) and `player_id`. The two tags must match on both attributes. The canonical interval is half-open, `[start_timestamp_s, end_timestamp_s)`, using the actual presentation timestamps of the marked frames. This avoids treating the last annotated frame's timestamp as an inclusive duration endpoint and avoids deriving duration from nominal FPS.
+Both carry `phase_type` (start, release, loading, cocking, acceleration, deceleration or finish) and `player_id`. The two tags must match on both attributes. `player_id` is used only to pair the two boundary markers; it is not automatically converted to a canonical `participant_id` because CVAT's local ID is not a participant identity mapping. The canonical interval is half-open, `[start_timestamp_s, end_timestamp_s)`, using the actual presentation timestamps of the marked frames. This avoids treating the last annotated frame's timestamp as an inclusive duration endpoint and avoids deriving duration from nominal FPS.
 
 The exporter rejects missing, duplicate, unmatched, out-of-order, zero-duration, or conflicting boundary pairs. It does not infer missing boundaries from adjacent stages or from first/last occurrences of legacy `E_serve_stage`. The canonical `phases` contract requires explicit start and end timestamps. The point-timed `B_contact_racket` annotation remains a separate event; contact must not be encoded as a duration-bearing phase.
 
