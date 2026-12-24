@@ -1,0 +1,20 @@
+{
+  "artifact_type": "trial",
+  "schema_version": "1.0.0",
+  "trial_id": "TRIAL-001",
+  "run_id": "RUN-POSE-001-001",
+  "trial_type": "cross_validation_fold",
+  "trial_index": 1,
+  "fold_id": "fold_01",
+  "partition_id": "test",
+  "seed": 42,
+  "condition": {
+    "view": "side",
+    "camera_status": "fixed",
+    "acquisition_track": "laboratory"
+  },
+  "status": "queued",
+  "started_at": null,
+  "completed_at": null,
+  "outputs": []
+}
