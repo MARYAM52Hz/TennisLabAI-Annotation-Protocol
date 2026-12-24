@@ -15,7 +15,26 @@
       "quality_report_ids": [
         "QUALITY-001"
       ],
-      "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "group_keys": {
+        "participant_id": "PSEUDO-P001",
+        "serve_id": "SERVE-001"
+      }
+    },
+    {
+      "record_id": "RECORD-002",
+      "record_version": "1.0.0",
+      "annotation_version_ids": [
+        "ANN-002-V1"
+      ],
+      "quality_report_ids": [
+        "QUALITY-002"
+      ],
+      "content_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "group_keys": {
+        "participant_id": "PSEUDO-P002",
+        "serve_id": "SERVE-002"
+      }
     }
   ],
   "selection": {
