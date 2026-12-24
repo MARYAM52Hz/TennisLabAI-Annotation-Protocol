@@ -74,6 +74,22 @@ The conceptual `label_schema.yaml` describes a richer target vocabulary than the
 
 The current CVAT configuration also has no top-level `serve_type` tag. Some serve classification information is instead carried by `B_contact_racket.stroke_type` and `spin`; the canonical adapter must map these attributes explicitly and preserve their original names/values.
 
+## Canonical source metadata mapping
+
+Each imported observation may carry an optional `source_metadata` object alongside its canonical fields:
+
+- `format`: source format identifier (currently `CVAT for video 1.1`).
+- `label`: exact CVAT parent/track label, such as `P_player_skeleton`, `R_racket_skeleton`, or `B_ball`.
+- `shape_type`: original CVAT shape family (skeleton, points, ellipse, and so on).
+- `track_attributes`: original CVAT track-level attribute names and serialized string values.
+- `shape_attributes`: original per-shape attributes such as `occluded`, `outside`, `keyframe`, `z_order`, or `rotation`, when present.
+
+The canonical fields remain authoritative for interpretation: `geometry` stores normalized geometry, `visibility` stores the mapped visibility state, `source.kind` records how the record entered the canonical system, and `review_status` records its review state. Raw source attributes are retained for audit and future remapping; they must not be used to infer human authorship, approval, or confidence.
+
+For CVAT XML imports, use `source.kind = imported`, `source.tool = CVAT`, and `review_status = unreviewed` unless independent evidence establishes a different workflow state. A CVAT track attribute such as `player_id` or `stroke_type` must be preserved verbatim in `track_attributes`; mapping it to a canonical semantic field is a separate, explicit transformation. Unknown or ambiguous values must remain unknown rather than being replaced with a convenient default.
+
+Frame index and timestamp remain canonical top-level fields. Timestamps must come from the video's presentation timestamps or an explicitly identified timing derivation; do not infer them from nominal FPS when a reliable timestamp source is available.
+
 ## IMU
 
 The current CVAT project labels do not contain an IMU stream or per-frame IMU validation label. This is intentional for the canonical model: IMU samples belong in a separate, time-stamped sensor stream with sensor identity, body segment, calibration, clock relationship and synchronization uncertainty. Field records may omit IMU entirely.
