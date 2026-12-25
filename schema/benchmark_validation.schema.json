@@ -509,7 +509,10 @@
                   "adjudicated_2d"
                 ]
               }
-            }
+            },
+            "required": [
+              "type"
+            ]
           }
         },
         "required": [
@@ -560,7 +563,10 @@
                   "validated_3d_reference"
                 ]
               }
-            }
+            },
+            "required": [
+              "type"
+            ]
           }
         },
         "required": [
@@ -594,7 +600,10 @@
               "type": {
                 "const": "synchronized_imu_for_defined_quantity"
               }
-            }
+            },
+            "required": [
+              "type"
+            ]
           }
         },
         "required": [
