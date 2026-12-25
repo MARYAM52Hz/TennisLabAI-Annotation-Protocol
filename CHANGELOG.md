@@ -67,3 +67,11 @@ This changelog records protocol artifacts and schema milestones. It does not imp
 - Add a versioned Research Comparison Report schema, illustrative example and regression tests; separate metric-direction reading, statistical evidence, practical significance and human scientific approval.
 
 - Add a dedicated Scientific Benchmark Validation schema, example, documentation and tests covering reference scope, 2D/3D coordinate requirements, IMU calibration/synchronization, split leakage, independent sample units and sparse strata.
+
+
+## Unreleased — human reference standard qualification
+
+- Add a versioned Reference Standard Qualification schema for human 2D reference data in original-image pixel coordinates.
+- Record independent, blinded annotation sets, sampling strata, annotator training provenance, agreement measures, adjudication, unresolved observations and uncertainty assessment.
+- Require predeclared acceptance criteria and an explicit, scope-limited qualification decision; no universal numeric agreement thresholds are imposed.
+- Add an intentionally `not_assessed` schema fixture and regression tests. This is a data contract, not evidence that any project reference set has been qualified.
