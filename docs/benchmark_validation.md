@@ -31,3 +31,8 @@ Critical failed checks block interpretation. Missing critical checks yield `pend
 ## Example
 
 The accompanying example is illustrative. It deliberately contains a sparse subgroup and an unassessed applicability check; it is not an empirical validation.
+
+
+## Joint-level and robustness coverage
+
+For keypoint-level pose benchmarks, comparisons should preserve the overall model-level estimate and stratified estimates by both joint and view. Recording-condition robustness should be declared separately through available dimensions such as video quality tier, blur level, occlusion level, acquisition track and camera status. These strata answer different questions and should not be collapsed into one aggregate robustness score. Sparse or unclassified groups remain visible; absence of a declared dimension is a limitation, not evidence that the method is robust to that condition.
