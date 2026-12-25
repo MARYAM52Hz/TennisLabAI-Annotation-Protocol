@@ -956,6 +956,39 @@
           }
         }
       }
+    },
+    {
+      "if": {
+        "properties": {
+          "reference_standard": {
+            "properties": {
+              "scope": {
+                "contains": {
+                  "const": "keypoints_2d"
+                }
+              }
+            },
+            "required": [
+              "scope"
+            ]
+          }
+        },
+        "required": [
+          "reference_standard"
+        ]
+      },
+      "then": {
+        "properties": {
+          "reference_standard": {
+            "properties": {
+              "keypoint_schema_id": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
     }
   ]
 }
