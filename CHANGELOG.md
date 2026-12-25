@@ -65,3 +65,5 @@ This changelog records protocol artifacts and schema milestones. It does not imp
 - Preserve failed and unevaluated samples as explicit rows so paired comparisons cannot silently become complete-case comparisons.
 
 - Add a versioned Research Comparison Report schema, illustrative example and regression tests; separate metric-direction reading, statistical evidence, practical significance and human scientific approval.
+
+- Add a dedicated Scientific Benchmark Validation schema, example, documentation and tests covering reference scope, 2D/3D coordinate requirements, IMU calibration/synchronization, split leakage, independent sample units and sparse strata.
