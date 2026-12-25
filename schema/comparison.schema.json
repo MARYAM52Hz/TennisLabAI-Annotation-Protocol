@@ -561,7 +561,8 @@
         "not_evaluated_reference_count",
         "not_evaluated_candidate_count",
         "invalid_reference_count",
-        "invalid_candidate_count"
+        "invalid_candidate_count",
+        "participant_count"
       ],
       "properties": {
         "reference_arm_id": {
@@ -701,6 +702,10 @@
           "minimum": 0
         },
         "invalid_candidate_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "participant_count": {
           "type": "integer",
           "minimum": 0
         }
