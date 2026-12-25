@@ -366,7 +366,9 @@
               "failure_accounting",
               "computation_provenance",
               "dataset_snapshot_integrity",
-              "metric_result_integrity"
+              "metric_result_integrity",
+              "joint_view_coverage",
+              "robustness_coverage"
             ]
           },
           "status": {
