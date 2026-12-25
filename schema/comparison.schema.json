@@ -554,7 +554,14 @@
         "p_value",
         "adjusted_p_value",
         "effect_size",
-        "status"
+        "status",
+        "valid_pair_count",
+        "excluded_reference_count",
+        "excluded_candidate_count",
+        "not_evaluated_reference_count",
+        "not_evaluated_candidate_count",
+        "invalid_reference_count",
+        "invalid_candidate_count"
       ],
       "properties": {
         "reference_arm_id": {
@@ -668,6 +675,34 @@
             "not_estimable",
             "invalid"
           ]
+        },
+        "valid_pair_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "excluded_reference_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "excluded_candidate_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "not_evaluated_reference_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "not_evaluated_candidate_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "invalid_reference_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "invalid_candidate_count": {
+          "type": "integer",
+          "minimum": 0
         }
       }
     }
