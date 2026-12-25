@@ -345,7 +345,9 @@
               "acquisition_track",
               "camera_status",
               "participant_group",
-              "custom"
+              "custom",
+              "blur_level",
+              "occlusion_level"
             ]
           },
           "uniqueItems": true
