@@ -33,6 +33,9 @@
       ],
       "metric_result_ids": [
         "RESULT-VITPOSE-TEST"
+      ],
+      "observation_set_ids": [
+        "OBS-VITPOSE-TEST"
       ]
     },
     {
@@ -49,6 +52,9 @@
       ],
       "metric_result_ids": [
         "RESULT-FUSION-TEST"
+      ],
+      "observation_set_ids": [
+        "OBS-FUSION-TEST"
       ]
     }
   ],
