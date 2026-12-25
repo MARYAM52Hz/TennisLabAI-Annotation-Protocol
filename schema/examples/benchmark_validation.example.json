@@ -41,7 +41,12 @@
     "uncertainty_description": "Inter-annotator disagreement assessed on adjudicated subset; illustrative only.",
     "limitations": [
       "Illustrative example; no real benchmark validation has been conducted."
-    ]
+    ],
+    "qualification_ref": {
+      "artifact_id": "RSQ-2D-SERVE-PILOT-001",
+      "version": "0.1.0"
+    },
+    "qualification_status": "qualified"
   },
   "sample_design": {
     "sample_unit": "keypoint_observation",
