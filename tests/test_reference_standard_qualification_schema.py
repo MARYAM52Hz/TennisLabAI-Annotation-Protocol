@@ -66,6 +66,12 @@ class ReferenceStandardQualificationTests(unittest.TestCase):
         record["reference_standard"]["coordinate_space"] = "processed_image_pixels"
         self.assertTrue(list(self.validator.iter_errors(record)))
 
+    def test_2d_keypoint_reference_requires_a_keypoint_schema(self):
+        record = copy.deepcopy(self.example)
+        record["reference_standard"]["scope"] = ["keypoints_2d"]
+        record["reference_standard"]["keypoint_schema_id"] = None
+        self.assertTrue(list(self.validator.iter_errors(record)))
+
     def test_qualified_with_limitations_can_retain_explicit_partial_analysis(self):
         record = copy.deepcopy(self.example)
         record["qualification"]["status"] = "qualified_with_limitations"
