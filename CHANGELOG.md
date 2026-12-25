@@ -32,7 +32,7 @@ This changelog records protocol artifacts and schema milestones. It does not imp
 
 - Add a versioned sidecar JSON Schema for dataset quality reports, scientific validation reports and reproducible research-report manifests.
 - Add illustrative examples and schema tests for all three artifact types.
-- Define task-specific eligibility separately from quality dimensions; missing or not-assessed evidence cannot be treated as a pass.
+- Define task-specific eligibility separately from quality dimensions; missing or not-assessed evidence is never treated as a pass.
 - Explicitly avoid a composite dataset-quality score and keep schema conformance distinct from scientific validity.
 - Preserve the Canonical Research Record v0.1.0 and active CVAT labels unchanged; the new reports are linked sidecar artifacts.
 
@@ -50,3 +50,12 @@ This changelog records protocol artifacts and schema milestones. It does not imp
 - Add illustrative pose-estimation Baseline, 2D keypoint localization Metric and explicitly not-assessed Metric Result examples.
 - Require exact registry versions and explicit Trial, Dataset Snapshot, Split Manifest and reference provenance in Metric Results.
 - Document scientific interpretation safeguards and distinguish schema validity from scientific validity.
+
+## Unreleased — research comparison contract (EM-02D-01)
+
+- Add a versioned Comparison artifact for two or more Baselines, with exactly one computational reference arm and one or more candidate arms.
+- Pin exact Metric, Baseline, Run, Trial, Metric Result, Dataset Snapshot, Split and partition references.
+- Declare pairing identity, unmatched-sample policy, failed-prediction policy, estimand, aggregation unit, statistical method, resampling unit and multiple-comparison policy.
+- Support stratified comparisons by joint, view, serve phase, video quality, acquisition track and camera status.
+- Add an illustrative planned comparison, documentation and schema regression tests.
+- The schema defines a contract only; it does not calculate statistics, validate scientific assumptions or approve conclusions.
