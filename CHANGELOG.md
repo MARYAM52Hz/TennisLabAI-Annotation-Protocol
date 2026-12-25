@@ -59,3 +59,7 @@ This changelog records protocol artifacts and schema milestones. It does not imp
 - Support stratified comparisons by joint, view, serve phase, video quality, acquisition track and camera status.
 - Add an illustrative planned comparison, documentation and schema regression tests.
 - The schema defines a contract only; it does not calculate statistics, validate scientific assumptions or approve conclusions.
+
+- Add a Metric Observation Set manifest for immutable sample-level values and identity keys, normally backed by Parquet.
+- Allow Metric Results to link an exact Metric Observation Set version; require Comparison arms to declare the corresponding observation-set IDs.
+- Preserve failed and unevaluated samples as explicit rows so paired comparisons cannot silently become complete-case comparisons.
