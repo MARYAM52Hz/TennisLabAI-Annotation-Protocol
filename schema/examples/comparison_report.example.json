@@ -1,0 +1,71 @@
+{
+  "artifact_type": "comparison_report",
+  "schema_version": "1.0.0",
+  "report_id": "REPORT-POSE-JOINT-FUSION-001",
+  "status": "generated",
+  "generated_at": "2026-12-25T05:30:00Z",
+  "comparison_ref": {
+    "artifact_id": "CMP-POSE-JOINT-FUSION-001",
+    "version": "1.0.0"
+  },
+  "metric_ref": {
+    "artifact_id": "METRIC-2D-KEYPOINT-ERROR",
+    "version": "1.0.0"
+  },
+  "generator": {
+    "repository": "MARYAM52Hz/TennisLabAI",
+    "commit": "0000000000000000000000000000000000000000",
+    "version": "0.1.0"
+  },
+  "metric_interpretation": {
+    "direction": "minimize",
+    "unit": "original_image_pixels",
+    "alpha": 0.05,
+    "practical_significance": "not_assessed",
+    "practical_significance_ref": null
+  },
+  "results": [
+    {
+      "reference_arm_id": "vitpose",
+      "candidate_arm_id": "joint_fusion",
+      "stratum": {
+        "joint": "right_elbow"
+      },
+      "status": "not_estimable",
+      "effect_estimate": null,
+      "unit": "original_image_pixels",
+      "uncertainty": {
+        "method": "none",
+        "confidence_level": null,
+        "lower": null,
+        "upper": null
+      },
+      "p_value": null,
+      "adjusted_p_value": null,
+      "effect_size": null,
+      "counts": {
+        "matched_sample_count": 12,
+        "valid_pair_count": 9,
+        "unmatched_reference_count": 0,
+        "unmatched_candidate_count": 0,
+        "failed_reference_count": 1,
+        "failed_candidate_count": 2,
+        "excluded_reference_count": 0,
+        "excluded_candidate_count": 0,
+        "not_evaluated_reference_count": 1,
+        "not_evaluated_candidate_count": 1,
+        "invalid_reference_count": 1,
+        "invalid_candidate_count": 0,
+        "participant_count": 3
+      },
+      "directional_reading": "not_estimable",
+      "statistical_evidence": "not_available",
+      "practical_significance": "not_assessed"
+    }
+  ],
+  "limitations": [
+    "Illustrative only; no model comparison was executed.",
+    "Practical significance has not been assessed against a prespecified threshold."
+  ],
+  "scientific_approval": "not_approved"
+}
