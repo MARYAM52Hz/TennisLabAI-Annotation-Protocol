@@ -380,7 +380,8 @@
               "metric_result_integrity",
               "joint_view_coverage",
               "robustness_coverage",
-              "reference_qualification"
+              "reference_qualification",
+              "reference_qualification_integrity"
             ]
           },
           "status": {
