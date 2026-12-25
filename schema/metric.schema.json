@@ -323,7 +323,9 @@
           "acquisition_track",
           "participant",
           "quality_tier",
-          "other"
+          "other",
+          "video_quality",
+          "participant_group"
         ]
       }
     },
