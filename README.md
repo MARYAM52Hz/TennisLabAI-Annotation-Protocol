@@ -325,3 +325,8 @@ The repository also defines versioned, framework-agnostic research records:
 - [Baseline, Metric and Metric Result Registry](./docs/baseline_metric_registry.md) — reproducible method definitions, scientific metric definitions and immutable evaluation results.
 
 These contracts describe data and validation boundaries; they do not imply that model execution, metric computation or scientific approval has been automated.
+
+
+## Research comparison reports
+
+The versioned [Research Comparison Report contract](./docs/comparison_report.md) and [JSON Schema](./schema/comparison_report.schema.json) define a reproducible presentation artifact derived from a computed Comparison and its exact Metric version. Reports preserve overall and stratified results, uncertainty, adjusted statistical evidence, participant/sample failure accounting, and limitations. Directional metric interpretation is kept separate from statistical evidence and practical significance; report generation never grants scientific approval.
