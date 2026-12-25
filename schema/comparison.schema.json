@@ -474,7 +474,8 @@
         "baseline_ref",
         "run_id",
         "trial_ids",
-        "metric_result_ids"
+        "metric_result_ids",
+        "observation_set_ids"
       ],
       "properties": {
         "arm_id": {
@@ -519,6 +520,14 @@
           "uniqueItems": true
         },
         "metric_result_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "observation_set_ids": {
           "type": "array",
           "items": {
             "$ref": "#/$defs/id"
