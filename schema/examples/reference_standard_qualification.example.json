@@ -1,0 +1,178 @@
+{
+  "artifact_type": "reference_standard_qualification",
+  "schema_version": "1.0.0",
+  "qualification_id": "RSQ-2D-SERVE-PILOT-001",
+  "created_at": "2026-12-25T10:00:00Z",
+  "reference_standard": {
+    "reference_id": "TENNIS-SERVE-2D-REF-001",
+    "version": "0.1.0",
+    "scope": [
+      "keypoints_2d",
+      "serve_events"
+    ],
+    "coordinate_space": "original_image_pixels",
+    "keypoint_schema_id": "canonical_player_skeleton_v1",
+    "source_dataset_snapshot_id": "SNAPSHOT-PILOT-001",
+    "source_partition_id": "reference_pilot",
+    "supported_quantities": [
+      "keypoint_2d_localization",
+      "serve_event_timing"
+    ],
+    "immutable": true,
+    "limitations": [
+      "Illustrative contract fixture only; not an empirical qualification result."
+    ]
+  },
+  "annotation_protocol": {
+    "protocol_id": "TENNIS-SERVE-ANNOTATION",
+    "version": "1.0.0",
+    "instructions_ref": {
+      "uri": "artifact://protocol/serve-annotation-v1",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "record_count": 1
+    },
+    "visibility_policy": "visible_occluded_outside_uncertain_not_annotated",
+    "model_assistance": {
+      "used": false,
+      "annotators_blinded_to_model": true,
+      "model_run_ref": null
+    },
+    "coordinate_policy": "original_image_pixels_only",
+    "temporal_policy": "frame_index_and_presentation_timestamp"
+  },
+  "sampling": {
+    "sampling_unit": "serve",
+    "selection_method": "random_plus_targeted_challenge_cases",
+    "target_count": 20,
+    "selected_count": 20,
+    "double_annotated_count": 8,
+    "strata": [
+      {
+        "dimensions": {
+          "view": "side",
+          "acquisition_track": "field",
+          "video_quality_tier": "limited"
+        },
+        "selected_count": 10,
+        "double_annotated_count": 4
+      },
+      {
+        "dimensions": {
+          "view": "back",
+          "acquisition_track": "laboratory",
+          "video_quality_tier": "usable"
+        },
+        "selected_count": 10,
+        "double_annotated_count": 4
+      }
+    ],
+    "selection_manifest": {
+      "uri": "artifact://reference/sample-selection-v1",
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "record_count": 20
+    }
+  },
+  "annotators": [
+    {
+      "annotator_id": "ANN-01",
+      "role": "annotator",
+      "training_protocol_ref": {
+        "artifact_id": "ANN-TRAINING",
+        "version": "1.0.0"
+      },
+      "qualification_status": "pilot_passed"
+    },
+    {
+      "annotator_id": "ANN-02",
+      "role": "annotator",
+      "training_protocol_ref": {
+        "artifact_id": "ANN-TRAINING",
+        "version": "1.0.0"
+      },
+      "qualification_status": "pilot_passed"
+    }
+  ],
+  "annotation_sets": [
+    {
+      "annotation_set_id": "ANNSET-01",
+      "annotator_id": "ANN-01",
+      "artifact": {
+        "uri": "artifact://reference/annset-01",
+        "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "record_count": 8
+      },
+      "record_count": 8,
+      "independent": true,
+      "blinded_to_other_annotations": true,
+      "blinded_to_model_predictions": true,
+      "completed_at": "2026-12-20T10:00:00Z"
+    },
+    {
+      "annotation_set_id": "ANNSET-02",
+      "annotator_id": "ANN-02",
+      "artifact": {
+        "uri": "artifact://reference/annset-02",
+        "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "record_count": 8
+      },
+      "record_count": 8,
+      "independent": true,
+      "blinded_to_other_annotations": true,
+      "blinded_to_model_predictions": true,
+      "completed_at": "2026-12-20T12:00:00Z"
+    }
+  ],
+  "agreement_analysis": {
+    "status": "not_assessed",
+    "analysis_version": "0.1.0",
+    "computed_at": null,
+    "unit_of_analysis": "keypoint_observation",
+    "measures": [],
+    "missingness_policy": "report_by_visibility_and_reason"
+  },
+  "adjudication": {
+    "status": "pending",
+    "adjudicator_ids": [],
+    "method": "third_party_adjudication",
+    "adjudicated_count": 0,
+    "unresolved_count": 0,
+    "unresolved_policy": "reference_not_qualified",
+    "decision_log": null
+  },
+  "uncertainty_assessment": {
+    "status": "not_assessed",
+    "method": "none",
+    "description": "No empirical inter-annotator uncertainty analysis has been performed; this is a schema fixture.",
+    "per_joint_or_label_reporting": false,
+    "unresolved_observations_handling": "not_applicable"
+  },
+  "acceptance_criteria": [
+    {
+      "criterion_id": "AGREE-JOINT-01",
+      "scope": "per_joint_and_view",
+      "measure_id": "joint_disagreement_px",
+      "operator": "qualitative_review",
+      "threshold": null,
+      "unit": "pixel",
+      "predeclared": true,
+      "outcome": "not_assessed",
+      "rationale": "Thresholds must be set using a pilot and task-specific measurement requirements; no numeric threshold is asserted here."
+    }
+  ],
+  "qualification": {
+    "status": "not_assessed",
+    "decision_rationale": "Illustrative fixture only; no empirical evidence has been assessed.",
+    "qualified_scope": [],
+    "limitations": [
+      "Not a qualified reference standard.",
+      "No empirical agreement statistics are included."
+    ],
+    "reviewer_id": null,
+    "reviewed_at": null
+  },
+  "provenance": {
+    "repository": "MARYAM52Hz/TennisLabAI-Annotation-Protocol",
+    "commit": "0000000",
+    "created_by": "schema-fixture"
+  }
+}
