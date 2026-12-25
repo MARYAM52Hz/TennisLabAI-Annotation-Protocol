@@ -72,6 +72,7 @@ class ComparisonSchemaTests(unittest.TestCase):
             "unmatched_candidate_count": 0,
             "failed_reference_count": 0,
             "failed_candidate_count": 0,
+            "participant_count": 2,
             "effect_estimate": 0.1,
             "uncertainty": {"method": "cluster_bootstrap", "confidence_level": 0.95, "lower": 0.0, "upper": 0.2},
             "p_value": 0.04,
