@@ -28,7 +28,7 @@
     "type": "adjudicated_2d",
     "version": "1.0.0",
     "coordinate_space": "original_image_pixels",
-    "keypoint_schema_id": "P_player_skeleton_v1",
+    "keypoint_schema_id": "canonical_player_skeleton",
     "supported_quantities": [
       "keypoint_2d_localization"
     ],
