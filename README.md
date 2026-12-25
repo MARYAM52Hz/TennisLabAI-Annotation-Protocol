@@ -335,3 +335,8 @@ The versioned [Research Comparison Report contract](./docs/comparison_report.md)
 ## Scientific benchmark validation
 
 The dedicated [Benchmark Validation contract](./docs/benchmark_validation.md) and [JSON Schema](./schema/benchmark_validation.schema.json) assess whether a model comparison is scientifically interpretable under its exact Metric, reference standard, split, sample design and baseline applicability. Reference scope is explicit: human-reviewed 2D annotations do not validate 3D pose, and synchronized IMU supports only declared quantities under documented calibration and synchronization. Passing benchmark suitability is not model superiority or release approval.
+
+
+## Human Reference Standard Qualification
+
+The versioned [Reference Standard Qualification contract](./docs/reference_standard_qualification.md) records independent annotation sets, stratified inter-annotator agreement, adjudication, uncertainty and an explicit scope-limited qualification decision. Its example is deliberately marked `not_assessed`; no empirical reference quality is implied.
