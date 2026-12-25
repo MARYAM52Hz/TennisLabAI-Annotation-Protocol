@@ -214,6 +214,17 @@
           "items": {
             "type": "string"
           }
+        },
+        "qualification_ref": {
+          "$ref": "#/$defs/versioned_ref"
+        },
+        "qualification_status": {
+          "enum": [
+            "qualified",
+            "qualified_with_limitations",
+            "not_qualified",
+            "not_assessed"
+          ]
         }
       }
     },
@@ -368,7 +379,8 @@
               "dataset_snapshot_integrity",
               "metric_result_integrity",
               "joint_view_coverage",
-              "robustness_coverage"
+              "robustness_coverage",
+              "reference_qualification"
             ]
           },
           "status": {
@@ -637,6 +649,49 @@
               },
               "supported_quantities": {
                 "minItems": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "reference_standard": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "human_verified_2d",
+                  "adjudicated_2d"
+                ]
+              }
+            },
+            "required": [
+              "type"
+            ]
+          }
+        },
+        "required": [
+          "reference_standard"
+        ]
+      },
+      "then": {
+        "properties": {
+          "reference_standard": {
+            "required": [
+              "qualification_ref",
+              "qualification_status"
+            ],
+            "properties": {
+              "qualification_ref": {
+                "$ref": "#/$defs/versioned_ref"
+              },
+              "qualification_status": {
+                "enum": [
+                  "qualified",
+                  "qualified_with_limitations"
+                ]
               }
             }
           }
