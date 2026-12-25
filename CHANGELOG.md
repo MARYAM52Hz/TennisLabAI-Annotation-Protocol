@@ -63,3 +63,5 @@ This changelog records protocol artifacts and schema milestones. It does not imp
 - Add a Metric Observation Set manifest for immutable sample-level values and identity keys, normally backed by Parquet.
 - Allow Metric Results to link an exact Metric Observation Set version; require Comparison arms to declare the corresponding observation-set IDs.
 - Preserve failed and unevaluated samples as explicit rows so paired comparisons cannot silently become complete-case comparisons.
+
+- Add a versioned Research Comparison Report schema, illustrative example and regression tests; separate metric-direction reading, statistical evidence, practical significance and human scientific approval.
