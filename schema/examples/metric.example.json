@@ -72,7 +72,8 @@
     "blur_level",
     "occlusion_level",
     "camera_status",
-    "acquisition_track"
+    "acquisition_track",
+    "video_quality"
   ],
   "limitations": [
     "Does not measure 3D pose accuracy or biomechanical validity."
