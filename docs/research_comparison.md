@@ -46,3 +46,9 @@ Strata such as joint, view, serve phase, video quality, acquisition track and ca
 ## Validation boundary
 
 JSON Schema validation checks structure only. Cross-artifact validation must additionally verify arm references, common snapshot/metric/partition, compatible split/fold membership, sample-key identity, reference versions, completed Runs/Trials and computation provenance. Passing those checks is not scientific approval.
+
+## Sample-level evidence requirement
+
+Paired and stratified comparisons cannot be computed from aggregate Metric Results alone. Each Comparison arm therefore references one or more Metric Observation Sets. A Metric Result may carry an exact `observation_set_ref`; the comparison execution layer verifies the links and checks the actual sample identities.
+
+See [Metric Observation Set Contract](./metric_observation_set.md) for the manifest, Parquet payload and failure-row semantics.
