@@ -96,7 +96,9 @@
       "serve_phase",
       "video_quality",
       "acquisition_track",
-      "camera_status"
+      "camera_status",
+      "blur_level",
+      "occlusion_level"
     ],
     "minimum_cluster_count": 5,
     "custom_dimensions": []
