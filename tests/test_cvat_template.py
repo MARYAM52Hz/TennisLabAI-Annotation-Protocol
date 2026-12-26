@@ -84,7 +84,7 @@ class CvatTemplateTests(unittest.TestCase):
         )
         raw_config = WEBUI_22_PATH.read_bytes()
         git_blob_payload = (
-            b"blob " + str(len(raw_config)).encode("ascii") + b"\\0" + raw_config
+            b"blob " + str(len(raw_config)).encode("ascii") + b"\0" + raw_config
         )
         self.assertEqual(
             hashlib.sha1(git_blob_payload).hexdigest(),
