@@ -64,7 +64,7 @@
         "handedness": "unknown"
       }
     ],
-    "notes": "Illustrative record; no sensor stream is assumed."
+    "notes": "Illustrative record using the checked-in 33-point repository-template profile; it does not assert the current operational CVAT Web UI configuration. No sensor stream is assumed."
   },
   "video_streams": [
     {
