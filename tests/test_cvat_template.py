@@ -3,6 +3,8 @@ import json
 import pathlib
 import unittest
 
+import yaml
+
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 V1_PATH = ROOT / "cvat" / "project" / "labels.json"
 V11_PATH = ROOT / "cvat" / "project" / "labels.v1.1.json"
@@ -23,6 +25,24 @@ class CvatTemplateTests(unittest.TestCase):
         cls.v11 = load(V11_PATH)
         cls.old = by_name(cls.v1)
         cls.new = by_name(cls.v11)
+
+    def test_active_33_point_profile_matches_cvat_labels_exactly(self):
+        taxonomy = yaml.safe_load(
+            (ROOT / "schema" / "label_schema.yaml").read_text(encoding="utf-8")
+        )
+        profile = taxonomy["active_annotation_profile"]
+        actual = [point["name"] for point in self.old["P_player_skeleton"]["sublabels"]]
+        declared = [
+            name
+            for group in profile["point_groups"].values()
+            for name in group
+        ]
+        self.assertEqual(profile["id"], "tennislabai_cvat_player_33_v1")
+        self.assertEqual(profile["version"], "1.0.0")
+        self.assertEqual(profile["point_count"], 33)
+        self.assertEqual(len(actual), 33)
+        self.assertEqual(len(set(actual)), 33)
+        self.assertEqual(actual, declared)
 
     def test_v12_replaces_ambiguous_stage_tag_with_explicit_boundary_tags(self):
         v12 = by_name(load(ROOT / "cvat" / "project" / "labels.v1.2.json"))
