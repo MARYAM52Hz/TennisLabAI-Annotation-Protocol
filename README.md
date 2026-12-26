@@ -59,8 +59,8 @@ The pipeline has eight stages. No stage overwrites the output of a previous one 
 
 ```mermaid
 flowchart TD
-    A["Stage 0 — Raw tennis serve video<br/>(RGB, ≥50 fps recommended)"] --> B
-    A --> S["Wearable IMU sensors<br/>(synchronized capture, per body segment)"]
+    A["Stage 0 — Raw tennis serve video<br/>(RGB; preserve native frame timing and quality)"] --> B
+    A --> S["Optional laboratory sensor streams<br/>(e.g. IMU, with independent timing and calibration)"]
 
     B["Stage 1 — Automatic pose estimation<br/>(RTMPose / MediaPipe / OpenPose)"] --> B1["Visual skeleton overlay"]
     B --> B2["Pose JSON<br/>(keypoints + confidence)"]
@@ -73,7 +73,7 @@ flowchart TD
     D["Stage 3 — Annotation analyzer<br/>AI ↔ human pixel-distance & error heatmap"] --> E
 
     S --> E
-    E["Stage 4 — IMU synchronization module<br/>frame timestamp ↔ IMU timestamp matching"] --> F
+    E["Stage 4 — Optional sensor alignment<br/>only when valid streams and synchronization evidence exist"] --> F
 
     F["Stage 5 — Quality review<br/>independent diagnostics; reference ranges are review cues"] --> G
 
@@ -103,14 +103,14 @@ graph TD
     P --> GS[Canonical Research Dataset]
 
     G --> G1["Human Skeleton (Graph)"]
-    G1 --> G1a["Training Skeleton — COCO-17"]
-    G1 --> G1b["Biomechanics Skeleton — Extended 21 joints"]
+    G1 --> G1a["Current CVAT template — 33 named points"]
+    G1 --> G1b["Explicit derived projections — e.g. COCO-17 / legacy 18-point subset"]
     G --> G2["Tennis Racket (segmentation, part hierarchy)"]
     G --> G3["Tennis Ball (segmentation + center point)"]
     G --> G4["Court (polygon + line elements)"]
     G --> G5["Net (polygon)"]
 
-    T --> T1["Serve Phase — 8-stage tag"]
+    T --> T1["Serve phase intervals and point-timed events"]
     T --> T2["Serve Type — attribute"]
     T --> T3["Match Context — side / outcome"]
 ```
@@ -158,25 +158,17 @@ Informed by the evidence-gap map in [[3]](#12-references):
 
 ## 6. Geometry annotation
 
-### 6.1 Human skeleton
+### 6.1 Player keypoints and explicit projections
 
-Two parallel skeletons are defined per subject so the project stays both model-ready and research-rich:
+The checked-in CVAT project configuration contains **33 named player points**: 18 core body/foot/spine points, 11 face points and four hand points. The older TennisLabAI side-view sample export contains 22 points (the 18 core points plus four hand points) and does not contain the 11 face points. The current legacy reconstruction path consumes an 18-point subset. These are distinct source/projection definitions, not two interchangeable skeletons.
 
-- **Training Skeleton — COCO-17** (standard, for direct model fine-tuning) [[4]](#12-references):
-  `nose, left_eye, right_eye, left_ear, right_ear, left_shoulder, right_shoulder, left_elbow, right_elbow, left_wrist, right_wrist, left_hip, right_hip, left_knee, right_knee, left_ankle, right_ankle`
-- **Biomechanics Skeleton — extended** (adds): `neck, pelvis, spine_mid, racket_grip_point`
+A name-based COCO-17 projection is documented in [the CVAT mapping](docs/cvat_mapping.md). It can be derived only when the required source points exist. Missing facial landmarks in a 22-point legacy sample must remain missing; they must not be fabricated. The 18-point reconstruction subset is not COCO-17.
 
-At export time, the extended skeleton is automatically reduced to COCO-17 for model training, while the full version is kept for biomechanical research.
+The active CVAT configuration, legacy sample exports, canonical keypoint definitions and derived training projections must be versioned and mapped explicitly. The mapping document is the authoritative inventory of current label names and known compatibility gaps.
 
-**Per-joint attributes**
+**Important metadata boundary:** the current CVAT player keypoint sublabels do not define per-point `visibility`, `confidence`, `human_corrected` or `review_status` attributes. CVAT native `occluded` and `outside` shape flags are preserved where present. Confidence belongs to model outputs and must identify its model/calibration semantics. Human correction and adjudication belong in the versioned review/provenance record, not an inferred boolean on a point.
 
-| Attribute | Type | Values | Purpose |
-|---|---|---|---|
-| `visibility` | enum | `visible` / `occluded` / `outside` | Visual state of the joint in the current frame |
-| `confidence` | float `[0,1]` | model output | Filters low-confidence automatic predictions |
-| `human_corrected` | boolean | `true` / `false` | Whether a human moved the point |
-| `imu_available` | boolean | `true` / `false` | Whether a matching IMU stream exists |
-| `joint_reliability` | enum | `high` / `medium` / `low` | Computed score, see Section 7.3 |
+IMU is a separate optional stream with its own sensor, clock, calibration, synchronization and uncertainty records. It is not a per-joint availability flag. The Protocol does not define a validated composite `joint_reliability` score; image quality, model-human agreement, anatomical plausibility and sensor evidence remain separate dimensions.
 
 ### 6.2 Tennis racket (segmentation)
 
