@@ -47,7 +47,7 @@ class CvatTemplateTests(unittest.TestCase):
         ]
         self.assertEqual(profile["id"], "tennislabai_cvat_player_22_operational_v1")
         self.assertEqual(profile["version"], "1.0.0")
-        self.assertEqual(profile["status"], "active_operational_pending_configuration_artifact")
+        self.assertEqual(profile["status"], "active_operational_user_confirmed_snapshot_task_match_unverified")
         self.assertEqual(profile["point_count"], 22)
         self.assertEqual(declared, expected)
         self.assertFalse(any("eye" in name or "ear" in name or "mouth" in name or name == "nose"
