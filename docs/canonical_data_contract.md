@@ -29,6 +29,8 @@ Both modes use the same annotation/event vocabulary. Acquisition mode and stream
 8. Events are instantaneous or point-timed observations (e.g. racket-ball contact); phases are intervals. Contact is not a phase.
 9. Court calibration records distinguish observed correspondences from geometrically inferred and unresolved evidence. A failed or ambiguous calibration is a valid result.
 10. A homography maps points on the court plane only. It must not be used to claim metric 3D coordinates for elevated body joints, racket or ball.
+11. Player-keypoint observations retain an explicit `annotation_profile_id` in CVAT source metadata. The record-level `annotation_profiles` registry pins the profile ID/version, CVAT configuration path, Git blob SHA-1 and source commit. The exporter requires the caller to identify the profile; it must not infer one from the number or names of observed points.
+12. The active player profile is `tennislabai_cvat_player_33_v1` version `1.0.0`. It identifies the 33-point CVAT source representation, not a COCO-17 or 18-joint projection. Historical exports and derived projections must use distinct profile IDs and preserve their source lineage.
 
 ## Calibration and uncertainty
 
