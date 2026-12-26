@@ -7,41 +7,26 @@ project:
   name: TennisLabAI
   version: "1.0"
 
-labels:
+# TennisLabAI Annotation Protocol — Label Schema (v1.1)
+# The active CVAT project configuration is cvat/project/labels.json.
+# This document describes the canonical taxonomy and mappings; it is not
+# imported into CVAT as a replacement project configuration.
 
-  - name: player_skeleton_training
-    type: skeleton
-    description: "COCO-17 standard skeleton, model-ready (YOLO-Pose / RTMPose / MMPose)."
-    sublabels: [nose, left_eye, right_eye, left_ear, right_ear,
-                left_shoulder, right_shoulder, left_elbow, right_elbow,
-                left_wrist, right_wrist, left_hip, right_hip,
-                left_knee, right_knee, left_ankle, right_ankle]
-    attributes: &joint_attrs
-      - name: visibility
-        input_type: select
-        values: [visible, occluded, outside, uncertain]
-      - name: confidence
-        input_type: number
-        values: ["0", "1", "0.01"]
-      - name: human_corrected
-        input_type: checkbox
-        default_value: "false"
-      - name: review_status
-        input_type: select
-        values: [unreviewed, needs_review, corrected, approved, rejected]
+project:
+  name: TennisLabAI
+  version: "1.1"
 
-  - name: player_skeleton_biomech
-    type: skeleton
-    description: "Extended skeleton for biomechanical analysis (COCO-17 + auxiliary joints)."
-    sublabels:
-      - nose
-      - left_eye
-      - right_eye
-      - left_ear
-      - right_ear
+active_annotation_profile:
+  id: tennislabai_cvat_player_33_v1
+  status: active
+  source_of_truth: cvat/project/labels.json
+  parent_label: P_player_skeleton
+  point_count: 33
+  point_groups:
+    core_body_and_feet:
+      - left_elbow
       - left_shoulder
       - right_shoulder
-      - left_elbow
       - right_elbow
       - left_wrist
       - right_wrist
@@ -51,12 +36,56 @@ labels:
       - right_knee
       - left_ankle
       - right_ankle
-      - neck             # mean of both shoulders — trunk orientation
-      - pelvis           # mean of both hips — approximate center of mass
-      - spine_mid        # mid-spine point — trunk rotation angle
-      - racket_grip_point  # hand/handle contact point — alignment with wrist/forearm IMU
-    attributes: *joint_attrs
+      - left_heel
+      - right_heel
+      - left_foot_index
+      - right_foot_index
+      - top_spine
+      - bottom_spine
+    face:
+      - nose
+      - left_eye_inner
+      - left_eye
+      - left_eye_outer
+      - right_eye_inner
+      - right_eye
+      - right_eye_outer
+      - left_ear
+      - right_ear
+      - mouth_left
+      - mouth_right
+    hands:
+      - left_index
+      - left_thumb
+      - right_index
+      - right_thumb
+  cvat_native_point_state:
+    - visible
+    - occluded
+    - outside
+  annotation_rules:
+    - Preserve all 33 source sublabel names and their exact CVAT node ordering.
+    - Do not synthesize missing points in older or partial exports.
+    - Do not convert the active profile in-place to COCO-17 or the 18-point reconstruction subset.
+    - Preserve native CVAT occluded/outside flags and source metadata losslessly.
+    - Human review and correction history belong in versioned provenance records;
+      they are not native point attributes in the current CVAT template.
 
+compatibility_profiles:
+  coco_17:
+    status: derived_projection
+    mapping: docs/cvat_mapping.md
+    rule: Name-based projection only; never overwrite the 33-point source.
+  legacy_18:
+    status: legacy_reconstruction_subset
+    mapping: docs/cvat_mapping.md
+    rule: Used by the current legacy reconstruction path; not the active annotation standard.
+  legacy_22:
+    status: historical_sample
+    mapping: docs/cvat_mapping.md
+    rule: Historical sample export; missing face points must remain missing.
+
+labels:
   - name: tennis_racket
     type: any     # parent grouping; parts below are nested polygon labels
     sublabels:
