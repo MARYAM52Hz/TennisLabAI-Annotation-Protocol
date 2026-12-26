@@ -9,6 +9,7 @@ project:
 
 active_annotation_profile:
   id: tennislabai_cvat_player_33_v1
+  version: "1.0.0"
   status: active
   source_of_truth: cvat/project/labels.json
   parent_label: P_player_skeleton
