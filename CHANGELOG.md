@@ -22,6 +22,13 @@ This changelog records protocol artifacts and schema milestones. It does not imp
 - Define half-open phase intervals from actual presentation timestamps and reject incomplete, duplicate, overlapping or out-of-order boundary pairs.
 - The active `labels.json` and v1.1 proposal remain unchanged; v1.2 is not yet validated through a live CVAT import/export cycle.
 
+## Unreleased — annotation profile provenance
+
+- Add a record-level `annotation_profiles` registry with immutable profile ID/version, CVAT configuration path, Git blob SHA-1 and source commit.
+- Add optional `source_metadata.annotation_profile_id` to link each imported player-keypoint observation to its declared profile.
+- Explicitly version the active 33-point CVAT player profile as `tennislabai_cvat_player_33_v1` version `1.0.0`; keep legacy and derived projections distinct.
+- Preserve backward compatibility for existing records that do not yet carry annotation-profile provenance.
+
 ## 1.0 — initial protocol prototype
 
 - Add the conceptual annotation taxonomy.
