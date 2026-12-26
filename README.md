@@ -6,7 +6,7 @@
 [![License](https://img.shields.io/badge/license-CC--BY--4.0-blue)](./LICENSE)
 [![Schema](https://img.shields.io/badge/label--schema-YAML-orange)](./schema/label_schema.yaml)
 
-> This repository documents the annotation protocol, label taxonomy, and evolving data contract for a research-grade tennis-serve dataset. Automatic predictions, human annotations/corrections and optional wearable IMU streams are distinct sources; a Gold Standard designation requires independent review and validation evidence. The protocol is designed to be **model-agnostic**: adaptable to YOLO-Pose, RTMPose, MMPose, OpenPose, or COCO-compatible keypoint models.
+> This repository documents the annotation protocol, label taxonomy, and evolving data contract for a research-grade tennis-serve dataset. Automatic predictions, human annotations/corrections and optional wearable IMU streams are distinct sources; any reference-standard qualification is scope-limited and requires independent review and validation evidence. The protocol is designed to be **model-agnostic**: adaptable to YOLO-Pose, RTMPose, MMPose, OpenPose, or COCO-compatible keypoint models.
 
 ---
 
