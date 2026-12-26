@@ -26,7 +26,7 @@ This changelog records protocol artifacts and schema milestones. It does not imp
 
 - Add a record-level `annotation_profiles` registry with immutable profile ID/version, CVAT configuration path, Git blob SHA-1 and source commit.
 - Add optional `source_metadata.annotation_profile_id` to link each imported player-keypoint observation to its declared profile.
-- Explicitly version the active 33-point CVAT player profile as `tennislabai_cvat_player_33_v1` version `1.0.0`; keep legacy and derived projections distinct.
+- Preserve the checked-in 33-point CVAT repository template as `tennislabai_cvat_player_33_repository_v1` version `1.0.0`; it is not the currently confirmed operational Web UI profile. The operational profile is separately documented as 22 points pending capture and checksum registration of the exact Web UI configuration.
 - Preserve backward compatibility for existing records that do not yet carry annotation-profile provenance.
 
 ## 1.0 — initial protocol prototype
