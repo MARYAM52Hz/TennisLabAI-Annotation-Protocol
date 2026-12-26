@@ -8,6 +8,7 @@ import yaml
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 V1_PATH = ROOT / "cvat" / "project" / "labels.json"
 V11_PATH = ROOT / "cvat" / "project" / "labels.v1.1.json"
+WEBUI_22_PATH = ROOT / "cvat" / "project" / "labels.webui.operational.22.v1.json"
 
 
 def load(path):
@@ -53,6 +54,47 @@ class CvatTemplateTests(unittest.TestCase):
                              for name in declared))
         self.assertIn("top_spine", declared)
         self.assertIn("bottom_spine", declared)
+
+    def test_user_confirmed_webui_snapshot_matches_operational_22_point_profile(self):
+        taxonomy = yaml.safe_load(
+            (ROOT / "schema" / "label_schema.yaml").read_text(encoding="utf-8")
+        )
+        profile = taxonomy["active_annotation_profile"]
+        labels = load(WEBUI_22_PATH)
+        by_label = by_name(labels)
+        actual = [point["name"] for point in by_label["P_player_skeleton"]["sublabels"]]
+        declared = [
+            name
+            for group in profile["point_groups"].values()
+            for name in group
+        ]
+        self.assertEqual(len(labels), 10)
+        self.assertEqual(actual, declared)
+        self.assertEqual(len(actual), 22)
+        self.assertEqual(len(set(actual)), 22)
+        self.assertEqual(profile["point_count"], 22)
+        self.assertEqual(
+            profile["source_config_ref"],
+            "cvat/project/labels.webui.operational.22.v1.json",
+        )
+        self.assertEqual(
+            profile["source_config_blob_sha1"],
+            "449308093d6be8308c7edbc7f8cf9c1f411fc730",
+        )
+        self.assertEqual(by_label["R_racket_skeleton"]["type"], "skeleton")
+        self.assertEqual(len(by_label["R_racket_skeleton"]["sublabels"]), 10)
+        self.assertEqual(len(by_label["C_structured_court"]["sublabels"]), 20)
+        # Preserve the full CVAT skeleton graph mapping, including sparse node IDs.
+        svg_label_ids = set(
+            __import__("re").findall(
+                r'data-label-id="(\\d+)"',
+                by_label["P_player_skeleton"]["svg"],
+            )
+        )
+        self.assertEqual(
+            svg_label_ids,
+            {str(point["id"]) for point in by_label["P_player_skeleton"]["sublabels"]},
+        )
 
     def test_repository_33_point_template_matches_cvat_labels_exactly(self):
         taxonomy = yaml.safe_load(
