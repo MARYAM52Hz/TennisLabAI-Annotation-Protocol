@@ -11,8 +11,13 @@ project:
 active_annotation_profile:
   id: tennislabai_cvat_player_22_operational_v1
   version: "1.0.0"
-  status: active_operational_pending_configuration_artifact
-  source_of_truth: user-confirmed current CVAT Web UI configuration; exact export not yet committed
+  status: active_operational_user_confirmed_snapshot_task_match_unverified
+  source_of_truth: user-confirmed current CVAT Web UI configuration snapshot; task-level equality not independently verified
+  source_config_ref: cvat/project/labels.webui.operational.22.v1.json
+  source_config_blob_sha1: 449308093d6be8308c7edbc7f8cf9c1f411fc730
+  source_commit: 4a21ec4b573b235d63c629177e792f5d6ea7a071
+  capture_date: '2026-12-26'
+  source_artifact_kind: user_provided_configuration_snapshot
   parent_label: P_player_skeleton
   point_count: 22
   point_groups:
@@ -52,6 +57,8 @@ active_annotation_profile:
     - Permit anatomy-informed estimates only with explicit estimated provenance and uncertainty in the review/canonical layer.
     - Do not synthesize missing points or silently migrate historical annotations.
     - Do not treat the checked-in 33-point repository template as the current Web UI configuration.
+    - The pinned 22-point snapshot preserves the complete user-provided Web UI configuration, including top-level labels, attributes, colors, IDs, and skeleton SVG; CVAT numeric IDs remain project-specific provenance, not cross-project semantic identifiers.
+    - Live equality with the current CVAT task configuration remains unverified until a task-level configuration snapshot is retrieved and compared.
     - Preserve native CVAT occluded/outside flags and source metadata losslessly.
     - Human review, model estimates, corrections, and uncertainty belong in versioned provenance records; they are not native point attributes in the current CVAT template.
 
