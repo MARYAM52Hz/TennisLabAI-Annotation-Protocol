@@ -53,3 +53,8 @@ A record must declare `schema_version`. Consumers must reject unsupported major 
 ## Validation
 
 The example record is checked against the JSON Schema in the repository's automated test suite. A schema-valid record is structurally valid; it is not, by itself, evidence that the underlying annotation or measurement is scientifically correct.
+
+
+### Ordered keypoint profile contract
+
+Each registered player annotation profile declares both `point_count` and an ordered, unique `keypoint_names` array copied from the exact CVAT skeleton configuration. Consumers must verify that the count matches the array length, reject unknown names, and preserve the declared order. Missing points in an individual frame remain valid and are not synthesized. The profile's configuration blob SHA-1 must be explicitly supplied by the importer and match the registered profile; the parser must not infer a profile from a partial set of observed points.
