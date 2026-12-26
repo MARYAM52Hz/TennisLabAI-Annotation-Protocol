@@ -92,7 +92,15 @@
       },
       "review_status": "unreviewed",
       "supersedes_observation_id": null,
-      "uncertainty": null
+      "uncertainty": null,
+      "source_metadata": {
+        "format": "CVAT for video 1.1",
+        "annotation_profile_id": "tennislabai_cvat_player_33_v1",
+        "label": "P_player_skeleton",
+        "shape_type": "skeleton",
+        "track_attributes": {},
+        "shape_attributes": {}
+      }
     }
   ],
   "events": [
