@@ -52,6 +52,20 @@ class CanonicalRecordSchemaTests(unittest.TestCase):
         self.assertEqual(self.example["events"][0]["event_type"], "racket_ball_contact")
         self.assertNotEqual(self.example["phases"][0]["phase_type"], "contact")
 
+    def test_annotation_profile_provenance_is_validated(self):
+        record = copy.deepcopy(self.example)
+        profile = record["annotation_profiles"][0]
+        self.assertEqual(profile["profile_id"], "tennislabai_cvat_player_33_v1")
+        self.assertEqual(profile["version"], "1.0.0")
+        self.assertEqual(len(profile["source_config_blob_sha1"]), 40)
+        self.assertEqual(len(profile["source_commit"]), 40)
+        errors = list(Draft202012Validator(self.schema).iter_errors(record))
+        self.assertEqual(errors, [], "\\n".join(error.message for error in errors))
+
+        record["annotation_profiles"][0]["source_config_blob_sha1"] = "not-a-git-blob"
+        errors = list(Draft202012Validator(self.schema).iter_errors(record))
+        self.assertTrue(errors)
+
     def test_cvat_source_metadata_is_optional_and_preserved(self):
         record = copy.deepcopy(self.example)
         observation = record["annotations"][0]
@@ -62,6 +76,7 @@ class CanonicalRecordSchemaTests(unittest.TestCase):
             "format": "CVAT for video 1.1",
             "label": "P_player_skeleton",
             "shape_type": "skeleton",
+            "annotation_profile_id": "tennislabai_cvat_player_33_v1",
             "track_attributes": {"player_id": "unknown"},
             "shape_attributes": {"occluded": "1", "outside": "0", "keyframe": "1"}
         }
