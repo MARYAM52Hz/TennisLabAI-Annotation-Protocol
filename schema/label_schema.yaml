@@ -61,6 +61,43 @@ repository_template_profile:
   source_of_truth: cvat/project/labels.json
   parent_label: P_player_skeleton
   point_count: 33
+  point_groups:
+    core_body_feet_and_spine:
+      - left_elbow
+      - left_shoulder
+      - right_shoulder
+      - right_elbow
+      - left_wrist
+      - right_wrist
+      - left_hip
+      - right_hip
+      - left_knee
+      - right_knee
+      - left_ankle
+      - right_ankle
+      - left_heel
+      - right_heel
+      - left_foot_index
+      - right_foot_index
+      - top_spine
+      - bottom_spine
+    face:
+      - nose
+      - left_eye_inner
+      - left_eye
+      - left_eye_outer
+      - right_eye_inner
+      - right_eye
+      - right_eye_outer
+      - left_ear
+      - right_ear
+      - mouth_left
+      - mouth_right
+    hands:
+      - left_index
+      - left_thumb
+      - right_index
+      - right_thumb
   note: "Contains the 22 body/hand points plus 11 facial points. Preserve as a distinct repository artifact until explicit reconciliation; do not call it the current operational Web UI profile."
 
 compatibility_profiles:
