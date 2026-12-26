@@ -340,3 +340,12 @@ The dedicated [Benchmark Validation contract](./docs/benchmark_validation.md) an
 ## Human Reference Standard Qualification
 
 The versioned [Reference Standard Qualification contract](./docs/reference_standard_qualification.md) records independent annotation sets, stratified inter-annotator agreement, adjudication, uncertainty and an explicit scope-limited qualification decision. Its example is deliberately marked `not_assessed`; no empirical reference quality is implied.
+
+
+## Repository responsibility and integration boundary
+
+This repository is the authoritative source for annotation semantics, CVAT mappings/templates, and framework-agnostic canonical research-record schemas. It does not implement TennisLabAI's model registry, model serving, workflow engine, training runtime, or deployment governance. Those belong to the consuming research application.
+
+TennisLabAI must pin the exact Protocol schema revision used by each adapter and integration test. Open pull requests and draft schemas remain pending until merged/released. Schema validation establishes structural conformance only; it does not establish annotation quality, reference qualification, measurement validity, model performance, or scientific approval.
+
+See [Protocol Architecture](docs/architecture.md) and [Canonical Data Contract](docs/canonical_data_contract.md) for the authoritative ownership and data semantics.
