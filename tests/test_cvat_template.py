@@ -87,7 +87,7 @@ class CvatTemplateTests(unittest.TestCase):
         # Preserve the full CVAT skeleton graph mapping, including sparse node IDs.
         svg_label_ids = set(
             __import__("re").findall(
-                r'data-label-id="(\\d+)"',
+                r'data-label-id="(\d+)"',
                 by_label["P_player_skeleton"]["svg"],
             )
         )
