@@ -1,0 +1,713 @@
+[
+  {
+    "name": "P_player_skeleton",
+    "id": 9076030,
+    "color": "#FF5252",
+    "type": "skeleton",
+    "sublabels": [
+      {
+        "name": "left_elbow",
+        "attributes": [],
+        "type": "points",
+        "color": "#e71212",
+        "id": 9076031
+      },
+      {
+        "name": "left_shoulder",
+        "attributes": [],
+        "type": "points",
+        "color": "#ff1101",
+        "id": 9076032
+      },
+      {
+        "name": "right_shoulder",
+        "attributes": [],
+        "type": "points",
+        "color": "#0101fd",
+        "id": 9076033
+      },
+      {
+        "name": "right_elbow",
+        "attributes": [],
+        "type": "points",
+        "color": "#1515e6",
+        "id": 9076034
+      },
+      {
+        "name": "left_wrist",
+        "attributes": [],
+        "type": "points",
+        "color": "#cf211a",
+        "id": 9076035
+      },
+      {
+        "name": "right_wrist",
+        "attributes": [],
+        "type": "points",
+        "color": "#1f1fcf",
+        "id": 9076036
+      },
+      {
+        "name": "left_hip",
+        "attributes": [],
+        "type": "points",
+        "color": "#f63737",
+        "id": 9076037
+      },
+      {
+        "name": "right_hip",
+        "attributes": [],
+        "type": "points",
+        "color": "#3d3df5",
+        "id": 9076038
+      },
+      {
+        "name": "left_knee",
+        "attributes": [],
+        "type": "points",
+        "color": "#cf3d3d",
+        "id": 9076039
+      },
+      {
+        "name": "right_knee",
+        "attributes": [],
+        "type": "points",
+        "color": "#5439c3",
+        "id": 9076040
+      },
+      {
+        "name": "left_ankle",
+        "attributes": [],
+        "type": "points",
+        "color": "#9c3232",
+        "id": 9076041
+      },
+      {
+        "name": "right_ankle",
+        "attributes": [],
+        "type": "points",
+        "color": "#46349c",
+        "id": 9076042
+      },
+      {
+        "name": "left_heel",
+        "attributes": [],
+        "type": "points",
+        "color": "#4d1b19",
+        "id": 9076043
+      },
+      {
+        "name": "right_heel",
+        "attributes": [],
+        "type": "points",
+        "color": "#271d5a",
+        "id": 9076044
+      },
+      {
+        "name": "left_foot_index",
+        "attributes": [],
+        "type": "points",
+        "color": "#631613",
+        "id": 9076045
+      },
+      {
+        "name": "right_foot_index",
+        "attributes": [],
+        "type": "points",
+        "color": "#160b47",
+        "id": 9076046
+      },
+      {
+        "name": "top_spine",
+        "attributes": [],
+        "type": "points",
+        "color": "#b2cad0",
+        "id": 9076047
+      },
+      {
+        "name": "bottom_spine",
+        "attributes": [],
+        "type": "points",
+        "color": "#d8d829",
+        "id": 9076048
+      },
+      {
+        "name": "left_index",
+        "attributes": [],
+        "type": "points",
+        "color": "#d90429",
+        "id": 9076049
+      },
+      {
+        "name": "left_thumb",
+        "attributes": [],
+        "type": "points",
+        "color": "#7209b7",
+        "id": 9076050
+      },
+      {
+        "name": "right_index",
+        "attributes": [],
+        "type": "points",
+        "color": "#3a0ca3",
+        "id": 9076051
+      },
+      {
+        "name": "right_thumb",
+        "attributes": [],
+        "type": "points",
+        "color": "#4361ee",
+        "id": 9076052
+      }
+    ],
+    "svg": "<line x1=\"45.29420852661133\" y1=\"47.32441329956055\" x2=\"37.267452239990234\" y2=\"47.65886306762695\" data-type=\"edge\" data-node-from=\"8\" data-node-to=\"7\"></line>\n<line x1=\"43.956417083740234\" y1=\"25.91973304748535\" x2=\"40.77915954589844\" y2=\"47.15719223022461\" data-type=\"edge\" data-node-from=\"17\" data-node-to=\"18\"></line>\n<line x1=\"43.956417083740234\" y1=\"25.91973304748535\" x2=\"49.64203643798828\" y2=\"26.923076629638672\" data-type=\"edge\" data-node-from=\"17\" data-node-to=\"2\"></line>\n<line x1=\"37.43467712402344\" y1=\"25.585285186767578\" x2=\"43.956417083740234\" y2=\"25.91973304748535\" data-type=\"edge\" data-node-from=\"1\" data-node-to=\"17\"></line>\n<line x1=\"52.15039825439453\" y1=\"96.655517578125\" x2=\"44.792537689208984\" y2=\"88.12709045410156\" data-type=\"edge\" data-node-from=\"16\" data-node-to=\"12\"></line>\n<line x1=\"42.45140075683594\" y1=\"93.6454849243164\" x2=\"52.15039825439453\" y2=\"96.655517578125\" data-type=\"edge\" data-node-from=\"14\" data-node-to=\"16\"></line>\n<line x1=\"44.792537689208984\" y1=\"88.12709045410156\" x2=\"42.45140075683594\" y2=\"93.6454849243164\" data-type=\"edge\" data-node-from=\"12\" data-node-to=\"14\"></line>\n<line x1=\"43.62196731567383\" y1=\"91.6387939453125\" x2=\"38.939693450927734\" y2=\"88.12709045410156\" data-type=\"edge\" data-node-from=\"15\" data-node-to=\"11\"></line>\n<line x1=\"37.267452239990234\" y1=\"94.81605529785156\" x2=\"43.62196731567383\" y2=\"91.6387939453125\" data-type=\"edge\" data-node-from=\"13\" data-node-to=\"15\"></line>\n<line x1=\"38.939693450927734\" y1=\"88.12709045410156\" x2=\"37.267452239990234\" y2=\"94.81605529785156\" data-type=\"edge\" data-node-from=\"11\" data-node-to=\"13\"></line>\n<line x1=\"50.47815704345703\" y1=\"70.06688690185547\" x2=\"44.792537689208984\" y2=\"88.12709045410156\" data-type=\"edge\" data-node-from=\"10\" data-node-to=\"12\"></line>\n<line x1=\"45.29420852661133\" y1=\"47.32441329956055\" x2=\"50.47815704345703\" y2=\"70.06688690185547\" data-type=\"edge\" data-node-from=\"8\" data-node-to=\"10\"></line>\n<line x1=\"41.113609313964844\" y1=\"67.89297485351562\" x2=\"38.939693450927734\" y2=\"88.12709045410156\" data-type=\"edge\" data-node-from=\"9\" data-node-to=\"11\"></line>\n<line x1=\"37.267452239990234\" y1=\"47.65886306762695\" x2=\"41.113609313964844\" y2=\"67.89297485351562\" data-type=\"edge\" data-node-from=\"7\" data-node-to=\"9\"></line>\n<line x1=\"40.77915954589844\" y1=\"47.15719223022461\" x2=\"45.29420852661133\" y2=\"47.32441329956055\" data-type=\"edge\" data-node-from=\"18\" data-node-to=\"8\"></line>\n<line x1=\"37.267452239990234\" y1=\"47.65886306762695\" x2=\"40.77915954589844\" y2=\"47.15719223022461\" data-type=\"edge\" data-node-from=\"7\" data-node-to=\"18\"></line>\n<line x1=\"47.96979522705078\" y1=\"42.14046859741211\" x2=\"50.979827880859375\" y2=\"53.67892837524414\" data-type=\"edge\" data-node-from=\"4\" data-node-to=\"6\"></line>\n<line x1=\"49.64203643798828\" y1=\"26.923076629638672\" x2=\"47.96979522705078\" y2=\"42.14046859741211\" data-type=\"edge\" data-node-from=\"2\" data-node-to=\"4\"></line>\n<line x1=\"28.571802139282227\" y1=\"34.44816207885742\" x2=\"34.424644470214844\" y2=\"45.65217208862305\" data-type=\"edge\" data-node-from=\"3\" data-node-to=\"5\"></line>\n<line x1=\"37.43467712402344\" y1=\"25.585285186767578\" x2=\"28.571802139282227\" y2=\"34.44816207885742\" data-type=\"edge\" data-node-from=\"1\" data-node-to=\"3\"></line>\n<line x1=\"37.43467712402344\" y1=\"25.585285186767578\" x2=\"49.64203643798828\" y2=\"26.923076629638672\" data-type=\"edge\" data-node-from=\"1\" data-node-to=\"2\"></line>\n<circle r=\"0.75\" cx=\"37.43467712402344\" cy=\"25.585285186767578\" data-type=\"element node\" data-element-id=\"1\" data-node-id=\"1\" data-label-id=\"9076032\"></circle>\n<circle r=\"0.75\" cx=\"49.64203643798828\" cy=\"26.923076629638672\" data-type=\"element node\" data-element-id=\"2\" data-node-id=\"2\" data-label-id=\"9076033\"></circle>\n<circle r=\"0.75\" cx=\"28.571802139282227\" cy=\"34.44816207885742\" data-type=\"element node\" data-element-id=\"3\" data-node-id=\"3\" data-label-id=\"9076031\"></circle>\n<circle r=\"0.75\" cx=\"47.96979522705078\" cy=\"42.14046859741211\" data-type=\"element node\" data-element-id=\"4\" data-node-id=\"4\" data-label-id=\"9076034\"></circle>\n<circle r=\"0.75\" cx=\"34.424644470214844\" cy=\"45.65217208862305\" data-type=\"element node\" data-element-id=\"5\" data-node-id=\"5\" data-label-id=\"9076035\"></circle>\n<circle r=\"0.75\" cx=\"50.979827880859375\" cy=\"53.67892837524414\" data-type=\"element node\" data-element-id=\"6\" data-node-id=\"6\" data-label-id=\"9076036\"></circle>\n<circle r=\"0.75\" cx=\"37.267452239990234\" cy=\"47.65886306762695\" data-type=\"element node\" data-element-id=\"7\" data-node-id=\"7\" data-label-id=\"9076037\"></circle>\n<circle r=\"0.75\" cx=\"45.29420852661133\" cy=\"47.32441329956055\" data-type=\"element node\" data-element-id=\"8\" data-node-id=\"8\" data-label-id=\"9076038\"></circle>\n<circle r=\"0.75\" cx=\"41.113609313964844\" cy=\"67.89297485351562\" data-type=\"element node\" data-element-id=\"9\" data-node-id=\"9\" data-label-id=\"9076039\"></circle>\n<circle r=\"0.75\" cx=\"50.47815704345703\" cy=\"70.06688690185547\" data-type=\"element node\" data-element-id=\"10\" data-node-id=\"10\" data-label-id=\"9076040\"></circle>\n<circle r=\"0.75\" cx=\"38.939693450927734\" cy=\"88.12709045410156\" data-type=\"element node\" data-element-id=\"11\" data-node-id=\"11\" data-label-id=\"9076041\"></circle>\n<circle r=\"0.75\" cx=\"44.792537689208984\" cy=\"88.12709045410156\" data-type=\"element node\" data-element-id=\"12\" data-node-id=\"12\" data-label-id=\"9076042\"></circle>\n<circle r=\"0.75\" cx=\"37.267452239990234\" cy=\"94.81605529785156\" data-type=\"element node\" data-element-id=\"13\" data-node-id=\"13\" data-label-id=\"9076043\"></circle>\n<circle r=\"0.75\" cx=\"42.45140075683594\" cy=\"93.6454849243164\" data-type=\"element node\" data-element-id=\"14\" data-node-id=\"14\" data-label-id=\"9076044\"></circle>\n<circle r=\"0.75\" cx=\"43.62196731567383\" cy=\"91.6387939453125\" data-type=\"element node\" data-element-id=\"15\" data-node-id=\"15\" data-label-id=\"9076045\"></circle>\n<circle r=\"0.75\" cx=\"52.15039825439453\" cy=\"96.655517578125\" data-type=\"element node\" data-element-id=\"16\" data-node-id=\"16\" data-label-id=\"9076046\"></circle>\n<circle r=\"0.75\" cx=\"43.956417083740234\" cy=\"25.91973304748535\" data-type=\"element node\" data-element-id=\"17\" data-node-id=\"17\" data-label-id=\"9076047\"></circle>\n<circle r=\"0.75\" cx=\"40.77915954589844\" cy=\"47.15719223022461\" data-type=\"element node\" data-element-id=\"18\" data-node-id=\"18\" data-label-id=\"9076048\"></circle>\n<line x1=\"34.424644470214844\" y1=\"45.65217208862305\" x2=\"32.5\" y2=\"43.0\" data-type=\"edge\" data-node-from=\"5\" data-node-to=\"30\"></line>\n<line x1=\"34.424644470214844\" y1=\"45.65217208862305\" x2=\"36.0\" y2=\"43.5\" data-type=\"edge\" data-node-from=\"5\" data-node-to=\"31\"></line>\n<line x1=\"50.979827880859375\" y1=\"53.67892837524414\" x2=\"53.0\" y2=\"51.5\" data-type=\"edge\" data-node-from=\"6\" data-node-to=\"32\"></line>\n<line x1=\"50.979827880859375\" y1=\"53.67892837524414\" x2=\"49.5\" y2=\"51.0\" data-type=\"edge\" data-node-from=\"6\" data-node-to=\"33\"></line>\n<circle r=\"0.75\" cx=\"32.5\" cy=\"43.0\" data-type=\"element node\" data-element-id=\"30\" data-node-id=\"30\" data-label-id=\"9076049\"></circle>\n<circle r=\"0.75\" cx=\"36.0\" cy=\"43.5\" data-type=\"element node\" data-element-id=\"31\" data-node-id=\"31\" data-label-id=\"9076050\"></circle>\n<circle r=\"0.75\" cx=\"53.0\" cy=\"51.5\" data-type=\"element node\" data-element-id=\"32\" data-node-id=\"32\" data-label-id=\"9076051\"></circle>\n<circle r=\"0.75\" cx=\"49.5\" cy=\"51.0\" data-type=\"element node\" data-element-id=\"33\" data-node-id=\"33\" data-label-id=\"9076052\"></circle>",
+    "attributes": [
+      {
+        "id": 2924407,
+        "name": "player_id",
+        "input_type": "select",
+        "mutable": true,
+        "values": [
+          "1",
+          "2"
+        ],
+        "default_value": "1"
+      }
+    ]
+  },
+  {
+    "name": "R_racket_skeleton",
+    "id": 9076053,
+    "color": "#00AA00",
+    "type": "skeleton",
+    "sublabels": [
+      {
+        "name": "tip",
+        "attributes": [],
+        "type": "points",
+        "color": "#1B5E20",
+        "id": 9076054
+      },
+      {
+        "name": "head_left",
+        "attributes": [],
+        "type": "points",
+        "color": "#2E7D32",
+        "id": 9076055
+      },
+      {
+        "name": "head_right",
+        "attributes": [],
+        "type": "points",
+        "color": "#2E7D32",
+        "id": 9076056
+      },
+      {
+        "name": "string_bed_center",
+        "attributes": [],
+        "type": "points",
+        "color": "#388E3C",
+        "id": 9076057
+      },
+      {
+        "name": "throat_left",
+        "attributes": [],
+        "type": "points",
+        "color": "#43A047",
+        "id": 9076058
+      },
+      {
+        "name": "throat_right",
+        "attributes": [],
+        "type": "points",
+        "color": "#43A047",
+        "id": 9076059
+      },
+      {
+        "name": "yoke_center",
+        "attributes": [],
+        "type": "points",
+        "color": "#4CAF50",
+        "id": 9076060
+      },
+      {
+        "name": "shaft",
+        "attributes": [],
+        "type": "points",
+        "color": "#66BB6A",
+        "id": 9076061
+      },
+      {
+        "name": "handle_top",
+        "attributes": [],
+        "type": "points",
+        "color": "#004D40",
+        "id": 9076062
+      },
+      {
+        "name": "butt_cap",
+        "attributes": [],
+        "type": "points",
+        "color": "#00251A",
+        "id": 9076063
+      }
+    ],
+    "svg": "<line x1=\"50\" y1=\"5\" x2=\"38\" y2=\"15\" data-type=\"edge\" data-node-from=\"1\" data-node-to=\"2\"></line>\n<line x1=\"50\" y1=\"5\" x2=\"62\" y2=\"15\" data-type=\"edge\" data-node-from=\"1\" data-node-to=\"3\"></line>\n<line x1=\"38\" y1=\"15\" x2=\"42\" y2=\"32\" data-type=\"edge\" data-node-from=\"2\" data-node-to=\"5\"></line>\n<line x1=\"62\" y1=\"15\" x2=\"58\" y2=\"32\" data-type=\"edge\" data-node-from=\"3\" data-node-to=\"6\"></line>\n<line x1=\"50\" y1=\"5\" x2=\"50\" y2=\"20\" data-type=\"edge\" data-node-from=\"1\" data-node-to=\"4\"></line>\n<line x1=\"50\" y1=\"20\" x2=\"50\" y2=\"38\" data-type=\"edge\" data-node-from=\"4\" data-node-to=\"7\"></line>\n<line x1=\"42\" y1=\"32\" x2=\"50\" y2=\"38\" data-type=\"edge\" data-node-from=\"5\" data-node-to=\"7\"></line>\n<line x1=\"58\" y1=\"32\" x2=\"50\" y2=\"38\" data-type=\"edge\" data-node-from=\"6\" data-node-to=\"7\"></line>\n<line x1=\"50\" y1=\"38\" x2=\"50\" y2=\"55\" data-type=\"edge\" data-node-from=\"7\" data-node-to=\"8\"></line>\n<line x1=\"50\" y1=\"55\" x2=\"50\" y2=\"72\" data-type=\"edge\" data-node-from=\"8\" data-node-to=\"9\"></line>\n<line x1=\"50\" y1=\"72\" x2=\"50\" y2=\"95\" data-type=\"edge\" data-node-from=\"9\" data-node-to=\"10\"></line>\n<line x1=\"50\" y1=\"55\" x2=\"42\" y2=\"32\" data-type=\"edge\" data-node-from=\"8\" data-node-to=\"5\"></line>\n<line x1=\"50\" y1=\"55\" x2=\"58\" y2=\"32\" data-type=\"edge\" data-node-from=\"8\" data-node-to=\"6\"></line>\n<circle r=\"0.75\" cx=\"50\" cy=\"5\" data-type=\"element node\" data-element-id=\"1\" data-node-id=\"1\" data-label-id=\"9076054\"></circle>\n<circle r=\"0.75\" cx=\"38\" cy=\"15\" data-type=\"element node\" data-element-id=\"2\" data-node-id=\"2\" data-label-id=\"9076055\"></circle>\n<circle r=\"0.75\" cx=\"62\" cy=\"15\" data-type=\"element node\" data-element-id=\"3\" data-node-id=\"3\" data-label-id=\"9076056\"></circle>\n<circle r=\"0.75\" cx=\"50\" cy=\"20\" data-type=\"element node\" data-element-id=\"4\" data-node-id=\"4\" data-label-id=\"9076057\"></circle>\n<circle r=\"0.75\" cx=\"42\" cy=\"32\" data-type=\"element node\" data-element-id=\"5\" data-node-id=\"5\" data-label-id=\"9076058\"></circle>\n<circle r=\"0.75\" cx=\"58\" cy=\"32\" data-type=\"element node\" data-element-id=\"6\" data-node-id=\"6\" data-label-id=\"9076059\"></circle>\n<circle r=\"0.75\" cx=\"50\" cy=\"38\" data-type=\"element node\" data-element-id=\"7\" data-node-id=\"7\" data-label-id=\"9076060\"></circle>\n<circle r=\"0.75\" cx=\"50\" cy=\"55\" data-type=\"element node\" data-element-id=\"8\" data-node-id=\"8\" data-label-id=\"9076061\"></circle>\n<circle r=\"0.75\" cx=\"50\" cy=\"72\" data-type=\"element node\" data-element-id=\"9\" data-node-id=\"9\" data-label-id=\"9076062\"></circle>\n<circle r=\"0.75\" cx=\"50\" cy=\"95\" data-type=\"element node\" data-element-id=\"10\" data-node-id=\"10\" data-label-id=\"9076063\"></circle>",
+    "attributes": [
+      {
+        "id": 2924408,
+        "name": "player_id",
+        "input_type": "select",
+        "mutable": true,
+        "values": [
+          "1",
+          "2"
+        ],
+        "default_value": "1"
+      },
+      {
+        "id": 2924409,
+        "name": "grip_type",
+        "input_type": "select",
+        "mutable": true,
+        "values": [
+          "Continental",
+          "Eastern",
+          "Semi-Western"
+        ],
+        "default_value": "Continental"
+      }
+    ]
+  },
+  {
+    "name": "R_racket_face",
+    "id": 9076064,
+    "color": "#89f489",
+    "type": "ellipse",
+    "attributes": [
+      {
+        "id": 2924410,
+        "name": "player_id",
+        "input_type": "select",
+        "mutable": true,
+        "values": [
+          "1",
+          "2"
+        ],
+        "default_value": "1"
+      }
+    ]
+  },
+  {
+    "name": "B_ball",
+    "id": 9076065,
+    "color": "#FFD600",
+    "type": "ellipse",
+    "attributes": [
+      {
+        "id": 2924411,
+        "name": "blurred",
+        "input_type": "checkbox",
+        "mutable": true,
+        "values": [
+          "true",
+          "false"
+        ],
+        "default_value": "false"
+      },
+      {
+        "id": 2924412,
+        "name": "ball_state",
+        "input_type": "select",
+        "mutable": true,
+        "values": [
+          "still",
+          "in_play"
+        ],
+        "default_value": "in_play"
+      }
+    ]
+  },
+  {
+    "name": "B_ball_center",
+    "id": 9076066,
+    "color": "#d7d713",
+    "type": "points",
+    "attributes": []
+  },
+  {
+    "name": "B_contact_racket",
+    "id": 9076067,
+    "color": "#A020F0",
+    "type": "points",
+    "attributes": [
+      {
+        "id": 2924413,
+        "name": "player_id",
+        "input_type": "select",
+        "mutable": true,
+        "values": [
+          "1",
+          "2"
+        ],
+        "default_value": "1"
+      },
+      {
+        "id": 2924414,
+        "name": "frame_exact",
+        "input_type": "checkbox",
+        "mutable": true,
+        "values": [
+          "true",
+          "false"
+        ],
+        "default_value": "true"
+      },
+      {
+        "id": 2924415,
+        "name": "impact_speed_kmh",
+        "input_type": "number",
+        "mutable": true,
+        "values": [
+          "0",
+          "250",
+          "5"
+        ],
+        "default_value": "0"
+      },
+      {
+        "id": 2924416,
+        "name": "spin",
+        "input_type": "select",
+        "mutable": true,
+        "values": [
+          "topspin",
+          "backspin",
+          "flat"
+        ],
+        "default_value": "flat"
+      },
+      {
+        "id": 2924417,
+        "name": "stroke_type",
+        "input_type": "select",
+        "mutable": true,
+        "values": [
+          "serve_flat",
+          "serve_kick",
+          "serve_slice",
+          "forehand_topspin",
+          "forehand_flat",
+          "forehand_slice",
+          "backhand1_topspin",
+          "backhand1_flat",
+          "backhand1_slice",
+          "backhand2_topspin",
+          "backhand2_flat",
+          "backhand2_slice",
+          "volley_regular",
+          "volley_slice",
+          "overhead_smash",
+          "ready_position"
+        ],
+        "default_value": "forehand_topspin"
+      },
+      {
+        "id": 2924418,
+        "name": "grip_type",
+        "input_type": "select",
+        "mutable": true,
+        "values": [
+          "Continental",
+          "Eastern",
+          "Semi-Western"
+        ],
+        "default_value": "Continental"
+      },
+      {
+        "id": 2924419,
+        "name": "impact_zone",
+        "input_type": "select",
+        "mutable": true,
+        "values": [
+          "sweet_spot",
+          "upper_frame",
+          "lower_frame",
+          "off_center"
+        ],
+        "default_value": "sweet_spot"
+      }
+    ]
+  },
+  {
+    "name": "B_contact_ground",
+    "id": 9076068,
+    "color": "#FF6EC7",
+    "type": "points",
+    "attributes": [
+      {
+        "id": 2924420,
+        "name": "bounce_type",
+        "input_type": "select",
+        "mutable": true,
+        "values": [
+          "normal",
+          "slice",
+          "kick"
+        ],
+        "default_value": "normal"
+      },
+      {
+        "id": 2924421,
+        "name": "side",
+        "input_type": "select",
+        "mutable": true,
+        "values": [
+          "near",
+          "far"
+        ],
+        "default_value": "near"
+      },
+      {
+        "id": 2924422,
+        "name": "frame_exact",
+        "input_type": "checkbox",
+        "mutable": true,
+        "values": [
+          "true",
+          "false"
+        ],
+        "default_value": "true"
+      }
+    ]
+  },
+  {
+    "name": "C_structured_court",
+    "id": 9076069,
+    "color": "#29B6F6",
+    "type": "skeleton",
+    "sublabels": [
+      {
+        "name": "far_baseline_singles_left",
+        "attributes": [],
+        "type": "points",
+        "color": "#f5f5f5",
+        "id": 9076070
+      },
+      {
+        "name": "far_baseline_doubles_left",
+        "attributes": [],
+        "type": "points",
+        "color": "#f5f5f5",
+        "id": 9076071
+      },
+      {
+        "name": "far_baseline_center_mark",
+        "attributes": [],
+        "type": "points",
+        "color": "#f5f5f5",
+        "id": 9076072
+      },
+      {
+        "name": "far_baseline_singles_right",
+        "attributes": [],
+        "type": "points",
+        "color": "#f5f5f5",
+        "id": 9076073
+      },
+      {
+        "name": "far_baseline_doubles_right",
+        "attributes": [],
+        "type": "points",
+        "color": "#f5f5f5",
+        "id": 9076074
+      },
+      {
+        "name": "far_service_singles_left",
+        "attributes": [],
+        "type": "points",
+        "color": "#f5f5f5",
+        "id": 9076075
+      },
+      {
+        "name": "far_service_center_T",
+        "attributes": [],
+        "type": "points",
+        "color": "#f5f5f5",
+        "id": 9076076
+      },
+      {
+        "name": "far_service_singles_right",
+        "attributes": [],
+        "type": "points",
+        "color": "#f5f5f5",
+        "id": 9076077
+      },
+      {
+        "name": "net_doubles_left",
+        "attributes": [],
+        "type": "points",
+        "color": "#f5f5f5",
+        "id": 9076078
+      },
+      {
+        "name": "net_singles_left",
+        "attributes": [],
+        "type": "points",
+        "color": "#f5f5f5",
+        "id": 9076079
+      },
+      {
+        "name": "net_singles_right",
+        "attributes": [],
+        "type": "points",
+        "color": "#f5f5f5",
+        "id": 9076080
+      },
+      {
+        "name": "net_doubles_right",
+        "attributes": [],
+        "type": "points",
+        "color": "#f5f5f5",
+        "id": 9076081
+      },
+      {
+        "name": "near_service_singles_left",
+        "attributes": [],
+        "type": "points",
+        "color": "#f5f5f5",
+        "id": 9076082
+      },
+      {
+        "name": "near_service_center_T",
+        "attributes": [],
+        "type": "points",
+        "color": "#f5f5f5",
+        "id": 9076083
+      },
+      {
+        "name": "near_service_singles_right",
+        "attributes": [],
+        "type": "points",
+        "color": "#f5f5f5",
+        "id": 9076084
+      },
+      {
+        "name": "near_baseline_doubles_left",
+        "attributes": [],
+        "type": "points",
+        "color": "#f5f5f5",
+        "id": 9076085
+      },
+      {
+        "name": "near_baseline_singles_left",
+        "attributes": [],
+        "type": "points",
+        "color": "#f5f5f5",
+        "id": 9076086
+      },
+      {
+        "name": "near_baseline_center_mark",
+        "attributes": [],
+        "type": "points",
+        "color": "#f5f5f5",
+        "id": 9076087
+      },
+      {
+        "name": "near_baseline_singles_right",
+        "attributes": [],
+        "type": "points",
+        "color": "#f5f5f5",
+        "id": 9076088
+      },
+      {
+        "name": "near_baseline_doubles_right",
+        "attributes": [],
+        "type": "points",
+        "color": "#f5f5f5",
+        "id": 9076089
+      }
+    ],
+    "svg": "<line x1=\"72.32441711425781\" y1=\"2.5083611011505127\" x2=\"72.15718841552734\" y2=\"97.32441711425781\" data-type=\"edge\" data-node-from=\"5\" data-node-to=\"20\"></line>\n<line x1=\"66.6387939453125\" y1=\"2.6755852699279785\" x2=\"66.47157287597656\" y2=\"97.32441711425781\" data-type=\"edge\" data-node-from=\"4\" data-node-to=\"19\"></line>\n<line x1=\"50.418060302734375\" y1=\"24.414714813232422\" x2=\"50.08361053466797\" y2=\"75.41806030273438\" data-type=\"edge\" data-node-from=\"7\" data-node-to=\"14\"></line>\n<line x1=\"33.69565200805664\" y1=\"2.5083611011505127\" x2=\"33.69565200805664\" y2=\"97.15718841552734\" data-type=\"edge\" data-node-from=\"2\" data-node-to=\"17\"></line>\n<line x1=\"28.010032653808594\" y1=\"2.5083611011505127\" x2=\"28.010032653808594\" y2=\"96.9899673461914\" data-type=\"edge\" data-node-from=\"1\" data-node-to=\"16\"></line>\n<line x1=\"28.010032653808594\" y1=\"96.9899673461914\" x2=\"72.15718841552734\" y2=\"97.32441711425781\" data-type=\"edge\" data-node-from=\"16\" data-node-to=\"20\"></line>\n<line x1=\"33.69565200805664\" y1=\"75.41806030273438\" x2=\"66.6387939453125\" y2=\"75.75251007080078\" data-type=\"edge\" data-node-from=\"13\" data-node-to=\"15\"></line>\n<line x1=\"28.344482421875\" y1=\"50\" x2=\"72.15718841552734\" y2=\"49.8327751159668\" data-type=\"edge\" data-node-from=\"9\" data-node-to=\"12\"></line>\n<line x1=\"33.862876892089844\" y1=\"24.24749183654785\" x2=\"66.80602264404297\" y2=\"24.581939697265625\" data-type=\"edge\" data-node-from=\"6\" data-node-to=\"8\"></line>\n<line x1=\"28.010032653808594\" y1=\"2.5083611011505127\" x2=\"72.32441711425781\" y2=\"2.5083611011505127\" data-type=\"edge\" data-node-from=\"1\" data-node-to=\"5\"></line>\n<circle r=\"0.75\" cx=\"28.010032653808594\" cy=\"2.5083611011505127\" data-type=\"element node\" data-element-id=\"1\" data-node-id=\"1\" data-label-id=\"9076071\"></circle>\n<circle r=\"0.75\" cx=\"33.69565200805664\" cy=\"2.5083611011505127\" data-type=\"element node\" data-element-id=\"2\" data-node-id=\"2\" data-label-id=\"9076070\"></circle>\n<circle r=\"0.75\" cx=\"50.418060302734375\" cy=\"2.341137170791626\" data-type=\"element node\" data-element-id=\"3\" data-node-id=\"3\" data-label-id=\"9076072\"></circle>\n<circle r=\"0.75\" cx=\"66.6387939453125\" cy=\"2.6755852699279785\" data-type=\"element node\" data-element-id=\"4\" data-node-id=\"4\" data-label-id=\"9076073\"></circle>\n<circle r=\"0.75\" cx=\"72.32441711425781\" cy=\"2.5083611011505127\" data-type=\"element node\" data-element-id=\"5\" data-node-id=\"5\" data-label-id=\"9076074\"></circle>\n<circle r=\"0.75\" cx=\"33.862876892089844\" cy=\"24.24749183654785\" data-type=\"element node\" data-element-id=\"6\" data-node-id=\"6\" data-label-id=\"9076075\"></circle>\n<circle r=\"0.75\" cx=\"50.418060302734375\" cy=\"24.414714813232422\" data-type=\"element node\" data-element-id=\"7\" data-node-id=\"7\" data-label-id=\"9076076\"></circle>\n<circle r=\"0.75\" cx=\"66.80602264404297\" cy=\"24.581939697265625\" data-type=\"element node\" data-element-id=\"8\" data-node-id=\"8\" data-label-id=\"9076077\"></circle>\n<circle r=\"0.75\" cx=\"28.344482421875\" cy=\"50\" data-type=\"element node\" data-element-id=\"9\" data-node-id=\"9\" data-label-id=\"9076078\"></circle>\n<circle r=\"0.75\" cx=\"33.862876892089844\" cy=\"50\" data-type=\"element node\" data-element-id=\"10\" data-node-id=\"10\" data-label-id=\"9076079\"></circle>\n<circle r=\"0.75\" cx=\"66.47157287597656\" cy=\"49.8327751159668\" data-type=\"element node\" data-element-id=\"11\" data-node-id=\"11\" data-label-id=\"9076080\"></circle>\n<circle r=\"0.75\" cx=\"72.15718841552734\" cy=\"49.8327751159668\" data-type=\"element node\" data-element-id=\"12\" data-node-id=\"12\" data-label-id=\"9076081\"></circle>\n<circle r=\"0.75\" cx=\"33.69565200805664\" cy=\"75.41806030273438\" data-type=\"element node\" data-element-id=\"13\" data-node-id=\"13\" data-label-id=\"9076082\"></circle>\n<circle r=\"0.75\" cx=\"50.08361053466797\" cy=\"75.41806030273438\" data-type=\"element node\" data-element-id=\"14\" data-node-id=\"14\" data-label-id=\"9076083\"></circle>\n<circle r=\"0.75\" cx=\"66.6387939453125\" cy=\"75.75251007080078\" data-type=\"element node\" data-element-id=\"15\" data-node-id=\"15\" data-label-id=\"9076084\"></circle>\n<circle r=\"0.75\" cx=\"28.010032653808594\" cy=\"96.9899673461914\" data-type=\"element node\" data-element-id=\"16\" data-node-id=\"16\" data-label-id=\"9076085\"></circle>\n<circle r=\"0.75\" cx=\"33.69565200805664\" cy=\"97.15718841552734\" data-type=\"element node\" data-element-id=\"17\" data-node-id=\"17\" data-label-id=\"9076086\"></circle>\n<circle r=\"0.75\" cx=\"50.08361053466797\" cy=\"96.9899673461914\" data-type=\"element node\" data-element-id=\"18\" data-node-id=\"18\" data-label-id=\"9076087\"></circle>\n<circle r=\"0.75\" cx=\"66.6387939453125\" cy=\"97.32441711425781\" data-type=\"element node\" data-element-id=\"19\" data-node-id=\"19\" data-label-id=\"9076088\"></circle>\n<circle r=\"0.75\" cx=\"72.15718841552734\" cy=\"97.32441711425781\" data-type=\"element node\" data-element-id=\"20\" data-node-id=\"20\" data-label-id=\"9076089\"></circle>",
+    "attributes": []
+  },
+  {
+    "name": "M_player_info",
+    "id": 9076090,
+    "color": "#9E9E9E",
+    "type": "tag",
+    "attributes": [
+      {
+        "id": 2924423,
+        "name": "player_id",
+        "input_type": "select",
+        "mutable": true,
+        "values": [
+          "1",
+          "2"
+        ],
+        "default_value": "1"
+      },
+      {
+        "id": 2924424,
+        "name": "WTN",
+        "input_type": "select",
+        "mutable": true,
+        "values": [
+          "Beginner",
+          "Basic",
+          "Intermediate",
+          "Advanced",
+          "Professional"
+        ],
+        "default_value": "Beginner"
+      },
+      {
+        "id": 2924425,
+        "name": "dominant_hand",
+        "input_type": "select",
+        "mutable": true,
+        "values": [
+          "right",
+          "left"
+        ],
+        "default_value": "right"
+      }
+    ]
+  },
+  {
+    "name": "E_serve_stage",
+    "id": 9076091,
+    "color": "#FF7F0E",
+    "type": "tag",
+    "attributes": [
+      {
+        "id": 2924426,
+        "name": "player_id",
+        "input_type": "select",
+        "mutable": true,
+        "values": [
+          "1",
+          "2"
+        ],
+        "default_value": "1"
+      },
+      {
+        "id": 2924427,
+        "name": "stage",
+        "input_type": "select",
+        "mutable": true,
+        "values": [
+          "start",
+          "release",
+          "loading",
+          "cocking",
+          "acceleration",
+          "deceleration",
+          "finish"
+        ],
+        "default_value": "start"
+      }
+    ]
+  }
+]
