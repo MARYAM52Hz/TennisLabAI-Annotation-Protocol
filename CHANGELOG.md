@@ -89,3 +89,15 @@ This changelog records protocol artifacts and schema milestones. It does not imp
 - Clarify that this repository owns annotation semantics, CVAT mappings, and framework-agnostic canonical research-record contracts.
 - Separate Protocol contract ownership from TennisLabAI runtime responsibilities such as model lifecycle, inference, and workflow orchestration.
 - Document field/laboratory modality boundaries, observation and review semantics, phase/event distinctions, calibration limits, and structural-validation claims boundaries.
+
+
+## Unreleased — anatomy-informed pose annotation and operational profile clarification
+
+- Record the user-confirmed operational CVAT Web UI player skeleton as an ordered 22-point profile with 18 core body/foot/spine points and four hand points; facial landmarks are out of scope for the current serve task.
+- Distinguish the operational 22-point profile from the checked-in 33-point repository template. The checked-in `cvat/project/labels.json` is not silently rewritten; the exact Web UI configuration artifact must be captured and hashed before provenance-complete registration or importer pinning.
+- Preserve `top_spine` and `bottom_spine` as approximate upper/lower trunk-axis landmarks; permit anatomy-informed estimates with explicit provenance and uncertainty.
+- Define evidence and review semantics for difficult/occluded shoulder and hip landmarks, including multi-model proposals, image evidence, temporal context, anatomical constraints, optional synchronized views/sensors, human adjudication, and abstention when not identifiable.
+- Require per-joint/per-frame model selection or validated fusion; model disagreement triggers review and is not resolved by default coordinate averaging.
+- Distinguish direct observations, human estimates, model estimates, temporal interpolation, derived biomechanical quantities, and human-corrected estimates.
+- Add validation requirements for independent reference data, uncertainty calibration, difficult-condition strata, and explicit target-measurement scope.
+- These are protocol requirements and design boundaries; they do not claim that the multi-evidence estimator or sensor-fusion implementation is already available or validated.
