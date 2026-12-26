@@ -1,12 +1,3 @@
-# TennisLabAI Annotation Protocol — Label Schema (v1.0)
-# Conceptual taxonomy for TennisLabAI.
-# The current CVAT project export configuration lives in ../cvat/project/labels.json.
-# See ../docs/cvat_mapping.md for the explicit mapping and known implementation gaps.
-
-project:
-  name: TennisLabAI
-  version: "1.0"
-
 # TennisLabAI Annotation Protocol — Label Schema (v1.1)
 # The active CVAT project configuration is cvat/project/labels.json.
 # This document describes the canonical taxonomy and mappings; it is not
