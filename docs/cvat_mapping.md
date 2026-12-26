@@ -4,13 +4,17 @@ This mapping describes the current checked-in CVAT project configuration in [`cv
 
 ## Player keypoints
 
-The CVAT project configuration in this repository contains 33 named player points. The checked-in TennisLabAI sample export `IMG_7122_side_annotations.xml` is an older 22-point version: it contains the 18 core body/foot points plus four index/thumb points, but no nose, eye, ear or mouth landmarks. The parser must preserve the labels actually present; it must not fabricate the 11 absent facial points.
+The currently confirmed operational CVAT Web UI profile is a 22-point player skeleton. Its exact ordered names are:
 
-The CVAT player skeleton contains 33 named points:
+`left_elbow`, `left_shoulder`, `right_shoulder`, `right_elbow`, `left_wrist`, `right_wrist`, `left_hip`, `right_hip`, `left_knee`, `right_knee`, `left_ankle`, `right_ankle`, `left_heel`, `right_heel`, `left_foot_index`, `right_foot_index`, `top_spine`, `bottom_spine`, `left_index`, `left_thumb`, `right_index`, `right_thumb`.
 
-- **Core body (18):** left/right shoulder, elbow, wrist, hip, knee, ankle, heel and foot_index; top_spine; bottom_spine.
-- **Face (11):** nose; left/right eye_inner, eye centre and eye_outer; left/right ear; mouth_left; mouth_right.
-- **Hand (4):** left/right index and thumb.
+This is 18 core body/foot/spine points plus four hand points. Facial landmarks are not required for the current tennis-serve task and must not be added merely to match a generic pose-estimation format.
+
+**Repository/Web UI configuration boundary:** the checked-in `cvat/project/labels.json` still contains a separate 33-point skeleton (the same 22 body/hand points plus 11 facial points). The checked-in file is not proof of the current operational Web UI configuration. Treat the 22-point operational profile and 33-point repository template as distinct versioned profiles until the exact current Web UI export is captured and reconciled. Do not silently change the checked-in file or relabel historical annotations. CVAT numeric label IDs may differ between projects/tasks; use stable label and sublabel names, types, and order for semantic comparison, while preserving the complete configuration artifact and its checksum for provenance.
+
+The 22-point profile includes `top_spine` and `bottom_spine`. These are approximate landmarks along the upper and lower trunk/spinal axis; they are not replaced by a torso rectangle or by a line inferred only from shoulder and hip points. An anatomy-informed approximation is acceptable when the spine is not directly visible, but its estimated provenance and uncertainty must remain explicit in the review/canonical layer.
+
+The operational skeleton is intended for serve biomechanics, not facial analysis. Shoulder and hip points can be difficult to localize under trunk rotation, arm elevation, self-occlusion, clothing, blur, and fast motion. Do not force false precision or treat a generic model's surface landmark as an exact anatomical joint centre. See [Anatomy-informed pose annotation and joint review policy](anatomy_informed_pose_annotation.md) for the evidence, provenance, uncertainty, and review rules.
 
 ### Explicit COCO-17 projection
 
