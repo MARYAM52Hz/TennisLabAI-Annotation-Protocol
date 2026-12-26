@@ -75,3 +75,10 @@ This changelog records protocol artifacts and schema milestones. It does not imp
 - Record independent, blinded annotation sets, sampling strata, annotator training provenance, agreement measures, adjudication, unresolved observations and uncertainty assessment.
 - Require predeclared acceptance criteria and an explicit, scope-limited qualification decision; no universal numeric agreement thresholds are imposed.
 - Add an intentionally `not_assessed` schema fixture and regression tests. This is a data contract, not evidence that any project reference set has been qualified.
+
+
+## Unreleased — architecture alignment
+
+- Clarify that this repository owns annotation semantics, CVAT mappings, and framework-agnostic canonical research-record contracts.
+- Separate Protocol contract ownership from TennisLabAI runtime responsibilities such as model lifecycle, inference, and workflow orchestration.
+- Document field/laboratory modality boundaries, observation and review semantics, phase/event distinctions, calibration limits, and structural-validation claims boundaries.
