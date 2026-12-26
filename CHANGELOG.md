@@ -94,7 +94,7 @@ This changelog records protocol artifacts and schema milestones. It does not imp
 ## Unreleased — anatomy-informed pose annotation and operational profile clarification
 
 - Record the user-confirmed operational CVAT Web UI player skeleton as an ordered 22-point profile with 18 core body/foot/spine points and four hand points; facial landmarks are out of scope for the current serve task.
-- Distinguish the operational 22-point profile from the checked-in 33-point repository template. The checked-in `cvat/project/labels.json` is not silently rewritten; the exact Web UI configuration artifact must be captured and hashed before provenance-complete registration or importer pinning.
+- Distinguish the operational 22-point profile from the checked-in 33-point repository template. The checked-in `cvat/project/labels.json` is not silently rewritten. The user-provided 22-point Web UI configuration snapshot is preserved as `cvat/project/labels.webui.operational.22.v1.json` and pinned by Git blob SHA-1; equality with a live task configuration remains unverified.
 - Preserve `top_spine` and `bottom_spine` as approximate upper/lower trunk-axis landmarks; permit anatomy-informed estimates with explicit provenance and uncertainty.
 - Define evidence and review semantics for difficult/occluded shoulder and hip landmarks, including multi-model proposals, image evidence, temporal context, anatomical constraints, optional synchronized views/sensors, human adjudication, and abstention when not identifiable.
 - Require per-joint/per-frame model selection or validated fusion; model disagreement triggers review and is not resolved by default coordinate averaging.
