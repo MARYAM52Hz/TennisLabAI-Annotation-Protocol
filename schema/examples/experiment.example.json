@@ -1,0 +1,24 @@
+{
+  "artifact_type": "experiment",
+  "schema_version": "1.0.0",
+  "experiment_id": "EX-POSE-001",
+  "research_project_id": "TENNIS-SERVE-001",
+  "title": "Joint-level pose estimation comparison",
+  "description": "Compare independent pose estimators with adaptive joint-level selection and fusion.",
+  "study_type": "method_comparison",
+  "research_question": "Does joint-level model selection or fusion improve pose estimation quality?",
+  "hypotheses": [
+    {
+      "hypothesis_id": "H1",
+      "statement": "Joint-level selection or fusion reduces localization error versus the best single model.",
+      "hypothesis_type": "performance",
+      "role": "confirmatory",
+      "direction": "lower_is_better",
+      "target_outcome_id": "OUT-001"
+    }
+  ],
+  "owner_id": "researcher_001",
+  "created_at": "2026-12-24T10:00:00Z",
+  "current_protocol_version": "1.0.0",
+  "lifecycle_status": "active"
+}

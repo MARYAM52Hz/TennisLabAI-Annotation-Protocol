@@ -1,0 +1,134 @@
+{
+  "artifact_type": "benchmark_validation",
+  "schema_version": "1.0.0",
+  "validation_id": "BVAL-POSE-2D-001",
+  "created_at": "2026-12-25T06:00:00Z",
+  "validator": {
+    "repository": "MARYAM52Hz/TennisLabAI",
+    "commit": "0000000000000000000000000000000000000000",
+    "version": "0.1.0"
+  },
+  "target": {
+    "comparison_ref": {
+      "artifact_id": "POSE-COMP-001",
+      "version": "1.0.0"
+    },
+    "metric_ref": {
+      "artifact_id": "KEYPOINT_ERROR_2D",
+      "version": "1.0.0"
+    },
+    "dataset_snapshot_id": "DS-SNAPSHOT-001",
+    "partition_id": "test",
+    "split_manifest_ids": [
+      "SPLIT-TEST-001"
+    ]
+  },
+  "reference_standard": {
+    "reference_id": "ANNOTATION-REV-001",
+    "type": "adjudicated_2d",
+    "version": "1.0.0",
+    "coordinate_space": "original_image_pixels",
+    "keypoint_schema_id": "canonical_player_skeleton",
+    "supported_quantities": [
+      "keypoint_2d_localization"
+    ],
+    "adjudication_status": "adjudicated",
+    "annotator_count": 2,
+    "adjudicator_count": 1,
+    "calibration_status": "not_applicable",
+    "synchronization_status": "not_applicable",
+    "sensor_placement": null,
+    "uncertainty_description": "Inter-annotator disagreement assessed on adjudicated subset; illustrative only.",
+    "limitations": [
+      "Illustrative example; no real benchmark validation has been conducted."
+    ],
+    "qualification_ref": {
+      "artifact_id": "RSQ-2D-SERVE-PILOT-001",
+      "version": "0.1.0"
+    },
+    "qualification_status": "qualified"
+  },
+  "sample_design": {
+    "sample_unit": "keypoint_observation",
+    "independent_unit": "participant",
+    "participant_count": 10,
+    "serve_count": 120,
+    "observation_count": 1200,
+    "split_policy": "participant_disjoint",
+    "participant_disjoint": true,
+    "train_test_overlap_count": 0,
+    "minimum_participants_per_stratum": 5,
+    "strata": [
+      {
+        "dimensions": {
+          "view": "side",
+          "joint": "right_shoulder"
+        },
+        "participant_count": 7,
+        "observation_count": 320,
+        "status": "adequate"
+      },
+      {
+        "dimensions": {
+          "view": "back",
+          "joint": "right_wrist"
+        },
+        "participant_count": 3,
+        "observation_count": 85,
+        "status": "sparse"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "check_id": "reference_type_compatibility",
+      "status": "passed",
+      "severity": "critical",
+      "evidence_refs": [],
+      "details": "Metric accepts adjudicated_2d; the reference supports 2D keypoint localization only."
+    },
+    {
+      "check_id": "coordinate_space_compatibility",
+      "status": "passed",
+      "severity": "critical",
+      "evidence_refs": [],
+      "details": "Predictions and reference use original-image pixel coordinates."
+    },
+    {
+      "check_id": "split_integrity",
+      "status": "passed",
+      "severity": "critical",
+      "evidence_refs": [],
+      "details": "Illustrative participant-disjoint split with no train/test participant overlap."
+    },
+    {
+      "check_id": "baseline_applicability",
+      "status": "not_assessed",
+      "severity": "major",
+      "evidence_refs": [],
+      "details": "Per-arm applicability still requires validation against each Trial's acquisition context."
+    },
+    {
+      "check_id": "sample_adequacy",
+      "status": "warning",
+      "severity": "major",
+      "evidence_refs": [],
+      "details": "The right-wrist/back stratum is sparse and must not support a confirmatory subgroup claim."
+    }
+  ],
+  "decision": {
+    "status": "pending",
+    "criteria": [
+      "All critical checks must pass before benchmark interpretation.",
+      "Sparse strata are reported and excluded from confirmatory subgroup claims.",
+      "A human scientific reviewer must assess limitations before approval."
+    ],
+    "reviewer_id": null,
+    "reviewed_at": null
+  },
+  "limitations": [
+    "Illustrative example only; not empirical evidence.",
+    "This record assesses benchmark suitability, not whether a candidate model is superior.",
+    "A 2D reference cannot establish 3D pose validity or biomechanical validity."
+  ]
+}

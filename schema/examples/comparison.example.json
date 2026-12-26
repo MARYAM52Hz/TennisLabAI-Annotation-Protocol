@@ -1,0 +1,108 @@
+{
+  "artifact_type": "comparison",
+  "schema_version": "1.0.0",
+  "comparison_id": "POSE-COMP-001",
+  "experiment_id": "EX-POSE-001",
+  "protocol_version": "1.0.0",
+  "title": "Joint-level pose baseline comparison",
+  "description": "Illustrative comparison plan. No model evaluation has been executed.",
+  "status": "planned",
+  "evaluation_context": {
+    "dataset_snapshot_id": "DS-SNAPSHOT-001",
+    "split_manifest_ids": [
+      "SPLIT-TEST-001"
+    ],
+    "partition_id": "test"
+  },
+  "metric_ref": {
+    "metric_id": "KEYPOINT_ERROR_2D",
+    "version": "1.0.0"
+  },
+  "arms": [
+    {
+      "arm_id": "vitpose",
+      "label": "ViTPose",
+      "role": "reference",
+      "baseline_ref": {
+        "baseline_id": "POSE-VITPOSE-001",
+        "version": "1.0.0"
+      },
+      "run_id": "RUN-VITPOSE-001",
+      "trial_ids": [
+        "TRIAL-VITPOSE-TEST"
+      ],
+      "metric_result_ids": [
+        "RESULT-VITPOSE-TEST"
+      ],
+      "observation_set_ids": [
+        "OBS-VITPOSE-TEST"
+      ]
+    },
+    {
+      "arm_id": "joint_fusion",
+      "label": "Joint-level adaptive fusion",
+      "role": "candidate",
+      "baseline_ref": {
+        "baseline_id": "POSE-JOINT-FUSION-001",
+        "version": "1.0.0"
+      },
+      "run_id": "RUN-FUSION-001",
+      "trial_ids": [
+        "TRIAL-FUSION-TEST"
+      ],
+      "metric_result_ids": [
+        "RESULT-FUSION-TEST"
+      ],
+      "observation_set_ids": [
+        "OBS-FUSION-TEST"
+      ]
+    }
+  ],
+  "pairing": {
+    "sample_unit": "keypoint_observation",
+    "key_fields": [
+      "participant_id",
+      "serve_id",
+      "stream_id",
+      "view",
+      "frame_timestamp_ms",
+      "joint_id"
+    ],
+    "matching_strategy": "strict_identity",
+    "unmatched_policy": "report_unpaired",
+    "failed_prediction_policy": "retain_missing_and_report",
+    "custom_key_definition": null
+  },
+  "analysis_plan": {
+    "analysis_role": "confirmatory",
+    "estimand": "typical_participant",
+    "aggregation_unit": "participant",
+    "effect_definition": "candidate_minus_reference",
+    "statistical_method": "cluster_bootstrap",
+    "confidence_level": 0.95,
+    "resampling_unit": "participant",
+    "multiple_comparison_policy": {
+      "method": "holm",
+      "family_definition": "Predefined family of secondary joint-by-view comparisons",
+      "alpha": 0.05
+    },
+    "pre_registered_analysis_ref": null,
+    "notes": "Illustrative only; confirmatory use requires a frozen protocol and a prespecified test-set analysis."
+  },
+  "stratification": {
+    "dimensions": [
+      "joint",
+      "view",
+      "serve_phase",
+      "video_quality",
+      "acquisition_track",
+      "camera_status",
+      "blur_level",
+      "occlusion_level"
+    ],
+    "minimum_cluster_count": 5,
+    "custom_dimensions": []
+  },
+  "results": [],
+  "computation": null
+}

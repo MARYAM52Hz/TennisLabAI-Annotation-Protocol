@@ -1,0 +1,321 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/MARYAM52Hz/TennisLabAI-Annotation-Protocol/blob/main/schema/metric_result.schema.json",
+  "title": "TennisLabAI Metric Result",
+  "description": "Immutable, provenance-linked result from evaluating one registered metric for one baseline in one Trial.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "artifact_type",
+    "schema_version",
+    "result_id",
+    "metric_ref",
+    "baseline_ref",
+    "experiment_id",
+    "run_id",
+    "trial_id",
+    "dataset_snapshot_id",
+    "split_manifest_id",
+    "evaluated_sample_set",
+    "reference",
+    "status",
+    "result",
+    "uncertainty",
+    "computation"
+  ],
+  "properties": {
+    "artifact_type": {
+      "const": "metric_result"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "result_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "metric_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "metric_id",
+        "version"
+      ],
+      "properties": {
+        "metric_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        }
+      }
+    },
+    "baseline_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "baseline_id",
+        "version"
+      ],
+      "properties": {
+        "baseline_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        }
+      }
+    },
+    "experiment_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "trial_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dataset_snapshot_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "split_manifest_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evaluated_sample_set": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sample_unit",
+        "sample_count"
+      ],
+      "properties": {
+        "sample_unit": {
+          "enum": [
+            "keypoint_observation",
+            "frame",
+            "event",
+            "serve",
+            "participant",
+            "session",
+            "record",
+            "stream",
+            "other"
+          ]
+        },
+        "sample_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sample_set_digest": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-fA-F0-9]{64}$"
+        }
+      }
+    },
+    "reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "version"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "human_verified_2d",
+            "adjudicated_2d",
+            "motion_capture_3d",
+            "validated_3d_reference",
+            "calibrated_measurement",
+            "synchronized_imu_for_defined_quantity",
+            "none",
+            "other"
+          ]
+        },
+        "version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "artifact_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "status": {
+      "enum": [
+        "computed",
+        "not_assessed",
+        "invalid"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "unit",
+        "aggregation",
+        "valid_count",
+        "excluded_count",
+        "not_evaluated_count"
+      ],
+      "properties": {
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "aggregation": {
+          "enum": [
+            "mean",
+            "median",
+            "sum",
+            "rate",
+            "proportion",
+            "root_mean_square",
+            "percentile",
+            "custom",
+            "not_applicable"
+          ]
+        },
+        "valid_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "excluded_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "exclusion_reasons": {
+          "type": "object"
+        },
+        "not_evaluated_count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "uncertainty": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "confidence_level",
+        "lower",
+        "upper"
+      ],
+      "properties": {
+        "method": {
+          "enum": [
+            "none",
+            "standard_error",
+            "confidence_interval",
+            "bootstrap",
+            "measurement_uncertainty",
+            "calibration_curve",
+            "custom"
+          ]
+        },
+        "confidence_level": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0,
+          "exclusiveMaximum": 1
+        },
+        "lower": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "upper": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      }
+    },
+    "computation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code_repository",
+        "code_commit",
+        "computed_at"
+      ],
+      "properties": {
+        "code_repository": {
+          "type": "string",
+          "minLength": 1
+        },
+        "code_commit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "computed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "implementation_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "environment_digest": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "observation_set_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifact_id",
+        "artifact_type",
+        "version"
+      ],
+      "properties": {
+        "artifact_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "artifact_type": {
+          "const": "metric_observation_set"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        }
+      }
+    }
+  }
+}

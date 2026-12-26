@@ -6,7 +6,7 @@
 [![License](https://img.shields.io/badge/license-CC--BY--4.0-blue)](./LICENSE)
 [![Schema](https://img.shields.io/badge/label--schema-YAML-orange)](./schema/label_schema.yaml)
 
-> This repository documents the annotation protocol, label taxonomy, and dataset schema used to build a **Gold Standard** tennis-serve pose dataset by combining automatic pose estimation, expert human correction (via [CVAT](https://www.cvat.ai/)), and wearable IMU sensor data. It is designed to be **model-agnostic**: usable to fine-tune YOLO-Pose, RTMPose, MMPose, OpenPose, or any COCO-compatible keypoint model.
+> This repository documents the annotation protocol, label taxonomy, and evolving data contract for a research-grade tennis-serve dataset. Automatic predictions, human annotations/corrections and optional wearable IMU streams are distinct sources; any reference-standard qualification is scope-limited and requires independent review and validation evidence. The protocol is designed to be **model-agnostic**: adaptable to YOLO-Pose, RTMPose, MMPose, OpenPose, or COCO-compatible keypoint models.
 
 ---
 
@@ -30,13 +30,13 @@
 
 ## 1. Motivation
 
-Robust computer-vision models for sports biomechanics need large, accurately annotated datasets. Purely manual annotation is slow and inconsistent between raters; purely automatic annotation carries systematic model bias. This protocol keeps **both** sources — plus a third, independent source (wearable IMU data) — as parallel, non-destructive layers on every frame, so annotation quality can be measured quantitatively rather than assumed.
+Robust computer-vision models for sports biomechanics need large, accurately annotated datasets. Purely manual annotation is slow and inconsistent between raters; purely automatic annotation carries systematic model bias. The protocol is designed to preserve automatic predictions, human annotations/corrections and optional wearable-sensor measurements as distinct, non-destructive sources. IMU is an independent time series when available, not a required field on every video frame.
 
 Design goals:
 
 - **Model-agnostic** — not tied to any single pose-estimation backbone or export format.
 - **Non-destructive** — automatic predictions are never overwritten; human corrections are stored as an additional layer.
-- **Multi-modal** — every frame can carry vision, human-review, and IMU data simultaneously.
+- **Multi-modal when available** — video observations, human review and optional sensor streams retain separate identities, clocks and provenance.
 - **Biomechanically grounded** — the temporal taxonomy follows a peer-reviewed 8-stage serve model, and reference joint-angle ranges come from a published meta-analysis (Section 5.1).
 - **Research-grade** — designed to be published as a supplementary dataset artifact (thesis appendix / benchmark release), not just an internal labeling tool.
 
@@ -59,8 +59,8 @@ The pipeline has eight stages. No stage overwrites the output of a previous one 
 
 ```mermaid
 flowchart TD
-    A["Stage 0 — Raw tennis serve video<br/>(RGB, ≥50 fps recommended)"] --> B
-    A --> S["Wearable IMU sensors<br/>(synchronized capture, per body segment)"]
+    A["Stage 0 — Raw tennis serve video<br/>(RGB; preserve native frame timing and quality)"] --> B
+    A --> S["Optional laboratory sensor streams<br/>(e.g. IMU, with independent timing and calibration)"]
 
     B["Stage 1 — Automatic pose estimation<br/>(RTMPose / MediaPipe / OpenPose)"] --> B1["Visual skeleton overlay"]
     B --> B2["Pose JSON<br/>(keypoints + confidence)"]
@@ -73,11 +73,11 @@ flowchart TD
     D["Stage 3 — Annotation analyzer<br/>AI ↔ human pixel-distance & error heatmap"] --> E
 
     S --> E
-    E["Stage 4 — IMU synchronization module<br/>frame timestamp ↔ IMU timestamp matching"] --> F
+    E["Stage 4 — Optional sensor alignment<br/>only when valid streams and synchronization evidence exist"] --> F
 
-    F["Stage 5 — Biomechanical validation<br/>compare vs. reference kinematic ranges<br/>compute Joint Reliability score"] --> G
+    F["Stage 5 — Quality review<br/>independent diagnostics; reference ranges are review cues"] --> G
 
-    G["Stage 6 — Gold Standard annotation record<br/>{automatic_pose, human_annotation, imu, reliability}"] --> H
+    G["Stage 6 — Canonical research record<br/>separate observations, sensor streams, provenance and uncertainty"] --> H
 
     H["Stage 7 — Dataset export<br/>YOLO-Pose · COCO · RTMPose · MMPose · OpenPose · custom JSON"] --> I
 
@@ -88,8 +88,8 @@ flowchart TD
 
 - **Preservation** — the raw automatic-model output is never deleted or overwritten.
 - **Model-agnostic** — independent of the source pose-estimation model and the target training architecture.
-- **Traceability** — every value in the final record can be traced back to its originating layer (automatic / human / IMU) and quality score.
-- **Multi-format export** — one Gold Standard record, several downstream training formats.
+- **Traceability** — each observation and sensor stream carries its own source, timing and review state; derived values retain links to their inputs.
+- **Multi-format export** — one source-preserving canonical record can support multiple explicitly derived training exports.
 
 ## 4. Annotation hierarchy
 
@@ -100,39 +100,41 @@ graph TD
     P --> BE[Biomechanical Events]
     P --> HR[Human Review Layer]
     P --> IV[IMU Validation Layer]
-    P --> GS[Gold Standard Dataset]
+    P --> GS[Canonical Research Dataset]
 
     G --> G1["Human Skeleton (Graph)"]
-    G1 --> G1a["Training Skeleton — COCO-17"]
-    G1 --> G1b["Biomechanics Skeleton — Extended 21 joints"]
+    G1 --> G1a["Current CVAT template — 33 named points"]
+    G1 --> G1b["Explicit derived projections — e.g. COCO-17 / legacy 18-point subset"]
     G --> G2["Tennis Racket (segmentation, part hierarchy)"]
     G --> G3["Tennis Ball (segmentation + center point)"]
     G --> G4["Court (polygon + line elements)"]
     G --> G5["Net (polygon)"]
 
-    T --> T1["Serve Phase — 8-stage tag"]
+    T --> T1["Serve phase intervals and point-timed events"]
     T --> T2["Serve Type — attribute"]
     T --> T3["Match Context — side / outcome"]
 ```
 
-## 5. Temporal annotation — 8-stage serve model
+## 5. Temporal annotation — serve phases and events
 
-The `serve_phase` tag implements the Kovacs & Ellenbecker (2011) model directly [[1]](#12-references). Every frame carries exactly one of the eight stages below.
+The literature describes an eight-stage serve model [[1]](#12-references). For annotation storage, the seven time-extended phases are represented as intervals; instantaneous events such as racket-ball contact are stored separately and are not represented as phase intervals.
 
-| Stage | Name | Phase | Description |
+| Literature stage | Name | Category | Description |
 |---|---|---|---|
 | 1 | Start | Preparation | Initial stance; reflects individual style; low shoulder/scapular muscle activation. |
 | 2 | Release | Preparation | The instant the ball leaves the non-dominant hand. |
 | 3 | Loading | Preparation | Weight transfer and knee flexion; kinetic-chain loading begins. |
 | 4 | Cocking | Preparation | From initiation of shoulder external rotation to maximum external rotation (Trophy Position). |
 | 5 | Acceleration | Acceleration | From racket low point to ball contact — rapid arm/wrist acceleration. |
-| 6 | Contact | Acceleration | Ball–string bed impact. |
+| 6 | Contact | Event | Ball–string bed impact; stored as an instantaneous event, not a phase interval. |
 | 7 | Deceleration | Follow-Through | Rapid arm deceleration; peak shoulder/elbow joint loading. |
 | 8 | Finish | Follow-Through | End of motion; return to a balanced/ready position. |
 
+**Instantaneous events (separate from phases):** ball release, racket-ball contact, and ball-ground contact. The racket-ball contact timestamp anchors the serve timeline but is not a duration-bearing phase.
+
 ### 5.1 Reference kinematic ranges (for quality validation)
 
-Values below are pooled means (± SD) from a meta-analysis of 27 independent studies [[2]](#12-references). They are used as **quality-monitoring guidance**, not as absolute ground truth, when computing the Joint Reliability score (Section 7.3).
+Values below are pooled means (± SD) from a meta-analysis of 27 independent studies [[2]](#12-references). They are **contextual quality-review references**, not ground truth and not automatic rejection thresholds.
 
 | Key point | Parameter | Reference value | Source |
 |---|---|---|---|
@@ -156,25 +158,17 @@ Informed by the evidence-gap map in [[3]](#12-references):
 
 ## 6. Geometry annotation
 
-### 6.1 Human skeleton
+### 6.1 Player keypoints and explicit projections
 
-Two parallel skeletons are defined per subject so the project stays both model-ready and research-rich:
+The checked-in CVAT project configuration contains **33 named player points**: 18 core body/foot/spine points, 11 face points and four hand points. The older TennisLabAI side-view sample export contains 22 points (the 18 core points plus four hand points) and does not contain the 11 face points. The current legacy reconstruction path consumes an 18-point subset. These are distinct source/projection definitions, not two interchangeable skeletons.
 
-- **Training Skeleton — COCO-17** (standard, for direct model fine-tuning) [[4]](#12-references):
-  `nose, left_eye, right_eye, left_ear, right_ear, left_shoulder, right_shoulder, left_elbow, right_elbow, left_wrist, right_wrist, left_hip, right_hip, left_knee, right_knee, left_ankle, right_ankle`
-- **Biomechanics Skeleton — extended** (adds): `neck, pelvis, spine_mid, racket_grip_point`
+A name-based COCO-17 projection is documented in [the CVAT mapping](docs/cvat_mapping.md). It can be derived only when the required source points exist. Missing facial landmarks in a 22-point legacy sample must remain missing; they must not be fabricated. The 18-point reconstruction subset is not COCO-17.
 
-At export time, the extended skeleton is automatically reduced to COCO-17 for model training, while the full version is kept for biomechanical research.
+The active CVAT configuration, legacy sample exports, canonical keypoint definitions and derived training projections must be versioned and mapped explicitly. The mapping document is the authoritative inventory of current label names and known compatibility gaps.
 
-**Per-joint attributes**
+**Important metadata boundary:** the current CVAT player keypoint sublabels do not define per-point `visibility`, `confidence`, `human_corrected` or `review_status` attributes. CVAT native `occluded` and `outside` shape flags are preserved where present. Confidence belongs to model outputs and must identify its model/calibration semantics. Human correction and adjudication belong in the versioned review/provenance record, not an inferred boolean on a point.
 
-| Attribute | Type | Values | Purpose |
-|---|---|---|---|
-| `visibility` | enum | `visible` / `occluded` / `outside` | Visual state of the joint in the current frame |
-| `confidence` | float `[0,1]` | model output | Filters low-confidence automatic predictions |
-| `human_corrected` | boolean | `true` / `false` | Whether a human moved the point |
-| `imu_available` | boolean | `true` / `false` | Whether a matching IMU stream exists |
-| `joint_reliability` | enum | `high` / `medium` / `low` | Computed score, see Section 7.3 |
+IMU is a separate optional stream with its own sensor, clock, calibration, synchronization and uncertainty records. It is not a per-joint availability flag. The Protocol does not define a validated composite `joint_reliability` score; image quality, model-human agreement, anatomical plausibility and sensor evidence remain separate dimensions.
 
 ### 6.2 Tennis racket (segmentation)
 
@@ -216,31 +210,38 @@ The racket is segmented into biomechanically meaningful parts, rather than one b
 | `linear_acceleration` | vector3 (m/s²) | |
 | `sync_quality` | `good` / `acceptable` / `poor` | Temporal alignment quality |
 
-### 7.3 Joint Reliability score
+### 7.3 Quality diagnostics (composite score not yet validated)
 
-Computed per joint, per frame, from three signals:
+The current protocol does **not** define a validated composite Joint Reliability score. The following signals must remain separate:
 
-1. Pixel distance between automatic prediction and human correction.
-2. Agreement of the derived joint angle with the reference ranges in Section 5.1 (at key serve points).
-3. Availability and sync quality of the matching IMU stream.
+1. Pixel distance between a model prediction and a reviewed human annotation (agreement, not necessarily true error).
+2. Anatomical or literature-range checks (review prompts; unusual values may be genuine individual movement).
+3. IMU availability, synchronization quality and sensor-specific uncertainty (independent evidence, not a prerequisite for Field footage).
 
-Output: `high` / `medium` / `low` — used as a quality filter before final dataset export.
+Do not combine these into `high` / `medium` / `low` until the formula, normalization, missing-modality behavior and thresholds have been specified and validated against an independent reference. Missing IMU must be represented as unavailable, not as evidence of a poor visual annotation.
 
 ## 8. Label schema
 
-Machine-readable label schema: [`schema/label_schema.yaml`](./schema/label_schema.yaml)
-Sample Gold Standard frame record: [`schema/gold_record.example.json`](./schema/gold_record.example.json)
+Conceptual label schema: [`schema/label_schema.yaml`](./schema/label_schema.yaml)
+Current CVAT labels: [`cvat/project/labels.json`](./cvat/project/labels.json)
+CVAT-to-research mapping: [`docs/cvat_mapping.md`](./docs/cvat_mapping.md)
+Canonical record contract (draft 0.1.0): [`schema/canonical_research_record.schema.json`](./schema/canonical_research_record.schema.json)
+Canonical Field example: [`schema/canonical_research_record.example.json`](./schema/canonical_research_record.example.json)
+Canonical Laboratory example: [`schema/canonical_research_record.laboratory.example.json`](./schema/canonical_research_record.laboratory.example.json)
+Historical frame-level prototype: [`schema/gold_record.example.json`](./schema/gold_record.example.json)
 
 ## 9. Annotation rules
 
 1. **Preservation rule** — automatic Layer 1 output is never overwritten; corrections are always stored as Layer 2.
-2. **Occlusion rule** — fully occluded joints get an interpolated estimate and `occluded`/`outside`, never a silent deletion (unless outside the camera frame).
-3. **Auto-accept threshold** — automatic predictions with confidence > 0.9 and no occlusion flag may go through quick review; everything else needs full review.
+2. **Occlusion rule** — preserve the observed state as `occluded` or `outside`. If an interpolated estimate is added for downstream processing, store it as a separate `interpolated` source with provenance; never overwrite the original observation.
+3. **Prediction triage** — high-confidence predictions may be prioritized for a faster review only after model-specific confidence calibration; confidence alone never converts a prediction into an approved annotation.
 4. **Correction-level thresholds** — `minor` < 5 px, `medium` 5–20 px, `major` > 20 px or a visibility-state change (calibrate to project video resolution).
 5. **Inter-rater agreement** — at least 10% of frames should be double-reviewed; report agreement via COCO-style Object Keypoint Similarity (OKS) or Percentage of Correct Keypoints (PCK).
-6. **IMU sync rule** — a frame is linked to an IMU sample only if the timestamp gap is less than half the sensor's sampling interval; otherwise `imu_available = false`.
+6. **IMU sync rule** — link a frame to an IMU sample only when the timestamp gap is within the declared matching tolerance and clock/synchronization uncertainty is accounted for. If no valid match exists, preserve the video annotation and mark the sensor association unavailable; do not attach an `imu_available` flag to each keypoint.
 
 ## 10. Export formats
+
+The formats below are target interoperability formats. Their listing is not a claim that exporters for all of them are currently implemented; each adapter must be added and tested against the canonical record before being treated as available.
 
 | Format | File type | Use case |
 |---|---|---|
@@ -248,22 +249,33 @@ Sample Gold Standard frame record: [`schema/gold_record.example.json`](./schema/
 | YOLO-Pose | normalized TXT | Direct fine-tuning of YOLO-Pose models |
 | RTMPose / MMPose | MMPose JSON | OpenMMLab ecosystem training |
 | OpenPose | JSON | Motion-analysis tools built on OpenPose |
-| TennisLabAI custom | JSON (Section 8) | Retains all three data layers for further research |
+| Canonical research record | JSON (draft schema) | Source-preserving research record; adapters and exporters are being integrated |
 
 ## 11. Repository structure
 
 ```
 .
-├── README.md                     ← this document
+├── README.md
+├── CHANGELOG.md
 ├── LICENSE
 ├── CITATION.cff
+├── cvat/
+│   ├── README.md
+│   └── project/labels.json       ← checked-in CVAT label configuration
 ├── docs/
-│   └── architecture.md           ← extended notes on the pipeline (optional deep dive)
+│   ├── architecture.md
+│   ├── canonical_data_contract.md
+│   └── cvat_mapping.md
 ├── schema/
-│   ├── label_schema.yaml         ← CVAT-ready label/attribute configuration
-│   └── gold_record.example.json  ← sample merged frame record
-└── assets/
-    └── (diagrams / figures, if exported as images)
+│   ├── label_schema.yaml
+│   ├── canonical_research_record.schema.json
+│   ├── canonical_research_record.example.json
+│   ├── canonical_research_record.laboratory.example.json
+│   └── gold_record.example.json  ← historical frame-level prototype
+├── tests/
+│   └── test_canonical_record_schema.py
+└── .github/workflows/
+    └── schema-tests.yml
 ```
 
 ## 12. References
@@ -285,3 +297,47 @@ If you use this protocol or the resulting dataset, please cite it via [`CITATION
 ---
 
 *A formal, print-ready version of this protocol (with the same content, formatted for committee presentation / thesis appendix) is available as a Word document alongside this repository.*
+
+
+## Dataset quality and scientific validation
+
+Versioned sidecar contracts for dataset-quality assessments, task-specific eligibility, scientific validation and reproducible research-report manifests are defined in [docs/quality_validation_reporting.md](docs/quality_validation_reporting.md) and [schema/research_assessment.schema.json](schema/research_assessment.schema.json). These contracts do not claim that any model or measurement is scientifically validated.
+
+
+## Research experiment management
+
+Framework-agnostic contracts for experiment definitions, versioned protocols, immutable dataset snapshots, split manifests, execution runs and trials are documented in [docs/research_experiment_management.md](docs/research_experiment_management.md) and defined in [schema/research_experiment.schema.json](schema/research_experiment.schema.json). These contracts record research design and execution provenance; they do not imply scientific approval.
+
+
+## Research experiment and evaluation contracts
+
+The repository also defines versioned, framework-agnostic research records:
+
+- [Research Experiment Management](./docs/research_experiment_management.md) — Experiment, Protocol, Dataset Snapshot, Split Manifest, Run and Trial.
+- [Baseline, Metric and Metric Result Registry](./docs/baseline_metric_registry.md) — reproducible method definitions, scientific metric definitions and immutable evaluation results.
+
+These contracts describe data and validation boundaries; they do not imply that model execution, metric computation or scientific approval has been automated.
+
+
+## Research comparison reports
+
+The versioned [Research Comparison Report contract](./docs/comparison_report.md) and [JSON Schema](./schema/comparison_report.schema.json) define a reproducible presentation artifact derived from a computed Comparison and its exact Metric version. Reports preserve overall and stratified results, uncertainty, adjusted statistical evidence, participant/sample failure accounting, and limitations. Directional metric interpretation is kept separate from statistical evidence and practical significance; report generation never grants scientific approval.
+
+
+## Scientific benchmark validation
+
+The dedicated [Benchmark Validation contract](./docs/benchmark_validation.md) and [JSON Schema](./schema/benchmark_validation.schema.json) assess whether a model comparison is scientifically interpretable under its exact Metric, reference standard, split, sample design and baseline applicability. Reference scope is explicit: human-reviewed 2D annotations do not validate 3D pose, and synchronized IMU supports only declared quantities under documented calibration and synchronization. Passing benchmark suitability is not model superiority or release approval.
+
+
+## Human Reference Standard Qualification
+
+The versioned [Reference Standard Qualification contract](./docs/reference_standard_qualification.md) records independent annotation sets, stratified inter-annotator agreement, adjudication, uncertainty and an explicit scope-limited qualification decision. Its example is deliberately marked `not_assessed`; no empirical reference quality is implied.
+
+
+## Repository responsibility and integration boundary
+
+This repository is the authoritative source for annotation semantics, CVAT mappings/templates, and framework-agnostic canonical research-record schemas. It does not implement TennisLabAI's model registry, model serving, workflow engine, training runtime, or deployment governance. Those belong to the consuming research application.
+
+TennisLabAI must pin the exact Protocol schema revision used by each adapter and integration test. Open pull requests and draft schemas remain pending until merged/released. Schema validation establishes structural conformance only; it does not establish annotation quality, reference qualification, measurement validity, model performance, or scientific approval.
+
+See [Protocol Architecture](docs/architecture.md) and [Canonical Data Contract](docs/canonical_data_contract.md) for the authoritative ownership and data semantics.

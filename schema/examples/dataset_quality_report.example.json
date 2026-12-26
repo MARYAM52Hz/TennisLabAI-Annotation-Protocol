@@ -1,0 +1,73 @@
+{
+  "report_type": "dataset_quality",
+  "schema_version": "1.0.0",
+  "report_id": "quality-ten-001",
+  "target": { "target_type": "record", "target_id": "TEN-001" },
+  "assessed_at": "2026-12-24T10:00:00Z",
+  "assessor": { "mode": "mixed", "assessor_id": "reviewer-001" },
+  "input_refs": [
+    { "artifact_id": "record-TEN-001-v1", "artifact_type": "canonical_record", "version": "1" }
+  ],
+  "dimensions": [
+    {
+      "dimension": "temporal",
+      "scope": "stream",
+      "status": "passed_with_limitations",
+      "checks": [
+        {
+          "check_id": "timestamp_monotonicity",
+          "status": "pass",
+          "value": true,
+          "unit": null,
+          "reason_codes": [],
+          "evidence_refs": [],
+          "notes": "Source presentation timestamps retained."
+        },
+        {
+          "check_id": "variable_frame_rate",
+          "status": "warning",
+          "value": "detected",
+          "unit": null,
+          "reason_codes": ["VFR_PRESENT"],
+          "evidence_refs": [],
+          "notes": "Downstream derivative calculations must use timestamps."
+        }
+      ],
+      "limitations": ["Temporal derivatives require timestamp-aware processing."]
+    },
+    {
+      "dimension": "annotation",
+      "scope": "record",
+      "status": "pending",
+      "checks": [
+        {
+          "check_id": "human_review_coverage",
+          "status": "not_assessed",
+          "value": null,
+          "unit": null,
+          "reason_codes": ["REVIEW_COVERAGE_UNKNOWN"],
+          "evidence_refs": [],
+          "notes": null
+        }
+      ],
+      "limitations": []
+    }
+  ],
+  "task_eligibility": [
+    {
+      "analysis_type": "2d_pose_trajectory",
+      "status": "eligible_with_limitations",
+      "reason_codes": ["VFR_PRESENT"],
+      "evidence_refs": [],
+      "limitations": ["Use source presentation timestamps."]
+    },
+    {
+      "analysis_type": "multi_view_3d",
+      "status": "ineligible",
+      "reason_codes": ["SECOND_VIEW_UNAVAILABLE", "SYNC_NOT_VALIDATED"],
+      "evidence_refs": [],
+      "limitations": []
+    }
+  ],
+  "limitations": ["Illustrative example only; not a measured quality result."]
+}

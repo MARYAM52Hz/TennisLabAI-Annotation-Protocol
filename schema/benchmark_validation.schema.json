@@ -1,0 +1,703 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/MARYAM52Hz/TennisLabAI-Annotation-Protocol/blob/main/schema/benchmark_validation.schema.json",
+  "title": "TennisLabAI Scientific Benchmark Validation",
+  "description": "A versioned evidence record for validating the scientific suitability of a benchmark comparison. Passing this record does not itself approve a model or dataset release.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "artifact_type",
+    "schema_version",
+    "validation_id",
+    "created_at",
+    "validator",
+    "target",
+    "reference_standard",
+    "sample_design",
+    "checks",
+    "decision",
+    "limitations"
+  ],
+  "properties": {
+    "artifact_type": {
+      "const": "benchmark_validation"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "validation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "validator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repository",
+        "commit",
+        "version"
+      ],
+      "properties": {
+        "repository": {
+          "type": "string",
+          "minLength": 1
+        },
+        "commit": {
+          "type": "string",
+          "minLength": 7
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "comparison_ref",
+        "metric_ref",
+        "dataset_snapshot_id",
+        "partition_id",
+        "split_manifest_ids"
+      ],
+      "properties": {
+        "comparison_ref": {
+          "$ref": "#/$defs/versioned_ref"
+        },
+        "metric_ref": {
+          "$ref": "#/$defs/versioned_ref"
+        },
+        "dataset_snapshot_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "partition_id": {
+          "enum": [
+            "train",
+            "validation",
+            "test",
+            "calibration",
+            "holdout",
+            "all"
+          ]
+        },
+        "split_manifest_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "reference_standard": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reference_id",
+        "type",
+        "version",
+        "coordinate_space",
+        "supported_quantities",
+        "limitations"
+      ],
+      "properties": {
+        "reference_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "enum": [
+            "human_verified_2d",
+            "adjudicated_2d",
+            "motion_capture_3d",
+            "validated_3d_reference",
+            "calibrated_measurement",
+            "synchronized_imu_for_defined_quantity",
+            "high_speed_video",
+            "other",
+            "none"
+          ]
+        },
+        "version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "coordinate_space": {
+          "enum": [
+            "original_image_pixels",
+            "processed_image_pixels",
+            "normalized_image",
+            "court_world_2d",
+            "world_3d",
+            "sensor_frame",
+            "not_applicable"
+          ]
+        },
+        "keypoint_schema_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "supported_quantities": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "adjudication_status": {
+          "enum": [
+            "not_applicable",
+            "single_reviewed",
+            "double_reviewed",
+            "adjudicated",
+            "not_assessed"
+          ]
+        },
+        "annotator_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "adjudicator_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "calibration_status": {
+          "enum": [
+            "passed",
+            "failed",
+            "not_assessed",
+            "not_applicable"
+          ]
+        },
+        "synchronization_status": {
+          "enum": [
+            "passed",
+            "failed",
+            "not_assessed",
+            "not_applicable"
+          ]
+        },
+        "sensor_placement": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "uncertainty_description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "qualification_ref": {
+          "$ref": "#/$defs/versioned_ref"
+        },
+        "qualification_status": {
+          "enum": [
+            "qualified",
+            "qualified_with_limitations",
+            "not_qualified",
+            "not_assessed"
+          ]
+        }
+      }
+    },
+    "sample_design": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sample_unit",
+        "independent_unit",
+        "participant_count",
+        "serve_count",
+        "observation_count",
+        "split_policy",
+        "participant_disjoint",
+        "train_test_overlap_count",
+        "minimum_participants_per_stratum"
+      ],
+      "properties": {
+        "sample_unit": {
+          "enum": [
+            "keypoint_observation",
+            "frame",
+            "event",
+            "serve",
+            "participant",
+            "stream",
+            "record",
+            "other"
+          ]
+        },
+        "independent_unit": {
+          "enum": [
+            "participant",
+            "session",
+            "serve",
+            "stream",
+            "record",
+            "custom"
+          ]
+        },
+        "participant_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "serve_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "observation_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "split_policy": {
+          "enum": [
+            "participant_disjoint",
+            "session_disjoint",
+            "serve_disjoint",
+            "record_disjoint",
+            "temporal",
+            "custom",
+            "not_assessed"
+          ]
+        },
+        "participant_disjoint": {
+          "type": "boolean"
+        },
+        "train_test_overlap_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "minimum_participants_per_stratum": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "strata": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "dimensions",
+              "participant_count",
+              "observation_count",
+              "status"
+            ],
+            "properties": {
+              "dimensions": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": [
+                    "string",
+                    "number",
+                    "boolean",
+                    "null"
+                  ]
+                }
+              },
+              "participant_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "observation_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "status": {
+                "enum": [
+                  "adequate",
+                  "sparse",
+                  "unclassified",
+                  "not_assessed"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "checks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "check_id",
+          "status",
+          "severity"
+        ],
+        "properties": {
+          "check_id": {
+            "enum": [
+              "reference_type_compatibility",
+              "reference_scope_compatibility",
+              "coordinate_space_compatibility",
+              "keypoint_mapping_compatibility",
+              "reference_quality",
+              "reference_uncertainty",
+              "split_integrity",
+              "participant_leakage",
+              "test_partition_integrity",
+              "baseline_applicability",
+              "metric_validity",
+              "sample_adequacy",
+              "clustered_inference",
+              "stratification_coverage",
+              "failure_accounting",
+              "computation_provenance",
+              "dataset_snapshot_integrity",
+              "metric_result_integrity",
+              "joint_view_coverage",
+              "robustness_coverage",
+              "reference_qualification",
+              "reference_qualification_integrity"
+            ]
+          },
+          "status": {
+            "enum": [
+              "passed",
+              "warning",
+              "failed",
+              "not_assessed",
+              "not_applicable"
+            ]
+          },
+          "severity": {
+            "enum": [
+              "critical",
+              "major",
+              "minor",
+              "informational"
+            ]
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/artifact_ref"
+            }
+          },
+          "details": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "criteria"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "passed",
+            "passed_with_limitations",
+            "failed",
+            "pending",
+            "not_assessed"
+          ]
+        },
+        "criteria": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "reviewer_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reviewed_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "$defs": {
+    "versioned_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifact_id",
+        "version"
+      ],
+      "properties": {
+        "artifact_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "artifact_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifact_id",
+        "artifact_type"
+      ],
+      "properties": {
+        "artifact_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "artifact_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-fA-F0-9]{64}$"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "reference_standard": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "human_verified_2d",
+                  "adjudicated_2d"
+                ]
+              }
+            },
+            "required": [
+              "type"
+            ]
+          }
+        },
+        "required": [
+          "reference_standard"
+        ]
+      },
+      "then": {
+        "properties": {
+          "reference_standard": {
+            "required": [
+              "adjudication_status",
+              "annotator_count",
+              "coordinate_space",
+              "keypoint_schema_id"
+            ],
+            "properties": {
+              "coordinate_space": {
+                "const": "original_image_pixels"
+              },
+              "adjudication_status": {
+                "enum": [
+                  "single_reviewed",
+                  "double_reviewed",
+                  "adjudicated"
+                ]
+              },
+              "annotator_count": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "keypoint_schema_id": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "reference_standard": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "motion_capture_3d",
+                  "validated_3d_reference"
+                ]
+              }
+            },
+            "required": [
+              "type"
+            ]
+          }
+        },
+        "required": [
+          "reference_standard"
+        ]
+      },
+      "then": {
+        "properties": {
+          "reference_standard": {
+            "required": [
+              "calibration_status",
+              "coordinate_space"
+            ],
+            "properties": {
+              "coordinate_space": {
+                "const": "world_3d"
+              },
+              "calibration_status": {
+                "const": "passed"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "reference_standard": {
+            "properties": {
+              "type": {
+                "const": "synchronized_imu_for_defined_quantity"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          }
+        },
+        "required": [
+          "reference_standard"
+        ]
+      },
+      "then": {
+        "properties": {
+          "reference_standard": {
+            "required": [
+              "calibration_status",
+              "synchronization_status",
+              "sensor_placement",
+              "supported_quantities"
+            ],
+            "properties": {
+              "coordinate_space": {
+                "const": "sensor_frame"
+              },
+              "calibration_status": {
+                "const": "passed"
+              },
+              "synchronization_status": {
+                "const": "passed"
+              },
+              "sensor_placement": {
+                "type": "string",
+                "minLength": 1
+              },
+              "supported_quantities": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "reference_standard": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "human_verified_2d",
+                  "adjudicated_2d"
+                ]
+              }
+            },
+            "required": [
+              "type"
+            ]
+          }
+        },
+        "required": [
+          "reference_standard"
+        ]
+      },
+      "then": {
+        "properties": {
+          "reference_standard": {
+            "required": [
+              "qualification_ref",
+              "qualification_status"
+            ],
+            "properties": {
+              "qualification_ref": {
+                "$ref": "#/$defs/versioned_ref"
+              },
+              "qualification_status": {
+                "enum": [
+                  "qualified",
+                  "qualified_with_limitations"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

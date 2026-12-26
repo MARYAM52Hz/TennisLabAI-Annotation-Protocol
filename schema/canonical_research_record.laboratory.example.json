@@ -1,0 +1,222 @@
+{
+  "schema_version": "0.1.0",
+  "record_id": "lab-serve-session-002",
+  "dataset": {
+    "dataset_id": "tennis-serve-lab-pilot",
+    "project": "TennisLabAI",
+    "task": "tennis_serve",
+    "protocol_version": "0.1.0",
+    "split": "unassigned"
+  },
+  "acquisition_session": {
+    "session_id": "lab-session-002",
+    "acquisition_mode": "laboratory",
+    "captured_at": "2026-10-12T10:00:00Z",
+    "participants": [
+      {
+        "participant_id": "player-002",
+        "role": "server",
+        "handedness": "right"
+      }
+    ],
+    "notes": "Illustrative synchronized multi-camera and IMU session."
+  },
+  "video_streams": [
+    {
+      "stream_id": "lab-side",
+      "view": "side",
+      "camera": {
+        "camera_id": "cam-side",
+        "device_make_model": "calibrated RGB camera",
+        "lens": "fixed lens",
+        "moving_camera": false
+      },
+      "media": {
+        "uri": null,
+        "sha256": null,
+        "width_px": 1920,
+        "height_px": 1080,
+        "codec": null,
+        "nominal_fps": 120
+      },
+      "timing": {
+        "timebase": "shared laboratory clock seconds",
+        "timestamp_source": "camera_clock",
+        "variable_frame_rate": false,
+        "timestamps_uri": null,
+        "synchronization_group_id": "lab-sync-002"
+      }
+    },
+    {
+      "stream_id": "lab-back",
+      "view": "back",
+      "camera": {
+        "camera_id": "cam-back",
+        "device_make_model": "calibrated RGB camera",
+        "lens": "fixed lens",
+        "moving_camera": false
+      },
+      "media": {
+        "uri": null,
+        "sha256": null,
+        "width_px": 1920,
+        "height_px": 1080,
+        "codec": null,
+        "nominal_fps": 120
+      },
+      "timing": {
+        "timebase": "shared laboratory clock seconds",
+        "timestamp_source": "camera_clock",
+        "variable_frame_rate": false,
+        "timestamps_uri": null,
+        "synchronization_group_id": "lab-sync-002"
+      }
+    }
+  ],
+  "imu_streams": [
+    {
+      "stream_id": "imu-forearm-right",
+      "sensor_id": "imu-001",
+      "body_segment": "right_forearm",
+      "sampling_rate_hz": 200,
+      "timing": {
+        "timebase": "sensor clock seconds",
+        "clock_offset_s": 0.003,
+        "synchronization_uncertainty_s": 0.001,
+        "sync_method": "hardware_trigger"
+      },
+      "calibration": {
+        "method": "vendor_static_calibration",
+        "units": "quaternion; rad/s; m/s^2"
+      },
+      "samples_uri": null
+    }
+  ],
+  "annotations": [],
+  "events": [],
+  "phases": [],
+  "calibrations": [
+    {
+      "calibration_id": "cal-side-001",
+      "stream_id": "lab-side",
+      "method": "intrinsic_extrinsic_plus_court_landmarks",
+      "status": "valid",
+      "camera_intrinsics": [
+        [
+          1400,
+          0,
+          960
+        ],
+        [
+          0,
+          1400,
+          540
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "distortion_coefficients": [
+        0.01,
+        -0.02,
+        0,
+        0,
+        0
+      ],
+      "camera_extrinsics": {
+        "rotation_matrix": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "translation_m": [
+          0,
+          -10,
+          2
+        ]
+      },
+      "homography_image_to_court": [
+        [
+          0.01,
+          0,
+          0
+        ],
+        [
+          0,
+          0.01,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "observed_correspondences": [
+        {
+          "image_xy": [
+            960,
+            540
+          ],
+          "court_xy_m": [
+            0,
+            0
+          ],
+          "evidence_status": "observed"
+        }
+      ],
+      "reprojection_error_px": {
+        "median": 1.2,
+        "max": 2.8
+      },
+      "uncertainty": {
+        "method": "bootstrap",
+        "translation_std_m": 0.02
+      },
+      "calibration_reference": "surveyed court landmarks",
+      "valid_from_timestamp_s": 0,
+      "valid_to_timestamp_s": 20
+    }
+  ],
+  "preprocessing_runs": [],
+  "quality_assessments": [],
+  "provenance": {
+    "record_created_by": "example",
+    "record_created_at": "2026-10-12T10:30:00Z",
+    "history": [
+      {
+        "action": "record_created",
+        "timestamp": "2026-10-12T10:30:00Z",
+        "actor": "example",
+        "reason": "Illustrative laboratory record",
+        "target_id": "lab-serve-session-002"
+      }
+    ]
+  },
+  "serve_windows": [
+    {
+      "stream_id": "lab-side",
+      "start_timestamp_s": 3.5,
+      "end_timestamp_s": 5.2
+    },
+    {
+      "stream_id": "lab-back",
+      "start_timestamp_s": 3.5,
+      "end_timestamp_s": 5.2
+    }
+  ]
+}

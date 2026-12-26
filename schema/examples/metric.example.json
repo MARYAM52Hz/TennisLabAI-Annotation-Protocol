@@ -1,0 +1,81 @@
+{
+  "artifact_type": "metric",
+  "schema_version": "1.0.0",
+  "metric_id": "KEYPOINT_ERROR_2D",
+  "name": "Mean 2D Keypoint Localization Error",
+  "version": "1.0.0",
+  "metric_family": "spatial_accuracy",
+  "description": "Mean Euclidean distance between eligible predicted and reference 2D keypoints in original-image pixel coordinates.",
+  "definition": {
+    "formula": "mean_i(sqrt((x_pred_i-x_ref_i)^2 + (y_pred_i-y_ref_i)^2))",
+    "algorithm": "mean_euclidean_keypoint_distance",
+    "parameters": {
+      "visibility_policy": "reference_visible_only"
+    },
+    "implementation_reference": null
+  },
+  "unit": "pixel",
+  "direction": "minimize",
+  "target_range": null,
+  "aggregation": {
+    "default_method": "mean",
+    "supported_levels": [
+      "keypoint",
+      "frame",
+      "serve",
+      "participant",
+      "dataset",
+      "trial"
+    ],
+    "weighting": "equal_observation",
+    "supported_methods": [
+      "mean",
+      "median",
+      "root_mean_square"
+    ]
+  },
+  "input_requirements": {
+    "observation_types": [
+      "predicted_keypoint_2d",
+      "reference_keypoint_2d"
+    ],
+    "coordinate_space": "original_image_pixels",
+    "required_fields": [
+      "x",
+      "y",
+      "visibility"
+    ]
+  },
+  "reference_standard": {
+    "required": true,
+    "accepted_types": [
+      "human_verified_2d",
+      "adjudicated_2d"
+    ],
+    "minimum_reference_quality": "human-reviewed and versioned"
+  },
+  "validity_conditions": [
+    "Prediction and reference use the same canonical keypoint mapping.",
+    "Only reference-visible keypoints are eligible.",
+    "Coordinates are expressed in the same original-image pixel space."
+  ],
+  "missing_data_policy": "exclude_and_report",
+  "uncertainty_policy": {
+    "reporting_required": true,
+    "method": "bootstrap",
+    "confidence_level": 0.95
+  },
+  "stratification_dimensions": [
+    "joint",
+    "view",
+    "serve_phase",
+    "blur_level",
+    "occlusion_level",
+    "camera_status",
+    "acquisition_track",
+    "video_quality"
+  ],
+  "limitations": [
+    "Does not measure 3D pose accuracy or biomechanical validity."
+  ]
+}

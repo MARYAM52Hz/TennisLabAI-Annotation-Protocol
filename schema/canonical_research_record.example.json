@@ -1,0 +1,217 @@
+{
+  "schema_version": "0.1.0",
+  "record_id": "serve-session-001",
+  "annotation_profiles": [
+    {
+      "profile_id": "tennislabai_cvat_player_33_v1",
+      "version": "1.0.0",
+      "source_config_ref": "cvat/project/labels.json",
+      "source_config_blob_sha1": "bc3f5d3f6c2e44046fdc2a541c50e169eda51083",
+      "source_commit": "f260cd25bd6ce99dc35ac26b5b0e7e5e3d280828",
+      "point_count": 33,
+      "keypoint_names": [
+        "left_elbow",
+        "left_shoulder",
+        "right_shoulder",
+        "right_elbow",
+        "left_wrist",
+        "right_wrist",
+        "left_hip",
+        "right_hip",
+        "left_knee",
+        "right_knee",
+        "left_ankle",
+        "right_ankle",
+        "left_heel",
+        "right_heel",
+        "left_foot_index",
+        "right_foot_index",
+        "top_spine",
+        "bottom_spine",
+        "nose",
+        "left_eye_inner",
+        "left_eye",
+        "left_eye_outer",
+        "right_eye_inner",
+        "right_eye",
+        "right_eye_outer",
+        "left_ear",
+        "right_ear",
+        "mouth_left",
+        "mouth_right",
+        "left_index",
+        "left_thumb",
+        "right_index",
+        "right_thumb"
+      ]
+    }
+  ],
+  "dataset": {
+    "dataset_id": "tennis-serve-pilot",
+    "project": "TennisLabAI",
+    "task": "tennis_serve",
+    "protocol_version": "0.1.0",
+    "split": "unassigned"
+  },
+  "acquisition_session": {
+    "session_id": "session-001",
+    "acquisition_mode": "field",
+    "captured_at": null,
+    "participants": [
+      {
+        "participant_id": "player-001",
+        "role": "server",
+        "handedness": "unknown"
+      }
+    ],
+    "notes": "Illustrative record using the checked-in 33-point repository-template profile; it does not assert the current operational CVAT Web UI configuration. No sensor stream is assumed."
+  },
+  "video_streams": [
+    {
+      "stream_id": "video-side-001",
+      "view": "side",
+      "camera": {
+        "camera_id": "camera-001",
+        "device_make_model": null,
+        "lens": null,
+        "moving_camera": false
+      },
+      "media": {
+        "uri": null,
+        "sha256": null,
+        "width_px": 1920,
+        "height_px": 1080,
+        "codec": null,
+        "nominal_fps": 30
+      },
+      "timing": {
+        "timebase": "seconds from first decoded presentation timestamp",
+        "timestamp_source": "container_pts",
+        "variable_frame_rate": null,
+        "timestamps_uri": null,
+        "synchronization_group_id": null
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "observation_id": "obs-001",
+      "stream_id": "video-side-001",
+      "frame_index": 128,
+      "timestamp_s": 4.267,
+      "object": {
+        "object_id": "player-001:right_elbow",
+        "category": "body_keypoint",
+        "track_id": "player-track-1",
+        "participant_id": "player-001",
+        "keypoint_name": "right_elbow"
+      },
+      "geometry": {
+        "type": "point",
+        "coordinate_space": "original_image_px",
+        "image_width_px": 1920,
+        "image_height_px": 1080,
+        "data": {
+          "x": 516,
+          "y": 224
+        }
+      },
+      "visibility": "visible",
+      "source": {
+        "kind": "human_annotation",
+        "tool": "CVAT",
+        "model_id": null,
+        "annotator_id": null,
+        "created_at": null,
+        "confidence": null,
+        "confidence_semantics": null
+      },
+      "review_status": "unreviewed",
+      "supersedes_observation_id": null,
+      "uncertainty": null,
+      "source_metadata": {
+        "format": "CVAT for video 1.1",
+        "annotation_profile_id": "tennislabai_cvat_player_33_v1",
+        "label": "P_player_skeleton",
+        "shape_type": "skeleton",
+        "track_attributes": {},
+        "shape_attributes": {}
+      }
+    }
+  ],
+  "events": [
+    {
+      "event_id": "event-contact-001",
+      "event_type": "racket_ball_contact",
+      "stream_id": "video-side-001",
+      "timestamp_s": 4.267,
+      "participant_id": "player-001",
+      "object_ids": [
+        "player-001",
+        "racket-001",
+        "ball-001"
+      ],
+      "evidence_observation_ids": [
+        "obs-001"
+      ],
+      "source": {
+        "kind": "human_annotation",
+        "tool": "CVAT",
+        "model_id": null,
+        "annotator_id": null
+      }
+    }
+  ],
+  "phases": [
+    {
+      "phase_id": "phase-acceleration-001",
+      "phase_type": "acceleration",
+      "stream_id": "video-side-001",
+      "start_timestamp_s": 3.9,
+      "end_timestamp_s": 4.267,
+      "participant_id": "player-001",
+      "source": {
+        "kind": "human_annotation",
+        "tool": "CVAT",
+        "model_id": null,
+        "annotator_id": null
+      }
+    }
+  ],
+  "calibrations": [],
+  "preprocessing_runs": [],
+  "quality_assessments": [],
+  "provenance": {
+    "record_created_by": "example",
+    "record_created_at": "2026-01-01T00:00:00Z",
+    "history": [
+      {
+        "action": "record_created",
+        "timestamp": "2026-01-01T00:00:00Z",
+        "actor": "example",
+        "reason": "Illustrative schema example",
+        "target_id": "serve-session-001"
+      }
+    ]
+  },
+  "serve_context": {
+    "participant_id": "player-001",
+    "serve_type": "kick",
+    "side": "ad_court",
+    "outcome": "in",
+    "spin": "topspin",
+    "source": {
+      "kind": "human_annotation",
+      "tool": "CVAT",
+      "model_id": null,
+      "annotator_id": null
+    }
+  },
+  "serve_windows": [
+    {
+      "stream_id": "video-side-001",
+      "start_timestamp_s": 3.5,
+      "end_timestamp_s": 5.2
+    }
+  ]
+}

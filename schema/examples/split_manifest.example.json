@@ -1,0 +1,41 @@
+{
+  "artifact_type": "split_manifest",
+  "schema_version": "1.0.0",
+  "split_manifest_id": "SPLIT-001",
+  "dataset_snapshot_id": "DS-SNAPSHOT-001",
+  "split_policy_id": "PARTICIPANT_DISJOINT_V1",
+  "split_strategy": "grouped",
+  "grouping_keys": [
+    "participant_id"
+  ],
+  "partitions": [
+    {
+      "partition_id": "train",
+      "record_ids": [
+        "RECORD-001"
+      ]
+    },
+    {
+      "partition_id": "test",
+      "record_ids": [
+        "RECORD-002"
+      ]
+    }
+  ],
+  "leakage_checks": {
+    "validation_status": "passed",
+    "checks": [
+      {
+        "check_id": "PARTICIPANT_OVERLAP",
+        "status": "passed"
+      },
+      {
+        "check_id": "DUPLICATE_OVERLAP",
+        "status": "passed"
+      }
+    ]
+  },
+  "created_at": "2026-12-24T10:10:00Z",
+  "manifest_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "fold_id": null
+}

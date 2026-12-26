@@ -1,0 +1,51 @@
+{
+  "artifact_type": "metric_observation_set",
+  "schema_version": "1.0.0",
+  "observation_set_id": "OBS-VITPOSE-TEST",
+  "metric_ref": {
+    "metric_id": "KEYPOINT_ERROR_2D",
+    "version": "1.0.0"
+  },
+  "baseline_ref": {
+    "baseline_id": "POSE-VITPOSE-001",
+    "version": "1.0.0"
+  },
+  "experiment_id": "EX-POSE-001",
+  "run_id": "RUN-VITPOSE-001",
+  "trial_id": "TRIAL-VITPOSE-TEST",
+  "dataset_snapshot_id": "DS-SNAPSHOT-001",
+  "split_manifest_id": "SPLIT-TEST-001",
+  "sample_unit": "keypoint_observation",
+  "sample_set_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "observation_count": 1200,
+  "identity_fields": [
+    "participant_id",
+    "serve_id",
+    "stream_id",
+    "view",
+    "frame_timestamp_ms",
+    "joint_id"
+  ],
+  "value_field": "value",
+  "status_field": "status",
+  "failure_reason_field": "failure_reason",
+  "records_artifact": {
+    "uri": "s3://research-artifacts/EX-POSE-001/OBS-VITPOSE-TEST.parquet",
+    "format": "parquet",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "media_type": "application/vnd.apache.parquet",
+    "schema_version": "1.0.0"
+  },
+  "reference": {
+    "type": "human_verified_2d",
+    "version": "ANNOTATION-REV-001",
+    "artifact_id": null
+  },
+  "computation": {
+    "code_repository": "MARYAM52Hz/TennisLabAI",
+    "code_commit": "to_be_specified",
+    "computed_at": "2026-12-25T00:00:00Z",
+    "implementation_version": null,
+    "environment_digest": null
+  }
+}

@@ -1,0 +1,222 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/MARYAM52Hz/TennisLabAI-Annotation-Protocol/blob/main/schema/cvat_import_manifest.schema.json",
+  "title": "TennisLabAI CVAT Import Manifest",
+  "description": "Immutable provenance manifest binding a CVAT annotation export to its source task configuration, registered annotation profile, source media and importer build. Structural validity does not prove that the declared CVAT resources were independently retrieved.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "manifest_schema_version",
+    "manifest_id",
+    "created_at",
+    "source_system",
+    "cvat_instance_ref",
+    "project_id",
+    "task_id",
+    "annotation_export",
+    "task_configuration",
+    "annotation_profile",
+    "source_media",
+    "importer"
+  ],
+  "properties": {
+    "manifest_schema_version": {
+      "const": "1.0.0"
+    },
+    "manifest_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source_system": {
+      "const": "CVAT"
+    },
+    "cvat_instance_ref": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Non-secret logical identifier for the CVAT deployment; do not store credentials or private host details."
+    },
+    "project_id": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "task_id": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "job_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "integer",
+        "minimum": 1
+      }
+    },
+    "annotation_export": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "format",
+        "sha256",
+        "retrieved_at"
+      ],
+      "properties": {
+        "format": {
+          "const": "CVAT for video 1.1"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$"
+        },
+        "retrieved_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "source_export_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "filename": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Basename only; do not store local paths."
+        }
+      }
+    },
+    "task_configuration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "retrieval_method",
+        "sha256",
+        "retrieved_at"
+      ],
+      "properties": {
+        "retrieval_method": {
+          "enum": [
+            "cvat_api_task",
+            "cvat_project_backup",
+            "cvat_api_project"
+          ]
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$",
+          "description": "SHA-256 of the exact retrieved configuration payload bytes; separate from the Git blob SHA-1 of the registered reference config."
+        },
+        "retrieved_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "normalization_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "artifact_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "annotation_profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "profile_id",
+        "version",
+        "registered_config_blob_sha1",
+        "task_config_match"
+      ],
+      "properties": {
+        "profile_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "registered_config_blob_sha1": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{40}$"
+        },
+        "task_config_match": {
+          "enum": [
+            "exact_content",
+            "normalized_equivalent",
+            "human_verified",
+            "unverified"
+          ]
+        },
+        "match_evidence_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "source_media": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sha256"
+      ],
+      "properties": {
+        "sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-fA-F0-9]{64}$"
+        },
+        "media_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "importer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "version",
+        "source_commit"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_commit": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{40}$"
+        },
+        "environment_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

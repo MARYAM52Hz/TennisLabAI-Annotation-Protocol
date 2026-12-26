@@ -1,0 +1,270 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/MARYAM52Hz/TennisLabAI-Annotation-Protocol/blob/main/schema/metric_observation_set.schema.json",
+  "title": "TennisLabAI Metric Observation Set Manifest",
+  "description": "Manifest for sample-level metric observations stored as an immutable external data artifact, typically Parquet.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "artifact_type",
+    "schema_version",
+    "observation_set_id",
+    "metric_ref",
+    "baseline_ref",
+    "experiment_id",
+    "run_id",
+    "trial_id",
+    "dataset_snapshot_id",
+    "split_manifest_id",
+    "sample_unit",
+    "sample_set_digest",
+    "observation_count",
+    "identity_fields",
+    "value_field",
+    "status_field",
+    "records_artifact",
+    "reference",
+    "computation"
+  ],
+  "properties": {
+    "artifact_type": {
+      "const": "metric_observation_set"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "observation_set_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "metric_ref": {
+      "$ref": "#/$defs/metric_ref"
+    },
+    "baseline_ref": {
+      "$ref": "#/$defs/baseline_ref"
+    },
+    "experiment_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "trial_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dataset_snapshot_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "split_manifest_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sample_unit": {
+      "enum": [
+        "keypoint_observation",
+        "frame",
+        "event",
+        "serve",
+        "participant",
+        "session",
+        "record",
+        "stream",
+        "other"
+      ]
+    },
+    "sample_set_digest": {
+      "$ref": "#/$defs/digest"
+    },
+    "observation_count": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "identity_fields": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "participant_id",
+          "serve_id",
+          "session_id",
+          "stream_id",
+          "view",
+          "frame_index",
+          "frame_timestamp_ms",
+          "joint_id",
+          "event_id",
+          "phase_id",
+          "sample_id",
+          "custom"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "value_field": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status_field": {
+      "type": "string",
+      "minLength": 1
+    },
+    "failure_reason_field": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "records_artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "uri",
+        "format",
+        "sha256"
+      ],
+      "properties": {
+        "uri": {
+          "type": "string",
+          "minLength": 1
+        },
+        "format": {
+          "enum": [
+            "parquet",
+            "jsonl",
+            "csv"
+          ]
+        },
+        "sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "media_type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "schema_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "version"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "human_verified_2d",
+            "adjudicated_2d",
+            "motion_capture_3d",
+            "validated_3d_reference",
+            "calibrated_measurement",
+            "synchronized_imu_for_defined_quantity",
+            "none",
+            "other"
+          ]
+        },
+        "version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "artifact_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "computation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code_repository",
+        "code_commit",
+        "computed_at"
+      ],
+      "properties": {
+        "code_repository": {
+          "type": "string",
+          "minLength": 1
+        },
+        "code_commit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "computed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "implementation_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "environment_digest": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  },
+  "$defs": {
+    "digest": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "metric_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "metric_id",
+        "version"
+      ],
+      "properties": {
+        "metric_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        }
+      }
+    },
+    "baseline_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "baseline_id",
+        "version"
+      ],
+      "properties": {
+        "baseline_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        }
+      }
+    }
+  }
+}

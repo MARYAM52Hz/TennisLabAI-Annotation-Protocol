@@ -1,0 +1,77 @@
+{
+  "artifact_type": "baseline",
+  "schema_version": "1.0.0",
+  "baseline_id": "POSE-JOINT-FUSION-001",
+  "name": "Joint-level Adaptive Pose Selection and Fusion",
+  "version": "1.0.0",
+  "method_family": "pose_fusion",
+  "description": "Illustrative joint-level pose selection/fusion method definition; constituent models, calibration and weights must be pinned in a concrete Run.",
+  "method_definition": {
+    "algorithm": "joint_level_adaptive_selection_and_weighted_fusion",
+    "architecture": null,
+    "model_variant": null,
+    "framework": null,
+    "implementation_version": null,
+    "weights_reference": {
+      "uri": null,
+      "sha256": null
+    },
+    "parameters": {}
+  },
+  "input_contract": {
+    "input_types": [
+      "keypoints_2d"
+    ],
+    "color_space": "RGB",
+    "coordinate_space": "original_image_pixels",
+    "required_metadata": [
+      "image_width_px",
+      "image_height_px"
+    ],
+    "person_detection_required": true
+  },
+  "preprocessing": {
+    "description": "Must be specified by the concrete Run configuration.",
+    "configuration": {},
+    "version": null
+  },
+  "postprocessing": {
+    "description": "Must be specified by the concrete Run configuration.",
+    "configuration": {},
+    "version": null
+  },
+  "output_contract": {
+    "output_types": [
+      "keypoints_2d"
+    ],
+    "coordinate_space": "original_image_pixels",
+    "keypoint_schema_id": "canonical_player_skeleton",
+    "confidence_per_output": true
+  },
+  "applicability": {
+    "views": [
+      "side",
+      "back"
+    ],
+    "serve_phases": [
+      "all"
+    ],
+    "acquisition_tracks": [
+      "field",
+      "laboratory"
+    ],
+    "camera_statuses": [
+      "fixed",
+      "moving",
+      "mixed"
+    ],
+    "conditions": []
+  },
+  "known_limitations": [
+    "Illustrative registry entry only; not evidence of an executed or validated method.",
+    "Fusion requires calibrated or otherwise justified cross-model confidence handling."
+  ],
+  "validation_status": "not_validated",
+  "source_repository": null,
+  "source_commit": null
+}
