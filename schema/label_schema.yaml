@@ -8,14 +8,14 @@ project:
   version: "1.1"
 
 active_annotation_profile:
-  id: tennislabai_cvat_player_33_v1
+  id: tennislabai_cvat_player_22_operational_v1
   version: "1.0.0"
-  status: active
-  source_of_truth: cvat/project/labels.json
+  status: active_operational_pending_configuration_artifact
+  source_of_truth: user-confirmed current CVAT Web UI configuration; exact export not yet committed
   parent_label: P_player_skeleton
-  point_count: 33
+  point_count: 22
   point_groups:
-    core_body_and_feet:
+    core_body_feet_and_spine:
       - left_elbow
       - left_shoulder
       - right_shoulder
@@ -34,18 +34,6 @@ active_annotation_profile:
       - right_foot_index
       - top_spine
       - bottom_spine
-    face:
-      - nose
-      - left_eye_inner
-      - left_eye
-      - left_eye_outer
-      - right_eye_inner
-      - right_eye
-      - right_eye_outer
-      - left_ear
-      - right_ear
-      - mouth_left
-      - mouth_right
     hands:
       - left_index
       - left_thumb
@@ -56,26 +44,38 @@ active_annotation_profile:
     - occluded
     - outside
   annotation_rules:
-    - Preserve all 33 source sublabel names and their exact CVAT node ordering.
-    - Do not synthesize missing points in older or partial exports.
-    - Do not convert the active profile in-place to COCO-17 or the 18-point reconstruction subset.
+    - Preserve all 22 operational sublabel names and their exact CVAT node ordering.
+    - Facial landmarks are out of scope for the current operational serve profile.
+    - Preserve top_spine and bottom_spine as approximate upper/lower trunk-axis landmarks.
+    - Do not replace spine landmarks with a torso rectangle or infer them solely from shoulder and hip points.
+    - Permit anatomy-informed estimates only with explicit estimated provenance and uncertainty in the review/canonical layer.
+    - Do not synthesize missing points or silently migrate historical annotations.
+    - Do not treat the checked-in 33-point repository template as the current Web UI configuration.
     - Preserve native CVAT occluded/outside flags and source metadata losslessly.
-    - Human review and correction history belong in versioned provenance records;
-      they are not native point attributes in the current CVAT template.
+    - Human review, model estimates, corrections, and uncertainty belong in versioned provenance records; they are not native point attributes in the current CVAT template.
+
+repository_template_profile:
+  id: tennislabai_cvat_player_33_repository_v1
+  version: "1.0.0"
+  status: checked_in_template_under_reconciliation
+  source_of_truth: cvat/project/labels.json
+  parent_label: P_player_skeleton
+  point_count: 33
+  note: "Contains the 22 body/hand points plus 11 facial points. Preserve as a distinct repository artifact until explicit reconciliation; do not call it the current operational Web UI profile."
 
 compatibility_profiles:
   coco_17:
     status: derived_projection
     mapping: docs/cvat_mapping.md
-    rule: Name-based projection only; never overwrite the 33-point source.
+    rule: Name-based projection only; never overwrite a source profile. A complete projection requires the relevant facial points; the operational 22-point profile cannot provide a complete COCO-17 skeleton.
   legacy_18:
     status: legacy_reconstruction_subset
     mapping: docs/cvat_mapping.md
     rule: Used by the current legacy reconstruction path; not the active annotation standard.
   legacy_22:
-    status: historical_sample
+    status: historical_sample_matching_operational_structure
     mapping: docs/cvat_mapping.md
-    rule: Historical sample export; missing face points must remain missing.
+    rule: Historical sample has the same documented 22-point name/order structure; verify exact source configuration provenance before treating it as the same profile instance.
 
 labels:
   - name: tennis_racket
