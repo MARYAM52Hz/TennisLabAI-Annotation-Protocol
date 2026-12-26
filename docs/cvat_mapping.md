@@ -44,7 +44,7 @@ The eye centre labels are the COCO projection. The inner/outer eye points, spine
 
 ### Current TennisLabAI reconstruction subset
 
-The current legacy 3D lift uses 18 points: the 16 bilateral body/foot points listed above, plus top_spine and bottom_spine. It does not consume all points in either the 22-point legacy sample or the 33-point current CVAT template. A complete COCO-17 projection requires the face points absent from the 22-point sample; incomplete samples must be marked incomplete rather than padded with guessed coordinates. A COCO-17 export and the 18-point biomechanics subset are therefore two different projections and must not be conflated.
+The current legacy 3D lift uses 18 points: the 16 bilateral body/foot points listed above, plus top_spine and bottom_spine. It does not consume all points in the 22-point operational profile or the 33-point checked-in repository template. A complete COCO-17 projection requires face points absent from the operational 22-point profile; incomplete samples must be marked incomplete rather than padded with guessed coordinates. A COCO-17 export and the 18-point biomechanics subset are therefore two different projections and must not be conflated.
 
 The CVAT schema's left/right labels refer to the participant's anatomical left/right, not image-left/image-right. Horizontal mirroring must swap the anatomical names and preserve the original source coordinates and transform metadata.
 
