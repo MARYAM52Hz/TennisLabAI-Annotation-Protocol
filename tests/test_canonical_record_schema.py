@@ -57,6 +57,9 @@ class CanonicalRecordSchemaTests(unittest.TestCase):
         profile = record["annotation_profiles"][0]
         self.assertEqual(profile["profile_id"], "tennislabai_cvat_player_33_v1")
         self.assertEqual(profile["version"], "1.0.0")
+        self.assertEqual(profile["point_count"], 33)
+        self.assertEqual(len(profile["keypoint_names"]), profile["point_count"])
+        self.assertEqual(len(profile["keypoint_names"]), len(set(profile["keypoint_names"])))
         self.assertEqual(len(profile["source_config_blob_sha1"]), 40)
         self.assertEqual(len(profile["source_commit"]), 40)
         errors = list(Draft202012Validator(self.schema).iter_errors(record))
