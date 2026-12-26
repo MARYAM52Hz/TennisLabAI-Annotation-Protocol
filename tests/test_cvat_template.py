@@ -1,4 +1,5 @@
 """Regression checks for the versioned CVAT label templates."""
+import hashlib
 import json
 import pathlib
 import unittest
@@ -80,6 +81,14 @@ class CvatTemplateTests(unittest.TestCase):
         self.assertEqual(
             profile["source_config_blob_sha1"],
             "449308093d6be8308c7edbc7f8cf9c1f411fc730",
+        )
+        raw_config = WEBUI_22_PATH.read_bytes()
+        git_blob_payload = (
+            b"blob " + str(len(raw_config)).encode("ascii") + b"\\0" + raw_config
+        )
+        self.assertEqual(
+            hashlib.sha1(git_blob_payload).hexdigest(),
+            profile["source_config_blob_sha1"],
         )
         self.assertEqual(by_label["R_racket_skeleton"]["type"], "skeleton")
         self.assertEqual(len(by_label["R_racket_skeleton"]["sublabels"]), 10)
