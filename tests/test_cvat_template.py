@@ -26,18 +26,46 @@ class CvatTemplateTests(unittest.TestCase):
         cls.old = by_name(cls.v1)
         cls.new = by_name(cls.v11)
 
-    def test_active_33_point_profile_matches_cvat_labels_exactly(self):
+    def test_operational_22_point_profile_declares_exact_order(self):
         taxonomy = yaml.safe_load(
             (ROOT / "schema" / "label_schema.yaml").read_text(encoding="utf-8")
         )
         profile = taxonomy["active_annotation_profile"]
+        declared = [
+            name
+            for group in profile["point_groups"].values()
+            for name in group
+        ]
+        expected = [
+            "left_elbow", "left_shoulder", "right_shoulder", "right_elbow",
+            "left_wrist", "right_wrist", "left_hip", "right_hip",
+            "left_knee", "right_knee", "left_ankle", "right_ankle",
+            "left_heel", "right_heel", "left_foot_index", "right_foot_index",
+            "top_spine", "bottom_spine", "left_index", "left_thumb",
+            "right_index", "right_thumb",
+        ]
+        self.assertEqual(profile["id"], "tennislabai_cvat_player_22_operational_v1")
+        self.assertEqual(profile["version"], "1.0.0")
+        self.assertEqual(profile["status"], "active_operational_pending_configuration_artifact")
+        self.assertEqual(profile["point_count"], 22)
+        self.assertEqual(declared, expected)
+        self.assertFalse(any("eye" in name or "ear" in name or "mouth" in name or name == "nose"
+                             for name in declared))
+        self.assertIn("top_spine", declared)
+        self.assertIn("bottom_spine", declared)
+
+    def test_repository_33_point_template_matches_cvat_labels_exactly(self):
+        taxonomy = yaml.safe_load(
+            (ROOT / "schema" / "label_schema.yaml").read_text(encoding="utf-8")
+        )
+        profile = taxonomy["repository_template_profile"]
         actual = [point["name"] for point in self.old["P_player_skeleton"]["sublabels"]]
         declared = [
             name
             for group in profile["point_groups"].values()
             for name in group
         ]
-        self.assertEqual(profile["id"], "tennislabai_cvat_player_33_v1")
+        self.assertEqual(profile["id"], "tennislabai_cvat_player_33_repository_v1")
         self.assertEqual(profile["version"], "1.0.0")
         self.assertEqual(profile["point_count"], 33)
         self.assertEqual(len(actual), 33)
